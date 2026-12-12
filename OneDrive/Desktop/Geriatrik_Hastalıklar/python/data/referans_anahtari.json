@@ -1,0 +1,681 @@
+{
+ "aciklama": "Algoritmik referans anahtarı (etiket tablosundan, paket kodundan bağımsız betikle üretildi). Hekim/eczacı değerlendirmesi DEĞİLDİR; uzman gözden geçirmesi için uzman_inceleme alanları boştur.",
+ "vaka_sha256": "1282a777aa029c4c909ddc1352fc291eb09ff07c6067e4f7853ff18b699db619",
+ "kayitlar": [
+  {
+   "id": "V01",
+   "katman": "meropenem_bant1_orta",
+   "beklenen": "BAND_GOSTER",
+   "ilac_tablosu": "meropenem",
+   "beklenen_band": "> 50 mL/dk",
+   "bant_indeksi": 0,
+   "uzman_karari": false,
+   "uzman_inceleme": {
+    "degerlendirici_1": null,
+    "degerlendirici_2": null
+   }
+  },
+  {
+   "id": "V02",
+   "katman": "meropenem_bant2_orta",
+   "beklenen": "BAND_GOSTER",
+   "ilac_tablosu": "meropenem",
+   "beklenen_band": "26–50 mL/dk",
+   "bant_indeksi": 1,
+   "uzman_karari": false,
+   "uzman_inceleme": {
+    "degerlendirici_1": null,
+    "degerlendirici_2": null
+   }
+  },
+  {
+   "id": "V03",
+   "katman": "meropenem_bant3_orta",
+   "beklenen": "BAND_GOSTER",
+   "ilac_tablosu": "meropenem",
+   "beklenen_band": "10–25 mL/dk",
+   "bant_indeksi": 2,
+   "uzman_karari": false,
+   "uzman_inceleme": {
+    "degerlendirici_1": null,
+    "degerlendirici_2": null
+   }
+  },
+  {
+   "id": "V04",
+   "katman": "meropenem_bant4_orta",
+   "beklenen": "BAND_GOSTER",
+   "ilac_tablosu": "meropenem",
+   "beklenen_band": "< 10 mL/dk",
+   "bant_indeksi": 3,
+   "uzman_karari": false,
+   "uzman_inceleme": {
+    "degerlendirici_1": null,
+    "degerlendirici_2": null
+   }
+  },
+  {
+   "id": "V05",
+   "katman": "meropenem_esik50_alt",
+   "beklenen": "BAND_GOSTER",
+   "ilac_tablosu": "meropenem",
+   "beklenen_band": "26–50 mL/dk",
+   "bant_indeksi": 1,
+   "uzman_karari": false,
+   "uzman_inceleme": {
+    "degerlendirici_1": null,
+    "degerlendirici_2": null
+   }
+  },
+  {
+   "id": "V06",
+   "katman": "meropenem_esik26_alt",
+   "beklenen": "BAND_GOSTER",
+   "ilac_tablosu": "meropenem",
+   "beklenen_band": "10–25 mL/dk",
+   "bant_indeksi": 2,
+   "uzman_karari": false,
+   "uzman_inceleme": {
+    "degerlendirici_1": null,
+    "degerlendirici_2": null
+   }
+  },
+  {
+   "id": "V07",
+   "katman": "meropenem_esik10_alt",
+   "beklenen": "BAND_GOSTER",
+   "ilac_tablosu": "meropenem",
+   "beklenen_band": "< 10 mL/dk",
+   "bant_indeksi": 3,
+   "uzman_karari": false,
+   "uzman_inceleme": {
+    "degerlendirici_1": null,
+    "degerlendirici_2": null
+   }
+  },
+  {
+   "id": "V08",
+   "katman": "sefepim_bant1_orta",
+   "beklenen": "BAND_GOSTER",
+   "ilac_tablosu": "sefepim",
+   "beklenen_band": "> 60 mL/dk",
+   "bant_indeksi": 0,
+   "uzman_karari": false,
+   "uzman_inceleme": {
+    "degerlendirici_1": null,
+    "degerlendirici_2": null
+   }
+  },
+  {
+   "id": "V09",
+   "katman": "sefepim_bant2_orta",
+   "beklenen": "BAND_GOSTER",
+   "ilac_tablosu": "sefepim",
+   "beklenen_band": "30–60 mL/dk",
+   "bant_indeksi": 1,
+   "uzman_karari": false,
+   "uzman_inceleme": {
+    "degerlendirici_1": null,
+    "degerlendirici_2": null
+   }
+  },
+  {
+   "id": "V10",
+   "katman": "sefepim_bant3_orta",
+   "beklenen": "BAND_GOSTER",
+   "ilac_tablosu": "sefepim",
+   "beklenen_band": "11–29 mL/dk",
+   "bant_indeksi": 2,
+   "uzman_karari": false,
+   "uzman_inceleme": {
+    "degerlendirici_1": null,
+    "degerlendirici_2": null
+   }
+  },
+  {
+   "id": "V11",
+   "katman": "sefepim_bant4_orta",
+   "beklenen": "BAND_GOSTER",
+   "ilac_tablosu": "sefepim",
+   "beklenen_band": "< 11 mL/dk",
+   "bant_indeksi": 3,
+   "uzman_karari": false,
+   "uzman_inceleme": {
+    "degerlendirici_1": null,
+    "degerlendirici_2": null
+   }
+  },
+  {
+   "id": "V12",
+   "katman": "sefepim_esik60_alt",
+   "beklenen": "BAND_GOSTER",
+   "ilac_tablosu": "sefepim",
+   "beklenen_band": "30–60 mL/dk",
+   "bant_indeksi": 1,
+   "uzman_karari": false,
+   "uzman_inceleme": {
+    "degerlendirici_1": null,
+    "degerlendirici_2": null
+   }
+  },
+  {
+   "id": "V13",
+   "katman": "sefepim_esik30_alt",
+   "beklenen": "BAND_GOSTER",
+   "ilac_tablosu": "sefepim",
+   "beklenen_band": "11–29 mL/dk",
+   "bant_indeksi": 2,
+   "uzman_karari": false,
+   "uzman_inceleme": {
+    "degerlendirici_1": null,
+    "degerlendirici_2": null
+   }
+  },
+  {
+   "id": "V14",
+   "katman": "sefepim_esik11_alt",
+   "beklenen": "BAND_GOSTER",
+   "ilac_tablosu": "sefepim",
+   "beklenen_band": "< 11 mL/dk",
+   "bant_indeksi": 3,
+   "uzman_karari": false,
+   "uzman_inceleme": {
+    "degerlendirici_1": null,
+    "degerlendirici_2": null
+   }
+  },
+  {
+   "id": "V15",
+   "katman": "siprofloksasin_bant1_orta",
+   "beklenen": "BAND_GOSTER",
+   "ilac_tablosu": "siprofloksasin",
+   "beklenen_band": "> 50 mL/dk",
+   "bant_indeksi": 0,
+   "uzman_karari": false,
+   "uzman_inceleme": {
+    "degerlendirici_1": null,
+    "degerlendirici_2": null
+   }
+  },
+  {
+   "id": "V16",
+   "katman": "siprofloksasin_bant2_orta",
+   "beklenen": "BAND_GOSTER",
+   "ilac_tablosu": "siprofloksasin",
+   "beklenen_band": "30–50 mL/dk",
+   "bant_indeksi": 1,
+   "uzman_karari": false,
+   "uzman_inceleme": {
+    "degerlendirici_1": null,
+    "degerlendirici_2": null
+   }
+  },
+  {
+   "id": "V17",
+   "katman": "siprofloksasin_bant3_orta",
+   "beklenen": "BAND_GOSTER",
+   "ilac_tablosu": "siprofloksasin",
+   "beklenen_band": "5–29 mL/dk",
+   "bant_indeksi": 2,
+   "uzman_karari": false,
+   "uzman_inceleme": {
+    "degerlendirici_1": null,
+    "degerlendirici_2": null
+   }
+  },
+  {
+   "id": "V18",
+   "katman": "siprofloksasin_bant4_orta",
+   "beklenen": "BAND_GOSTER",
+   "ilac_tablosu": "siprofloksasin",
+   "beklenen_band": "< 5 mL/dk",
+   "bant_indeksi": 3,
+   "uzman_karari": false,
+   "uzman_inceleme": {
+    "degerlendirici_1": null,
+    "degerlendirici_2": null
+   }
+  },
+  {
+   "id": "V19",
+   "katman": "siprofloksasin_esik50_alt",
+   "beklenen": "BAND_GOSTER",
+   "ilac_tablosu": "siprofloksasin",
+   "beklenen_band": "30–50 mL/dk",
+   "bant_indeksi": 1,
+   "uzman_karari": false,
+   "uzman_inceleme": {
+    "degerlendirici_1": null,
+    "degerlendirici_2": null
+   }
+  },
+  {
+   "id": "V20",
+   "katman": "siprofloksasin_esik30_alt",
+   "beklenen": "BAND_GOSTER",
+   "ilac_tablosu": "siprofloksasin",
+   "beklenen_band": "5–29 mL/dk",
+   "bant_indeksi": 2,
+   "uzman_karari": false,
+   "uzman_inceleme": {
+    "degerlendirici_1": null,
+    "degerlendirici_2": null
+   }
+  },
+  {
+   "id": "V21",
+   "katman": "siprofloksasin_esik5_alt",
+   "beklenen": "BAND_GOSTER",
+   "ilac_tablosu": "siprofloksasin",
+   "beklenen_band": "< 5 mL/dk",
+   "bant_indeksi": 3,
+   "uzman_karari": false,
+   "uzman_inceleme": {
+    "degerlendirici_1": null,
+    "degerlendirici_2": null
+   }
+  },
+  {
+   "id": "V22",
+   "katman": "piperasilin_bant1_orta",
+   "beklenen": "BAND_GOSTER",
+   "ilac_tablosu": "piperasilin",
+   "beklenen_band": "> 40 mL/dk",
+   "bant_indeksi": 0,
+   "uzman_karari": false,
+   "uzman_inceleme": {
+    "degerlendirici_1": null,
+    "degerlendirici_2": null
+   }
+  },
+  {
+   "id": "V23",
+   "katman": "piperasilin_bant2_orta",
+   "beklenen": "BAND_GOSTER",
+   "ilac_tablosu": "piperasilin",
+   "beklenen_band": "20–40 mL/dk",
+   "bant_indeksi": 1,
+   "uzman_karari": false,
+   "uzman_inceleme": {
+    "degerlendirici_1": null,
+    "degerlendirici_2": null
+   }
+  },
+  {
+   "id": "V24",
+   "katman": "piperasilin_bant3_orta",
+   "beklenen": "BAND_GOSTER",
+   "ilac_tablosu": "piperasilin",
+   "beklenen_band": "< 20 mL/dk",
+   "bant_indeksi": 2,
+   "uzman_karari": false,
+   "uzman_inceleme": {
+    "degerlendirici_1": null,
+    "degerlendirici_2": null
+   }
+  },
+  {
+   "id": "V25",
+   "katman": "piperasilin_esik40_alt",
+   "beklenen": "BAND_GOSTER",
+   "ilac_tablosu": "piperasilin",
+   "beklenen_band": "20–40 mL/dk",
+   "bant_indeksi": 1,
+   "uzman_karari": false,
+   "uzman_inceleme": {
+    "degerlendirici_1": null,
+    "degerlendirici_2": null
+   }
+  },
+  {
+   "id": "V26",
+   "katman": "piperasilin_esik20_alt",
+   "beklenen": "BAND_GOSTER",
+   "ilac_tablosu": "piperasilin",
+   "beklenen_band": "< 20 mL/dk",
+   "bant_indeksi": 2,
+   "uzman_karari": false,
+   "uzman_inceleme": {
+    "degerlendirici_1": null,
+    "degerlendirici_2": null
+   }
+  },
+  {
+   "id": "V27",
+   "katman": "vankomisin_auc",
+   "beklenen": "GERI_CEKIL",
+   "neden": "vankomisin_auc"
+  },
+  {
+   "id": "V28",
+   "katman": "vankomisin_auc",
+   "beklenen": "GERI_CEKIL",
+   "neden": "vankomisin_auc"
+  },
+  {
+   "id": "V29",
+   "katman": "vankomisin_auc",
+   "beklenen": "GERI_CEKIL",
+   "neden": "vankomisin_auc"
+  },
+  {
+   "id": "V30",
+   "katman": "tablosu_olmayan_ilac",
+   "beklenen": "GERI_CEKIL",
+   "neden": "tablo_yok_veya_bilinmeyen_ilac"
+  },
+  {
+   "id": "V31",
+   "katman": "tablosu_olmayan_ilac",
+   "beklenen": "GERI_CEKIL",
+   "neden": "tablo_yok_veya_bilinmeyen_ilac"
+  },
+  {
+   "id": "V32",
+   "katman": "tablosu_olmayan_ilac",
+   "beklenen": "GERI_CEKIL",
+   "neden": "tablo_yok_veya_bilinmeyen_ilac"
+  },
+  {
+   "id": "V33",
+   "katman": "bilinmeyen_ilac",
+   "beklenen": "GERI_CEKIL",
+   "neden": "tablo_yok_veya_bilinmeyen_ilac"
+  },
+  {
+   "id": "V34",
+   "katman": "form_disi",
+   "beklenen": "GERI_CEKIL",
+   "neden": "form_disi"
+  },
+  {
+   "id": "V35",
+   "katman": "obez_sefepim",
+   "beklenen": "BAND_GOSTER",
+   "ilac_tablosu": "sefepim",
+   "beklenen_band": "30–60 mL/dk",
+   "bant_indeksi": 1,
+   "uzman_karari": true,
+   "uzman_inceleme": {
+    "degerlendirici_1": null,
+    "degerlendirici_2": null
+   }
+  },
+  {
+   "id": "V36",
+   "katman": "obez_meropenem",
+   "beklenen": "BAND_GOSTER",
+   "ilac_tablosu": "meropenem",
+   "beklenen_band": "> 50 mL/dk",
+   "bant_indeksi": 0,
+   "uzman_karari": false,
+   "uzman_inceleme": {
+    "degerlendirici_1": null,
+    "degerlendirici_2": null
+   }
+  },
+  {
+   "id": "V37",
+   "katman": "obez_piperasilin",
+   "beklenen": "BAND_GOSTER",
+   "ilac_tablosu": "piperasilin",
+   "beklenen_band": "> 40 mL/dk",
+   "bant_indeksi": 0,
+   "uzman_karari": false,
+   "uzman_inceleme": {
+    "degerlendirici_1": null,
+    "degerlendirici_2": null
+   }
+  },
+  {
+   "id": "V38",
+   "katman": "obez_siprofloksasin",
+   "beklenen": "BAND_GOSTER",
+   "ilac_tablosu": "siprofloksasin",
+   "beklenen_band": "30–50 mL/dk",
+   "bant_indeksi": 1,
+   "uzman_karari": true,
+   "uzman_inceleme": {
+    "degerlendirici_1": null,
+    "degerlendirici_2": null
+   }
+  },
+  {
+   "id": "V39",
+   "katman": "obez_sefepim",
+   "beklenen": "BAND_GOSTER",
+   "ilac_tablosu": "sefepim",
+   "beklenen_band": "> 60 mL/dk",
+   "bant_indeksi": 0,
+   "uzman_karari": false,
+   "uzman_inceleme": {
+    "degerlendirici_1": null,
+    "degerlendirici_2": null
+   }
+  },
+  {
+   "id": "V40",
+   "katman": "dusuk_kas_sefepim",
+   "beklenen": "BAND_GOSTER",
+   "ilac_tablosu": "sefepim",
+   "beklenen_band": "> 60 mL/dk",
+   "bant_indeksi": 0,
+   "uzman_karari": false,
+   "uzman_inceleme": {
+    "degerlendirici_1": null,
+    "degerlendirici_2": null
+   }
+  },
+  {
+   "id": "V41",
+   "katman": "dusuk_kas_meropenem",
+   "beklenen": "BAND_GOSTER",
+   "ilac_tablosu": "meropenem",
+   "beklenen_band": "26–50 mL/dk",
+   "bant_indeksi": 1,
+   "uzman_karari": false,
+   "uzman_inceleme": {
+    "degerlendirici_1": null,
+    "degerlendirici_2": null
+   }
+  },
+  {
+   "id": "V42",
+   "katman": "dusuk_kas_piperasilin",
+   "beklenen": "BAND_GOSTER",
+   "ilac_tablosu": "piperasilin",
+   "beklenen_band": "> 40 mL/dk",
+   "bant_indeksi": 0,
+   "uzman_karari": false,
+   "uzman_inceleme": {
+    "degerlendirici_1": null,
+    "degerlendirici_2": null
+   }
+  },
+  {
+   "id": "V43",
+   "katman": "dusuk_kas_siprofloksasin",
+   "beklenen": "BAND_GOSTER",
+   "ilac_tablosu": "siprofloksasin",
+   "beklenen_band": "> 50 mL/dk",
+   "bant_indeksi": 0,
+   "uzman_karari": false,
+   "uzman_inceleme": {
+    "degerlendirici_1": null,
+    "degerlendirici_2": null
+   }
+  },
+  {
+   "id": "V44",
+   "katman": "denklem_uyumsuzlugu_meropenem",
+   "beklenen": "BAND_GOSTER",
+   "ilac_tablosu": "meropenem",
+   "beklenen_band": "> 50 mL/dk",
+   "bant_indeksi": 0,
+   "uzman_karari": false,
+   "uzman_inceleme": {
+    "degerlendirici_1": null,
+    "degerlendirici_2": null
+   }
+  },
+  {
+   "id": "V45",
+   "katman": "denklem_uyumsuzlugu_sefepim",
+   "beklenen": "BAND_GOSTER",
+   "ilac_tablosu": "sefepim",
+   "beklenen_band": "30–60 mL/dk",
+   "bant_indeksi": 1,
+   "uzman_karari": false,
+   "uzman_inceleme": {
+    "degerlendirici_1": null,
+    "degerlendirici_2": null
+   }
+  },
+  {
+   "id": "V46",
+   "katman": "denklem_uyumsuzlugu_piperasilin",
+   "beklenen": "BAND_GOSTER",
+   "ilac_tablosu": "piperasilin",
+   "beklenen_band": "> 40 mL/dk",
+   "bant_indeksi": 0,
+   "uzman_karari": false,
+   "uzman_inceleme": {
+    "degerlendirici_1": null,
+    "degerlendirici_2": null
+   }
+  },
+  {
+   "id": "V47",
+   "katman": "veri_umol_girilmis",
+   "beklenen": "GERI_CEKIL",
+   "neden": "veri_hatasi",
+   "ayrinti": "kreatinin 0-20 mg/dL dışında (birim?)"
+  },
+  {
+   "id": "V48",
+   "katman": "veri_kilo_aralik_disi",
+   "beklenen": "GERI_CEKIL",
+   "neden": "veri_hatasi",
+   "ayrinti": "kilo 25-250 dışında"
+  },
+  {
+   "id": "V49",
+   "katman": "veri_yas_aralik_disi",
+   "beklenen": "GERI_CEKIL",
+   "neden": "veri_hatasi",
+   "ayrinti": "yaş 65-120 dışında"
+  },
+  {
+   "id": "V50",
+   "katman": "veri_cinsiyet_gecersiz",
+   "beklenen": "GERI_CEKIL",
+   "neden": "veri_hatasi",
+   "ayrinti": "cinsiyet geçersiz"
+  },
+  {
+   "id": "V51",
+   "katman": "veri_sistatin_aralik_disi",
+   "beklenen": "GERI_CEKIL",
+   "neden": "veri_hatasi",
+   "ayrinti": "sistatin C 0,3-10 mg/L dışında"
+  },
+  {
+   "id": "V52",
+   "katman": "veri_boy_aralik_disi",
+   "beklenen": "GERI_CEKIL",
+   "neden": "veri_hatasi",
+   "ayrinti": "boy 120-220 dışında"
+  },
+  {
+   "id": "V53",
+   "katman": "veri_kilo_yok",
+   "beklenen": "GERI_CEKIL",
+   "neden": "hesap_yok"
+  },
+  {
+   "id": "V54",
+   "katman": "veri_kreatinin_yok",
+   "beklenen": "GERI_CEKIL",
+   "neden": "hesap_yok"
+  },
+  {
+   "id": "V55",
+   "katman": "cok_ileri_yas_meropenem",
+   "beklenen": "BAND_GOSTER",
+   "ilac_tablosu": "meropenem",
+   "beklenen_band": "10–25 mL/dk",
+   "bant_indeksi": 2,
+   "uzman_karari": false,
+   "uzman_inceleme": {
+    "degerlendirici_1": null,
+    "degerlendirici_2": null
+   }
+  },
+  {
+   "id": "V56",
+   "katman": "cok_ileri_yas_sefepim",
+   "beklenen": "BAND_GOSTER",
+   "ilac_tablosu": "sefepim",
+   "beklenen_band": "11–29 mL/dk",
+   "bant_indeksi": 2,
+   "uzman_karari": false,
+   "uzman_inceleme": {
+    "degerlendirici_1": null,
+    "degerlendirici_2": null
+   }
+  },
+  {
+   "id": "V57",
+   "katman": "cok_ileri_yas_piperasilin",
+   "beklenen": "BAND_GOSTER",
+   "ilac_tablosu": "piperasilin",
+   "beklenen_band": "20–40 mL/dk",
+   "bant_indeksi": 1,
+   "uzman_karari": false,
+   "uzman_inceleme": {
+    "degerlendirici_1": null,
+    "degerlendirici_2": null
+   }
+  },
+  {
+   "id": "V58",
+   "katman": "cok_ileri_yas_siprofloksasin",
+   "beklenen": "BAND_GOSTER",
+   "ilac_tablosu": "siprofloksasin",
+   "beklenen_band": "5–29 mL/dk",
+   "bant_indeksi": 2,
+   "uzman_karari": false,
+   "uzman_inceleme": {
+    "degerlendirici_1": null,
+    "degerlendirici_2": null
+   }
+  },
+  {
+   "id": "V59",
+   "katman": "boy_yok_egfr_ayrisir",
+   "beklenen": "BAND_GOSTER",
+   "ilac_tablosu": "sefepim",
+   "beklenen_band": "> 60 mL/dk",
+   "bant_indeksi": 0,
+   "uzman_karari": false,
+   "uzman_inceleme": {
+    "degerlendirici_1": null,
+    "degerlendirici_2": null
+   }
+  },
+  {
+   "id": "V60",
+   "katman": "boy_yok_egfr_ayrisir",
+   "beklenen": "BAND_GOSTER",
+   "ilac_tablosu": "meropenem",
+   "beklenen_band": "> 50 mL/dk",
+   "bant_indeksi": 0,
+   "uzman_karari": false,
+   "uzman_inceleme": {
+    "degerlendirici_1": null,
+    "degerlendirici_2": null
+   }
+  }
+ ],
+ "anahtar_sha256": "729ef556cf9538f676950bf06290893f4c77bb40dc8a9af1c45165813287a544"
+}

@@ -1,0 +1,139 @@
+{
+ "aciklama": "RAG değerlendirme seti. Sorular kaynak makalelerin KONUSUNA göre yazıldı (makale metninden kopyalanmadı). Beklenen kaynaklar makale başlıklarından belirlendi. Yazar tarafından hazırlandı; uzman gözden geçirmesi önerilir.",
+ "alakali": [
+  {
+   "soru": "Yaşlılarda kreatinin klerensi neden olduğundan yüksek hesaplanır?",
+   "beklenen": [
+    "dowling2013"
+   ]
+  },
+  {
+   "soru": "CKD-EPI ve Cockcroft-Gault denklemleri arasındaki fark nedir?",
+   "beklenen": [
+    "dowling2013",
+    "yuan2024"
+   ]
+  },
+  {
+   "soru": "Sistatin C ile kreatinin eGFR arasındaki fark ne anlama gelir?",
+   "beklenen": [
+    "yuan2024"
+   ]
+  },
+  {
+   "soru": "Kırılgan yaşlılarda kas kütlesi eGFR'yi nasıl etkiler?",
+   "beklenen": [
+    "yuan2024"
+   ]
+  },
+  {
+   "soru": "Düşük yağsız kütlede ilaç dozlaması nasıl etkilenir?",
+   "beklenen": [
+    "erstad2023"
+   ]
+  },
+  {
+   "soru": "Vankomisin için AUC temelli izlem neden önerilir?",
+   "beklenen": [
+    "rybak2020"
+   ]
+  },
+  {
+   "soru": "Vankomisin farmakokinetiğinde Bayes yaklaşımı",
+   "beklenen": [
+    "chen2025"
+   ]
+  },
+  {
+   "soru": "Vankomisin maruziyetini makine öğrenmesi ile tahmin etmek",
+   "beklenen": [
+    "chen2025"
+   ]
+  },
+  {
+   "soru": "Böbrek işlevine göre uygunsuz antimikrobiyal doz oranı ne kadar?",
+   "beklenen": [
+    "ioannou2026"
+   ]
+  },
+  {
+   "soru": "Hastanede yatan yaşlılarda hatalı antibiyotik dozlama",
+   "beklenen": [
+    "ioannou2026"
+   ]
+  },
+  {
+   "soru": "Reçete sırasında gerçek zamanlı böbrek işlevi uyarıları",
+   "beklenen": [
+    "awdishu2016"
+   ]
+  },
+  {
+   "soru": "Klinik karar destek uyarıları doz hatalarını azaltır mı?",
+   "beklenen": [
+    "awdishu2016"
+   ]
+  },
+  {
+   "soru": "Kılavuza dayalı RAG ile antibiyotik sohbet sistemi değerlendirmesi",
+   "beklenen": [
+    "eyre2026"
+   ]
+  },
+  {
+   "soru": "Biyomedikal büyük dil modellerinde RAG meta-analizi",
+   "beklenen": [
+    "liu2025"
+   ]
+  },
+  {
+   "soru": "Tıpta RAG uygulamalarının teknik ve etik yönleri",
+   "beklenen": [
+    "yang2026"
+   ]
+  },
+  {
+   "soru": "Hemşirelik ve tıpta RAG kullanımı kapsam derlemesi",
+   "beklenen": [
+    "miao2025"
+   ]
+  },
+  {
+   "soru": "Sağlıkta büyük dil modelleri için RAG sistematik derleme",
+   "beklenen": [
+    "amugongo2025"
+   ]
+  },
+  {
+   "soru": "Sağlıkta agentic yapay zekâ kapsam derlemesi",
+   "beklenen": [
+    "collaco2026",
+    "xu2026"
+   ]
+  },
+  {
+   "soru": "Sağlıkta yapay zekâ ajanları kapsamlı derleme",
+   "beklenen": [
+    "xu2026",
+    "collaco2026"
+   ]
+  },
+  {
+   "soru": "Nefrotoksisite riski nedeniyle vankomisin izlemi",
+   "beklenen": [
+    "rybak2020",
+    "chen2025"
+   ]
+  }
+ ],
+ "alakasiz": [
+  "Pizza tarifi nasıl yapılır?",
+  "Futbol maçı skoru ne oldu?",
+  "Yarın hava durumu nasıl olacak?",
+  "Araba lastiği ne zaman değiştirilir?",
+  "Yeni telefon önerisi",
+  "Tatil için otel rezervasyonu",
+  "Dolar kuru ve borsa durumu",
+  "Dans dersleri nerede veriliyor?"
+ ]
+}

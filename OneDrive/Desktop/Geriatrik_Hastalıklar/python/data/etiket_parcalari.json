@@ -1,0 +1,66 @@
+[
+  {
+    "id": "etiket-meropenem-bantlar",
+    "tur": "etiket",
+    "ilac": "meropenem",
+    "baslik": "Meropenem etiketi: böbrek işlevine göre doz bantları ve ölçüt",
+    "atif": "Meropenem for Injection, USP (I.V.) – ABD ilaç etiketi (Hospira/Pfizer), revizyon 05/2022, Bölüm 2.2 Tablo 1",
+    "metin": "Meropenem için etiket, Cockcroft-Gault ile hesaplanan kreatinin klerensi değerine göre şu bantları verir: > 50 mL/dk: önerilen doz, 8 saatte bir; 26–50 mL/dk: önerilen doz, 12 saatte bir; 10–25 mL/dk: önerilen dozun yarısı, 12 saatte bir; < 10 mL/dk: önerilen dozun yarısı, 24 saatte bir."
+  },
+  {
+    "id": "etiket-meropenem-uyarilar",
+    "tur": "etiket",
+    "ilac": "meropenem",
+    "baslik": "Meropenem etiketi: böbrek yetmezliği, yaşlı hasta ve güvenlik uyarıları",
+    "atif": "Meropenem for Injection, USP (I.V.) – ABD ilaç etiketi (Hospira/Pfizer), revizyon 05/2022, Bölüm 2.2 Tablo 1",
+    "metin": "Etikete göre klerens ≤ 50 mL/dk ise doz azaltılmalıdır; ileri yaşta da nöbet riski nedeniyle doz ayarı önerilir. Yarım doz değerleri (250 mg ve 500 mg), etiketteki \"önerilen dozun yarısı\" ifadesinden hesaplanmıştır. Etiketteki aralıklar tam sayıdır; aralar arasındaki değerler (örn. 25,5) muhafazakâr olarak alt banda atanır. Hemodiyaliz ve periton diyalizi için etikette yeterli bilgi yoktur; bu tablo diyaliz hastalarına uygulanamaz."
+  },
+  {
+    "id": "etiket-sefepim-bantlar",
+    "tur": "etiket",
+    "ilac": "sefepim",
+    "baslik": "Sefepim (cefepime) etiketi: böbrek işlevine göre doz bantları ve ölçüt",
+    "atif": "MAXIPIME (cefepime) for Injection – ABD ilaç etiketi (Hospira), revizyon 08/2021, Bölüm 2.3 Tablo 2",
+    "metin": "Sefepim (cefepime) için etiket, Cockcroft-Gault ile hesaplanan kreatinin klerensi değerine göre şu bantları verir: > 60 mL/dk: doz ayarı gerekmez; 30–60 mL/dk: idame şeması; 11–29 mL/dk: idame şeması; < 11 mL/dk: idame şeması."
+  },
+  {
+    "id": "etiket-sefepim-uyarilar",
+    "tur": "etiket",
+    "ilac": "sefepim",
+    "baslik": "Sefepim (cefepime) etiketi: böbrek yetmezliği, yaşlı hasta ve güvenlik uyarıları",
+    "atif": "MAXIPIME (cefepime) for Injection – ABD ilaç etiketi (Hospira), revizyon 08/2021, Bölüm 2.3 Tablo 2",
+    "metin": "Etikete göre klerens ≤ 60 mL/dk ise doz ayarlanmalıdır; başlangıç dozu klerens > 60 ile aynıdır (diyaliz hastaları hariç). Etiket, böbrek yetmezliğinde ayarlanmamış dozlarda yaşlı hastalarda ağır nörolojik olaylar (ensefalopati, miyoklonus, nöbet) bildirildiğini belirtir; uygun doz ayarında bile nörotoksisite görülebilir. Etiketteki aralıklar tam sayıdır; aralar arasındaki değerler (örn. 29,5) muhafazakâr olarak alt banda atanır. Hemodiyaliz ve periton diyalizi için etikette ayrı şemalar vardır; bu tablo diyaliz hastalarına uygulanamaz."
+  },
+  {
+    "id": "etiket-siprofloksasin-bantlar",
+    "tur": "etiket",
+    "ilac": "siprofloksasin",
+    "baslik": "Siprofloksasin (tablet) etiketi: böbrek işlevine göre doz bantları ve ölçüt",
+    "atif": "Ciprofloxacin Tablets – ABD ilaç etiketi (Hikma), revizyon 10/2024, Bölüm 2.3 (DailyMed)",
+    "metin": "Siprofloksasin (tablet) için etiket, Cockcroft-Gault ile hesaplanan kreatinin klerensi değerine göre şu bantları verir: > 50 mL/dk: doz ayarı gerekmez; 30–50 mL/dk: etiketin renal doz şeması; 5–29 mL/dk: etiketin renal doz şeması; < 5 mL/dk: etikette diyaliz dışı hastalar için doz tanımlı değil."
+  },
+  {
+    "id": "etiket-siprofloksasin-uyarilar",
+    "tur": "etiket",
+    "ilac": "siprofloksasin",
+    "baslik": "Siprofloksasin (tablet) etiketi: böbrek yetmezliği, yaşlı hasta ve güvenlik uyarıları",
+    "atif": "Ciprofloxacin Tablets – ABD ilaç etiketi (Hikma), revizyon 10/2024, Bölüm 2.3 (DailyMed)",
+    "metin": "Bu tablo ağızdan (tablet) kullanım içindir; intravenöz form için etiket ayrıdır. Etiketin kutulu uyarısı: tendinit ve tendon rüptürü, periferik nöropati, merkezi sinir sistemi etkileri ve miyastenia gravis alevlenmesi; bilinen miyastenia gravis öyküsünde kaçınılması önerilir. Etiketteki aralıklar tam sayıdır; aralar arasındaki değerler (örn. 29,5) muhafazakâr olarak alt banda atanır. Hemodiyaliz ve periton diyalizi hastaları için etikette ayrı doz vardır; bu tablo diyaliz hastalarına uygulanamaz."
+  },
+  {
+    "id": "etiket-piperasilin-bantlar",
+    "tur": "etiket",
+    "ilac": "piperasilin",
+    "baslik": "Piperasilin-tazobaktam etiketi: böbrek işlevine göre doz bantları ve ölçüt",
+    "atif": "Piperacillin and Tazobactam for Injection – ABD ilaç etiketi (Wyeth/Pfizer), revizyon 10/2026, Bölüm 2.3 Tablo 1",
+    "metin": "Piperasilin-tazobaktam için etiket, Cockcroft-Gault ile hesaplanan kreatinin klerensi (diyalizde olmayan hastalar) değerine göre şu bantları verir: > 40 mL/dk: doz ayarı gerekmez; 20–40 mL/dk: azaltılmış doz; < 20 mL/dk: azaltılmış doz."
+  },
+  {
+    "id": "etiket-piperasilin-uyarilar",
+    "tur": "etiket",
+    "ilac": "piperasilin",
+    "baslik": "Piperasilin-tazobaktam etiketi: böbrek yetmezliği, yaşlı hasta ve güvenlik uyarıları",
+    "atif": "Piperacillin and Tazobactam for Injection – ABD ilaç etiketi (Wyeth/Pfizer), revizyon 10/2026, Bölüm 2.3 Tablo 1",
+    "metin": "Değerler toplam piperasilin + tazobaktam gramıdır (örn. 3,375 g = 3 g piperasilin + 0,375 g tazobaktam); 30 dakikalık IV infüzyon. Etikete göre klerens ≤ 40 mL/dk ve diyaliz hastalarında doz azaltılır; hemodiyaliz ve CAPD için etikette ayrı şemalar vardır, bu tablo diyaliz hastalarına uygulanamaz. Etiket, vankomisinle birlikte kullanımda akut böbrek hasarı insidansının arttığını ve böbrek işlevinin izlenmesi gerektiğini belirtir (Bölüm 7.3). Etiket, kritik hasta grubunda piperasilin-tazobaktamın böbrek yetmezliği için bağımsız risk faktörü olduğunu bildirir (Bölüm 5.7) ve böbrek yetmezliğinde nöbet ve nöromüsküler uyarılabilirlik riskini vurgular (Bölüm 5.6)."
+  }
+]

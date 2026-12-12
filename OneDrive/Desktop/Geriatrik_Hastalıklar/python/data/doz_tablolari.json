@@ -1,0 +1,281 @@
+{
+  "_aciklama": "Etiket böbrek doz tabloları: TEK KAYNAK. Hem site (data_web.js üzerinden) hem Python (geriatrik_renal/doz.py) bu dosyayı okur. Değiştirdikten sonra 'python tools/build_data.py' çalıştırın. Reçete değildir.",
+  "ilaclar": {
+    "meropenem": {
+      "ad": "Meropenem",
+      "takma_adlar": [
+        "meropenem",
+        "merrem",
+        "meronem"
+      ],
+      "kaynak": {
+        "baslik": "Meropenem for Injection, USP (I.V.) – ABD ilaç etiketi (Hospira/Pfizer), revizyon 05/2022, Bölüm 2.2 Tablo 1",
+        "url": "https://labeling.pfizer.com/ShowLabeling.aspx?id=18351",
+        "erisim": "05.12.2026"
+      },
+      "olcut": "Cockcroft-Gault ile hesaplanan kreatinin klerensi",
+      "kolonlar": [
+        "500 mg her 8 saat (komplike deri ve yumuşak doku enfeksiyonu)",
+        "1 g her 8 saat (karın içi enfeksiyon; P. aeruginosa'lı deri/yumuşak doku enfeksiyonu)"
+      ],
+      "bantlar": [
+        {
+          "etiket": "> 50 mL/dk",
+          "alt": 50,
+          "alt_dahil": false,
+          "etiket_metni": "önerilen doz, 8 saatte bir",
+          "sonuc": [
+            "500 mg her 8 saat",
+            "1 g her 8 saat"
+          ]
+        },
+        {
+          "etiket": "26–50 mL/dk",
+          "alt": 26,
+          "alt_dahil": true,
+          "etiket_metni": "önerilen doz, 12 saatte bir",
+          "sonuc": [
+            "500 mg her 12 saat",
+            "1 g her 12 saat"
+          ]
+        },
+        {
+          "etiket": "10–25 mL/dk",
+          "alt": 10,
+          "alt_dahil": true,
+          "etiket_metni": "önerilen dozun yarısı, 12 saatte bir",
+          "sonuc": [
+            "250 mg her 12 saat",
+            "500 mg her 12 saat"
+          ]
+        },
+        {
+          "etiket": "< 10 mL/dk",
+          "alt": null,
+          "alt_dahil": true,
+          "etiket_metni": "önerilen dozun yarısı, 24 saatte bir",
+          "sonuc": [
+            "250 mg her 24 saat",
+            "500 mg her 24 saat"
+          ]
+        }
+      ],
+      "notlar": [
+        "Etikete göre klerens ≤ 50 mL/dk ise doz azaltılmalıdır; ileri yaşta da nöbet riski nedeniyle doz ayarı önerilir.",
+        "Yarım doz değerleri (250 mg ve 500 mg), etiketteki \"önerilen dozun yarısı\" ifadesinden hesaplanmıştır.",
+        "Etiketteki aralıklar tam sayıdır; aralar arasındaki değerler (örn. 25,5) muhafazakâr olarak alt banda atanır.",
+        "Hemodiyaliz ve periton diyalizi için etikette yeterli bilgi yoktur; bu tablo diyaliz hastalarına uygulanamaz."
+      ]
+    },
+    "sefepim": {
+      "ad": "Sefepim (cefepime)",
+      "takma_adlar": [
+        "sefepim",
+        "cefepime",
+        "cefepim",
+        "maxipime"
+      ],
+      "kaynak": {
+        "baslik": "MAXIPIME (cefepime) for Injection – ABD ilaç etiketi (Hospira), revizyon 08/2021, Bölüm 2.3 Tablo 2",
+        "url": "https://labeling.pfizer.com/ShowLabeling.aspx?id=4383",
+        "erisim": "05.12.2026"
+      },
+      "olcut": "Cockcroft-Gault ile hesaplanan kreatinin klerensi",
+      "kolonlar": [
+        "500 mg her 12 saat",
+        "1 g her 12 saat",
+        "2 g her 12 saat",
+        "2 g her 8 saat"
+      ],
+      "bantlar": [
+        {
+          "etiket": "> 60 mL/dk",
+          "alt": 60,
+          "alt_dahil": false,
+          "etiket_metni": "doz ayarı gerekmez",
+          "sonuc": [
+            "500 mg her 12 saat",
+            "1 g her 12 saat",
+            "2 g her 12 saat",
+            "2 g her 8 saat"
+          ]
+        },
+        {
+          "etiket": "30–60 mL/dk",
+          "alt": 30,
+          "alt_dahil": true,
+          "etiket_metni": "idame şeması",
+          "sonuc": [
+            "500 mg her 24 saat",
+            "1 g her 24 saat",
+            "2 g her 24 saat",
+            "2 g her 12 saat"
+          ]
+        },
+        {
+          "etiket": "11–29 mL/dk",
+          "alt": 11,
+          "alt_dahil": true,
+          "etiket_metni": "idame şeması",
+          "sonuc": [
+            "500 mg her 24 saat",
+            "500 mg her 24 saat",
+            "1 g her 24 saat",
+            "2 g her 24 saat"
+          ]
+        },
+        {
+          "etiket": "< 11 mL/dk",
+          "alt": null,
+          "alt_dahil": true,
+          "etiket_metni": "idame şeması",
+          "sonuc": [
+            "250 mg her 24 saat",
+            "250 mg her 24 saat",
+            "500 mg her 24 saat",
+            "1 g her 24 saat"
+          ]
+        }
+      ],
+      "notlar": [
+        "Etikete göre klerens ≤ 60 mL/dk ise doz ayarlanmalıdır; başlangıç dozu klerens > 60 ile aynıdır (diyaliz hastaları hariç).",
+        "Etiket, böbrek yetmezliğinde ayarlanmamış dozlarda yaşlı hastalarda ağır nörolojik olaylar (ensefalopati, miyoklonus, nöbet) bildirildiğini belirtir; uygun doz ayarında bile nörotoksisite görülebilir.",
+        "Etiketteki aralıklar tam sayıdır; aralar arasındaki değerler (örn. 29,5) muhafazakâr olarak alt banda atanır.",
+        "Hemodiyaliz ve periton diyalizi için etikette ayrı şemalar vardır; bu tablo diyaliz hastalarına uygulanamaz."
+      ]
+    },
+    "siprofloksasin": {
+      "ad": "Siprofloksasin (tablet)",
+      "takma_adlar": [
+        "siprofloksasin",
+        "ciprofloksasin",
+        "ciprofloxacin",
+        "ciprobay",
+        "cipro"
+      ],
+      "kaynak": {
+        "baslik": "Ciprofloxacin Tablets – ABD ilaç etiketi (Hikma), revizyon 10/2024, Bölüm 2.3 (DailyMed)",
+        "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=3b3d22dc-df09-4910-8c9b-1204eeedbd68",
+        "erisim": "07.12.2026"
+      },
+      "olcut": "Cockcroft-Gault ile hesaplanan kreatinin klerensi",
+      "kolonlar": [
+        "Olağan doz (etiket Tablo 1: enfeksiyona göre 250–750 mg her 12 saat)"
+      ],
+      "bantlar": [
+        {
+          "etiket": "> 50 mL/dk",
+          "alt": 50,
+          "alt_dahil": false,
+          "etiket_metni": "doz ayarı gerekmez",
+          "sonuc": [
+            "Olağan doz (doz ayarı gerekmez)"
+          ]
+        },
+        {
+          "etiket": "30–50 mL/dk",
+          "alt": 30,
+          "alt_dahil": true,
+          "etiket_metni": "etiketin renal doz şeması",
+          "sonuc": [
+            "250–500 mg her 12 saat"
+          ]
+        },
+        {
+          "etiket": "5–29 mL/dk",
+          "alt": 5,
+          "alt_dahil": true,
+          "etiket_metni": "etiketin renal doz şeması",
+          "sonuc": [
+            "250–500 mg her 18 saat"
+          ]
+        },
+        {
+          "etiket": "< 5 mL/dk",
+          "alt": null,
+          "alt_dahil": true,
+          "etiket_metni": "etikette diyaliz dışı hastalar için doz tanımlı değil",
+          "sonuc": [
+            "Tanımlı değil (diyaliz hastaları: 250–500 mg her 24 saat, diyaliz sonrası)"
+          ]
+        }
+      ],
+      "notlar": [
+        "Bu tablo ağızdan (tablet) kullanım içindir; intravenöz form için etiket ayrıdır.",
+        "Etiketin kutulu uyarısı: tendinit ve tendon rüptürü, periferik nöropati, merkezi sinir sistemi etkileri ve miyastenia gravis alevlenmesi; bilinen miyastenia gravis öyküsünde kaçınılması önerilir.",
+        "Etiketteki aralıklar tam sayıdır; aralar arasındaki değerler (örn. 29,5) muhafazakâr olarak alt banda atanır.",
+        "Hemodiyaliz ve periton diyalizi hastaları için etikette ayrı doz vardır; bu tablo diyaliz hastalarına uygulanamaz."
+      ],
+      "form_disi_anahtarlar": [
+        "iv",
+        "i.v",
+        "intravenoz",
+        "intraven",
+        "damar",
+        "infuzyon"
+      ],
+      "form_notu": "Bu tablo yalnızca tablet içindir; ilaç adında intravenöz form ifadesi varsa tablo gösterilmez."
+    },
+    "piperasilin": {
+      "ad": "Piperasilin-tazobaktam",
+      "takma_adlar": [
+        "piperasilin",
+        "piperacillin",
+        "tazobaktam",
+        "tazobactam",
+        "tazocin",
+        "zosyn",
+        "piptazo",
+        "pip-tazo"
+      ],
+      "kaynak": {
+        "baslik": "Piperacillin and Tazobactam for Injection – ABD ilaç etiketi (Wyeth/Pfizer), revizyon 10/2026, Bölüm 2.3 Tablo 1",
+        "url": "https://labeling.pfizer.com/showlabeling.aspx?id=1177",
+        "erisim": "07.12.2026"
+      },
+      "olcut": "Cockcroft-Gault ile hesaplanan kreatinin klerensi (diyalizde olmayan hastalar)",
+      "kolonlar": [
+        "Nozokomiyal pnömoni dışındaki endikasyonlar (olağan: 3,375 g her 6 saat)",
+        "Nozokomiyal pnömoni (olağan: 4,5 g her 6 saat)"
+      ],
+      "bantlar": [
+        {
+          "etiket": "> 40 mL/dk",
+          "alt": 40,
+          "alt_dahil": false,
+          "etiket_metni": "doz ayarı gerekmez",
+          "sonuc": [
+            "3,375 g her 6 saat",
+            "4,5 g her 6 saat"
+          ]
+        },
+        {
+          "etiket": "20–40 mL/dk",
+          "alt": 20,
+          "alt_dahil": true,
+          "etiket_metni": "azaltılmış doz",
+          "sonuc": [
+            "2,25 g her 6 saat",
+            "3,375 g her 6 saat"
+          ]
+        },
+        {
+          "etiket": "< 20 mL/dk",
+          "alt": null,
+          "alt_dahil": true,
+          "etiket_metni": "azaltılmış doz",
+          "sonuc": [
+            "2,25 g her 8 saat",
+            "2,25 g her 6 saat"
+          ]
+        }
+      ],
+      "notlar": [
+        "Değerler toplam piperasilin + tazobaktam gramıdır (örn. 3,375 g = 3 g piperasilin + 0,375 g tazobaktam); 30 dakikalık IV infüzyon.",
+        "Etikete göre klerens ≤ 40 mL/dk ve diyaliz hastalarında doz azaltılır; hemodiyaliz ve CAPD için etikette ayrı şemalar vardır, bu tablo diyaliz hastalarına uygulanamaz.",
+        "Etiket, vankomisinle birlikte kullanımda akut böbrek hasarı insidansının arttığını ve böbrek işlevinin izlenmesi gerektiğini belirtir (Bölüm 7.3).",
+        "Etiket, kritik hasta grubunda piperasilin-tazobaktamın böbrek yetmezliği için bağımsız risk faktörü olduğunu bildirir (Bölüm 5.7) ve böbrek yetmezliğinde nöbet ve nöromüsküler uyarılabilirlik riskini vurgular (Bölüm 5.6)."
+      ]
+    }
+  }
+}

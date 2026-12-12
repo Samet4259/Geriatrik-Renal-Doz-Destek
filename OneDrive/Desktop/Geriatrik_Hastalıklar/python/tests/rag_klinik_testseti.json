@@ -1,0 +1,22 @@
+{
+  "aciklama": "Vaka tabanlı klinik sorular: ilaca özgü etiket pasajı veya doğru literatür pasajı getirilmeli. 'beklenen' listesinden en az biri ilk 3'te olmalı. Soruları bir klinik eczacıya gözden geçirtmeniz önerilir.",
+  "sorular": [
+    {"soru": "Kreatinin klerensi 28 mL/dk olan yaşlı hastada meropenem dozu etikete göre nasıl değişir?", "beklenen": ["etiket-meropenem-bantlar"]},
+    {"soru": "Meropenem alan yaşlı hastada nöbet riski ve böbrek yetmezliği uyarısı nedir?", "beklenen": ["etiket-meropenem-uyarilar"]},
+    {"soru": "Sefepim böbrek yetmezliğinde ensefalopati ve nörotoksisite uyarısı", "beklenen": ["etiket-sefepim-uyarilar"]},
+    {"soru": "Kreatinin klerensi 45 mL/dk iken sefepim doz bandı hangisidir?", "beklenen": ["etiket-sefepim-bantlar"]},
+    {"soru": "Siprofloksasin tablet kreatinin klerensine göre doz aralığı", "beklenen": ["etiket-siprofloksasin-bantlar"]},
+    {"soru": "Yaşlı hastada siprofloksasin tendinopati ve ağır advers etki uyarıları", "beklenen": ["etiket-siprofloksasin-uyarilar"]},
+    {"soru": "Piperasilin-tazobaktam böbrek yetmezliği doz bandı klerens 35 mL/dk", "beklenen": ["etiket-piperasilin-bantlar"]},
+    {"soru": "Piperasilin tazobaktam ile vankomisin birlikte akut böbrek hasarı", "beklenen": ["etiket-piperasilin-uyarilar", "rybak2020"]},
+    {"soru": "Vankomisin AUC temelli terapötik ilaç izlemi nedir?", "beklenen": ["rybak2020", "chen2025"]},
+    {"soru": "Yaşlıda kreatinin düşük kas kütlesi nedeniyle böbrek işlevini olduğundan yüksek gösterir mi?", "beklenen": ["dowling2013", "erstad2023", "yuan2024"]},
+    {"soru": "Hastanede yatan yaşlılarda böbrek işlevine göre uygunsuz antimikrobiyal doz oranı", "beklenen": ["ioannou2026"]},
+    {"soru": "Klinik karar destek uyarıları böbrek dozaj hatalarını azaltır mı?", "beklenen": ["awdishu2016", "collaco2026"]},
+    {"soru": "RAG sistemlerinde kaynak gösterme ve hata sınırları", "beklenen": ["eyre2026", "yang2026"]}
+  ],
+  "ilgisiz": [
+    "Bugün hava nasıl olacak?", "En iyi pizza tarifi nedir?", "Futbol maçı skoru", "Bitcoin fiyatı ne kadar?",
+    "Türkiye'nin başkenti neresidir?", "Yeni telefon önerisi"
+  ]
+}

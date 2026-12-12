@@ -1,0 +1,1187 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Geriatrik Renal Antibiyotik Karar Destek Sistemi — Web Prototipi</title>
+  <style>
+    :root {
+      --bg: #f4f7fb;
+      --surface: #ffffff;
+      --surface-alt: #f8fafc;
+      --border: #dbe3ee;
+      --text: #0f172a;
+      --muted: #475569;
+      --primary: #0f4c81;
+      --primary-hover: #0b3961;
+      --accent: #0d9488;
+      --warn-bg: #fffbeb;
+      --warn-border: #f59e0b;
+      --warn-text: #78350f;
+      --err-bg: #fef2f2;
+      --err-border: #ef4444;
+      --err-text: #991b1b;
+      --ok-bg: #ecfdf5;
+      --ok-border: #10b981;
+      --ok-text: #065f46;
+      --shadow: 0 8px 24px rgba(15, 23, 42, 0.06);
+      --radius: 12px;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: "Segoe UI", -apple-system, BlinkMacSystemFont, Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+    }
+
+    .container {
+      max-width: 1360px;
+      margin: 0 auto;
+      padding: 20px;
+    }
+
+    .top-header {
+      background: linear-gradient(135deg, #0f4c81 0%, #16659e 100%);
+      color: #ffffff;
+      padding: 22px 24px;
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      margin-bottom: 14px;
+    }
+
+    .top-header h1 {
+      margin: 0 0 6px 0;
+      font-size: 1.45rem;
+    }
+
+    .top-header p {
+      margin: 0;
+      font-size: 0.92rem;
+      opacity: 0.92;
+    }
+
+    .arch-strip {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 12px;
+    }
+
+    .arch-pill {
+      background: rgba(255, 255, 255, 0.14);
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      color: #ffffff;
+      font-size: 0.78rem;
+      padding: 4px 10px;
+      border-radius: 999px;
+    }
+
+    .disclaimer-banner {
+      background: var(--warn-bg);
+      border-left: 5px solid var(--warn-border);
+      border-top: 1px solid #fde68a;
+      border-right: 1px solid #fde68a;
+      border-bottom: 1px solid #fde68a;
+      color: var(--warn-text);
+      padding: 12px 16px;
+      border-radius: 10px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      margin-bottom: 18px;
+    }
+
+    .grid-layout {
+      display: grid;
+      grid-template-columns: 440px 1fr;
+      gap: 18px;
+      align-items: start;
+    }
+
+    @media (max-width: 1040px) {
+      .grid-layout { grid-template-columns: 1fr; }
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      padding: 18px 20px;
+      margin-bottom: 16px;
+    }
+
+    .card-title {
+      margin: 0 0 12px 0;
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: var(--primary);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .form-row {
+      display: grid;
+      grid-template-columns: 1fr 1.1fr;
+      gap: 10px;
+      align-items: center;
+      margin-bottom: 10px;
+    }
+
+    @media (max-width: 560px) {
+      .form-row {
+        grid-template-columns: 1fr;
+        gap: 4px;
+      }
+    }
+
+    label {
+      font-size: 0.86rem;
+      font-weight: 600;
+      color: #1e293b;
+    }
+
+    .hint {
+      display: block;
+      font-size: 0.75rem;
+      font-weight: 400;
+      color: var(--muted);
+    }
+
+    input[type="text"],
+    input[type="number"],
+    select,
+    textarea {
+      width: 100%;
+      padding: 8px 10px;
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
+      font-size: 0.9rem;
+      font-family: inherit;
+      background: #ffffff;
+      color: var(--text);
+    }
+
+    input:focus, select:focus, textarea:focus {
+      outline: none;
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(15, 76, 129, 0.12);
+    }
+
+    textarea {
+      min-height: 76px;
+      resize: vertical;
+    }
+
+    .section-divider {
+      border: 0;
+      border-top: 1px solid var(--border);
+      margin: 14px 0;
+    }
+
+    .btn-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 14px;
+    }
+
+    button {
+      border: none;
+      border-radius: 8px;
+      padding: 9px 14px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      cursor: pointer;
+      font-family: inherit;
+    }
+
+    .btn-primary { background: var(--primary); color: #ffffff; }
+    .btn-primary:hover { background: var(--primary-hover); }
+
+    .btn-secondary { background: #e2e8f0; color: #0f172a; }
+    .btn-secondary:hover { background: #cbd5e1; }
+
+    .btn-outline {
+      background: #ffffff;
+      color: var(--primary);
+      border: 1px solid var(--primary);
+    }
+    .btn-outline:hover { background: #eff6ff; }
+
+    .btn-success { background: var(--accent); color: #ffffff; }
+    .btn-success:hover { background: #0f766e; }
+
+    .status-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 12px 14px;
+      border-radius: 10px;
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      margin-bottom: 14px;
+    }
+
+    .badge {
+      display: inline-block;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 700;
+    }
+
+    .badge-warn { background: var(--warn-bg); color: var(--warn-text); border: 1px solid var(--warn-border); }
+    .badge-err { background: var(--err-bg); color: var(--err-text); border: 1px solid var(--err-border); }
+    .badge-ok { background: var(--ok-bg); color: var(--ok-text); border: 1px solid var(--ok-border); }
+
+    .msg-box {
+      padding: 10px 12px;
+      border-radius: 8px;
+      margin-bottom: 8px;
+      font-size: 0.88rem;
+    }
+
+    .msg-err { background: var(--err-bg); border-left: 4px solid var(--err-border); color: var(--err-text); }
+    .msg-warn { background: var(--warn-bg); border-left: 4px solid var(--warn-border); color: var(--warn-text); }
+    .msg-ok { background: var(--ok-bg); border-left: 4px solid var(--ok-border); color: var(--ok-text); }
+    .card, .grid-layout > * { min-width: 0; }
+    @media (max-width: 420px) { .calc-table { font-size: 0.8rem; } .calc-table th, .calc-table td { padding: 5px 6px; } }
+    .calc-table-wrap { overflow-x: auto; max-width: 100%; margin: 0 0 10px 0; }
+    #plainTextReport, .bullet-list li, .calc-note { overflow-wrap: anywhere; }
+    .calc-table { width: 100%; border-collapse: collapse; font-size: 0.86rem; }
+    .calc-table th, .calc-table td { text-align: left; padding: 6px 10px; border-bottom: 1px solid var(--border); }
+    .calc-table th { background: var(--surface-alt); color: var(--muted); font-weight: 600; }
+    .calc-table td.num { font-variant-numeric: tabular-nums; white-space: nowrap; }
+    .calc-note { font-size: 0.8rem; color: var(--muted); margin: 6px 0 0 0; }
+
+    .bullet-list {
+      margin: 6px 0 0 0;
+      padding-left: 18px;
+    }
+
+    .bullet-list li {
+      margin-bottom: 6px;
+      font-size: 0.9rem;
+    }
+
+    .rag-card {
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 12px 14px;
+      margin-bottom: 10px;
+    }
+
+    .rag-meta {
+      font-size: 0.76rem;
+      color: var(--primary);
+      font-weight: 700;
+      margin-bottom: 4px;
+    }
+
+    .rag-title {
+      font-weight: 700;
+      font-size: 0.92rem;
+      margin-bottom: 6px;
+    }
+
+    .rag-body {
+      font-size: 0.86rem;
+      color: #334155;
+      margin: 0;
+      white-space: pre-line;
+    }
+
+    .approval-box {
+      background: #f8fafc;
+      border: 1px dashed #94a3b8;
+      border-radius: 10px;
+      padding: 12px 14px;
+      margin-top: 10px;
+    }
+
+    .mono-preview {
+      background: #0f172a;
+      color: #e2e8f0;
+      padding: 14px;
+      border-radius: 10px;
+      font-family: Consolas, "Courier New", monospace;
+      font-size: 0.82rem;
+      white-space: pre-wrap;
+      max-height: 360px;
+      overflow-y: auto;
+      margin-top: 10px;
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      background: #0f172a;
+      color: #ffffff;
+      padding: 10px 16px;
+      border-radius: 8px;
+      font-size: 0.88rem;
+      box-shadow: var(--shadow);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s ease;
+      z-index: 999;
+    }
+
+    .toast.show { opacity: 1; }
+
+    /* ---------- Modern görünüm ---------- */
+    body { font-family: Inter, "Segoe UI Variable", "Segoe UI", system-ui, -apple-system, Roboto, sans-serif; -webkit-font-smoothing: antialiased; }
+    :root {
+      --zone0: #dcfce7; --zone1: #fef9c3; --zone2: #ffedd5; --zone3: #fee2e2;
+      --bar0: #0d9488; --bar1: #d97706; --bar2: #ea580c; --bar3: #dc2626;
+    }
+    .top-header { position: relative; }
+    .theme-toggle {
+      position: absolute; top: 14px; right: 14px; cursor: pointer;
+      background: rgba(255,255,255,0.14); color: #ffffff; border: 1px solid rgba(255,255,255,0.32);
+      border-radius: 999px; padding: 5px 12px; font-size: 0.78rem; font-family: inherit;
+    }
+    .theme-toggle:hover { background: rgba(255,255,255,0.24); }
+    .top-header h1 { padding-right: 110px; }
+
+    .kpi-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(128px, 1fr)); gap: 10px; margin: 12px 0 14px 0; }
+    .kpi { background: var(--surface-alt); border: 1px solid var(--border); border-radius: 10px; padding: 10px 12px; }
+    .kpi .k-label { font-size: 0.74rem; color: var(--muted); }
+    .kpi .k-value { font-size: 1.3rem; font-weight: 700; line-height: 1.25; font-variant-numeric: tabular-nums; }
+    .kpi .k-sub { font-size: 0.76rem; color: var(--muted); }
+    .kpi.crit { background: var(--err-bg); border-color: var(--err-border); }
+    .kpi.crit .k-value { color: var(--err-text); }
+    .kpi.ok .k-value { color: var(--ok-text); }
+
+    .chart-wrap { margin: 0 0 12px 0; }
+    .chart-title { font-size: 0.82rem; font-weight: 600; color: var(--muted); margin: 0 0 4px 0; }
+    .chart-wrap svg { width: 100%; max-width: 460px; height: auto; display: block; }
+    .chart-wrap .zone0 { fill: var(--zone0); } .chart-wrap .zone1 { fill: var(--zone1); }
+    .chart-wrap .zone2 { fill: var(--zone2); } .chart-wrap .zone3 { fill: var(--zone3); }
+    .chart-wrap .bar0 { fill: var(--bar0); } .chart-wrap .bar1 { fill: var(--bar1); }
+    .chart-wrap .bar2 { fill: var(--bar2); } .chart-wrap .bar3 { fill: var(--bar3); }
+    .chart-wrap .gridline { stroke: var(--border); stroke-width: 1; stroke-dasharray: 3 3; }
+    .chart-wrap .lbl { fill: var(--text); font-size: 12px; }
+    .chart-wrap .axis-text { fill: var(--muted); font-size: 10px; }
+    .chart-wrap .val { fill: var(--text); font-size: 12px; font-weight: 700; }
+    .chart-wrap .val-in { fill: #ffffff; font-size: 12px; font-weight: 700; }
+
+    :focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+    .llm-out { white-space: pre-wrap; border: 1px solid var(--border); border-radius: 10px; padding: 10px 12px; background: var(--surface-alt); margin-top: 8px; }
+    .llm-row { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; margin: 8px 0; }
+    .llm-row input { width: auto; flex: 1 1 140px; max-width: 240px; }
+    @media print { #llmPanel .llm-row { display: none !important; } }
+    @media (prefers-reduced-motion: reduce) { * { scroll-behavior: auto !important; transition: none !important; animation: none !important; } }
+    @media (max-width: 560px) { .theme-toggle { position: static; margin-top: 10px; } .top-header h1 { padding-right: 0; } .kpi { padding: 8px 10px; } .kpi .k-value { font-size: 1.1rem; } }
+
+    /* ---------- Koyu tema ---------- */
+    :root[data-theme="dark"] {
+      color-scheme: dark;
+      --bg: #0a111f; --surface: #111a2e; --surface-alt: #0e1627; --border: #24324d;
+      --text: #e6edf7; --muted: #9db0ca; --primary: #3b82c8; --primary-hover: #2f6fae; --accent: #14b8a6;
+      --warn-bg: #3a2a0a; --warn-border: #d98b0b; --warn-text: #fde3b0;
+      --err-bg: #3b1417; --err-border: #ef4444; --err-text: #fecaca;
+      --ok-bg: #0b2e25; --ok-border: #10b981; --ok-text: #a7f3d0;
+      --shadow: 0 8px 24px rgba(0, 0, 0, 0.4);
+      --zone0: rgba(16,185,129,0.16); --zone1: rgba(234,179,8,0.16); --zone2: rgba(249,115,22,0.18); --zone3: rgba(239,68,68,0.20);
+      --bar0: #2dd4bf; --bar1: #fbbf24; --bar2: #fb923c; --bar3: #f87171;
+    }
+    :root[data-theme="dark"] .top-header { background: linear-gradient(135deg, #0c3558 0%, #12507d 100%); }
+    :root[data-theme="dark"] label { color: var(--text); }
+    :root[data-theme="dark"] input, :root[data-theme="dark"] select, :root[data-theme="dark"] textarea { background: var(--surface-alt); color: var(--text); border-color: var(--border); }
+    :root[data-theme="dark"] .btn-secondary { background: #1f2d49; color: var(--text); }
+    :root[data-theme="dark"] .btn-secondary:hover { background: #2a3b5e; }
+    :root[data-theme="dark"] .btn-outline { background: transparent; }
+    :root[data-theme="dark"] .btn-outline:hover { background: #16233c; }
+    :root[data-theme="dark"] .rag-body { color: var(--muted); }
+    :root[data-theme="dark"] .approval-box { background: var(--surface-alt); border-color: var(--border); }
+    :root[data-theme="dark"] .disclaimer-banner { border-color: var(--warn-border); }
+
+    /* ---------- Yazdırma / PDF ---------- */
+    @media print {
+      body { background: #ffffff; }
+      .container { max-width: none; padding: 0; }
+      .grid-layout { display: block; }
+      .grid-layout > :first-child, .theme-toggle, .arch-strip, #btnCopy, #btnJson, #btnPrint, #btnApprove, .toast { display: none !important; }
+      .card { box-shadow: none; }
+      .kpi, .calc-table-wrap, .chart-wrap svg, .rag-card, tr { break-inside: avoid; }
+      * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    }
+  </style>
+  <script id="themeInit">try{var t=localStorage.getItem("theme");if(!t&&window.matchMedia&&matchMedia("(prefers-color-scheme: dark)").matches)t="dark";if(t)document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
+</head>
+<body>
+  <div class="container">
+    <header class="top-header">
+      <button type="button" id="btnTheme" class="theme-toggle" aria-label="Koyu veya açık tema">Koyu tema</button>
+      <h1>GERİATRİK RENAL ANTİBİYOTİK KARAR DESTEK SİSTEMİ</h1>
+      <p>Araştırma ve Karar Destek Web Prototipi • 65+ Geriatrik Vaka İnceleme • Yerel Kaynak Arama (RAG) • Uzman Onayı</p>
+      <div class="arch-strip">
+        <span class="arch-pill">1. Kimliksiz Veri Girişi</span>
+        <span class="arch-pill">2. Veri Doğrulama ve Denetim</span>
+        <span class="arch-pill">3. Güvenilir Kaynak Erişimi (RAG)</span>
+        <span class="arch-pill">4. Hesap ve Kural Kontrolü</span>
+        <span class="arch-pill">5. İş Akışı Kaydı</span>
+        <span class="arch-pill">6. Uzman Onayı ve Kayıt/Çıktı</span>
+      </div>
+    </header>
+
+    <div class="disclaimer-banner">
+      DİKKAT: Bu yazılım klinik kullanım veya reçete için onaylı değildir; doz bilgisi yalnızca resmi ilaç etiketinden alınan referanstır. Gerçek hasta kimliği girmeyin; tüm çıktılar uzman klinisyen/eczacı tarafından doğrulanmalıdır.
+    </div>
+
+    <div class="grid-layout">
+      <section class="card">
+        <h2 class="card-title">1. Kimliksiz Veri Girişi</h2>
+
+        <form id="caseForm" onsubmit="runEvaluation(event)">
+          <div class="form-row">
+            <label for="age">Yaş (65+)<span class="hint">65–120 arası tam sayı</span></label>
+            <input type="number" id="age" min="1" max="130" step="1" placeholder="Örn. 78" />
+          </div>
+
+          <div class="form-row">
+            <label for="sex">Cinsiyet<span class="hint">Belirtilmek istenirse</span></label>
+            <select id="sex">
+              <option value="">Seçilmedi</option>
+              <option value="Kadın">Kadın</option>
+              <option value="Erkek">Erkek</option>
+            </select>
+          </div>
+
+          <div class="form-row">
+            <label for="weightKg">Kilo (kg)<span class="hint">İsteğe bağlı</span></label>
+            <input type="number" id="weightKg" step="0.1" placeholder="Örn. 64" />
+          </div>
+          <div class="form-row">
+            <label for="heightCm">Boy (cm)<span class="hint">İsteğe bağlı (BSA ve ideal kilo için)</span></label>
+            <input type="number" id="heightCm" step="1" placeholder="Örn. 165" />
+          </div>
+
+          <div class="form-row">
+            <label for="creatinine">Serum kreatinin<span class="hint">İsteğe bağlı</span></label>
+            <input type="number" id="creatinine" step="0.01" placeholder="Örn. 1.45" />
+          </div>
+
+          <div class="form-row">
+            <label for="creatinineUnit">Kreatinin birimi</label>
+            <select id="creatinineUnit">
+              <option value="mg/dL" selected>mg/dL</option>
+              <option value="µmol/L">µmol/L</option>
+            </select>
+          </div>
+
+          <div class="form-row">
+            <label for="cystatinC">Sistatin C<span class="hint">İsteğe bağlı</span></label>
+            <input type="number" id="cystatinC" step="0.01" placeholder="Örn. 1.62" />
+          </div>
+
+          <div class="form-row">
+            <label for="cystatinUnit">Sistatin C birimi</label>
+            <select id="cystatinUnit">
+              <option value="mg/L" selected>mg/L</option>
+            </select>
+          </div>
+
+          <div class="form-row">
+            <label for="reportedRenalValue">Bildirilen eGFR/CrCl<span class="hint">İsteğe bağlı</span></label>
+            <input type="number" id="reportedRenalValue" step="0.1" placeholder="Örn. 42" />
+          </div>
+
+          <div class="form-row">
+            <label for="renalValueType">Renal değer türü</label>
+            <select id="renalValueType">
+              <option value="eGFR (mL/dk/1.73m²)" selected>eGFR (mL/dk/1.73m²)</option>
+              <option value="CrCl – Cockcroft-Gault (mL/dk)">CrCl – Cockcroft-Gault (mL/dk)</option>
+              <option value="eGFR – CKD-EPI (mL/dk/1.73m²)">eGFR – CKD-EPI (mL/dk/1.73m²)</option>
+              <option value="eGFR – MDRD (mL/dk/1.73m²)">eGFR – MDRD (mL/dk/1.73m²)</option>
+            </select>
+          </div>
+
+          <div class="form-row">
+            <label for="antibiotic">Antibiyotik adı<span class="hint">Zorunlu</span></label>
+            <input type="text" id="antibiotic" placeholder="Örn. Vankomisin" />
+          </div>
+
+          <div class="form-row">
+            <label for="indication">Enfeksiyon / endikasyon</label>
+            <input type="text" id="indication" placeholder="Örn. İdrar yolu enfeksiyonu" />
+          </div>
+
+          <div class="form-row">
+            <label for="currentRegimen">Mevcut doz / uygulama</label>
+            <input type="text" id="currentRegimen" placeholder="Örn. 1000 mg IV 12 saatte bir" />
+          </div>
+
+          <hr class="section-divider" />
+
+          <div class="form-row">
+            <label for="notes">Ek klinik notlar<span class="hint">Kimlik bilgisi yazmayın</span></label>
+            <textarea id="notes" placeholder="Kimliksiz klinik bağlam notu..."></textarea>
+          </div>
+
+          <div class="btn-group">
+            <button type="button" id="btnEval" class="btn-primary">Değerlendirmeyi Çalıştır</button>
+            <button type="button" id="btnCase1" class="btn-success">Örnek Vaka 1 (78Y Vankomisin)</button>
+            <button type="button" id="btnCase2" class="btn-outline">Örnek Vaka 2 (84Y Pip-Tazo)</button>
+            <button type="button" id="btnCase3" class="btn-outline">Örnek Vaka 3 (72Y Sefepim)</button>
+            <button type="button" id="btnClear" class="btn-secondary">Formu Temizle</button>
+          </div>
+        </form>
+      </section>
+
+      <div>
+        <section class="card" id="reportCard">
+          <div class="card-title">
+            <span>2–6. Katman Değerlendirme ve Uzman İnceleme Raporu</span>
+            <div style="display:flex; gap:8px; flex-wrap:wrap;">
+              <button type="button" id="btnCopy" class="btn-secondary">Raporu Kopyala</button>
+              <button type="button" id="btnPrint" class="btn-secondary">Yazdır / PDF</button>
+              <button type="button" id="btnJson" class="btn-outline">JSON İndir</button>
+            </div>
+          </div>
+
+          <div class="status-bar" id="statusBar">
+            <div>
+              <strong id="caseIdLabel">VAKA NO: —</strong>
+              <span id="timestampLabel" style="color:var(--muted); font-size:0.82rem; margin-left:8px;"></span>
+            </div>
+            <span class="badge badge-warn" id="statusBadge">DEĞERLENDİRME BEKLENİYOR</span>
+          </div>
+
+          <div class="kpi-grid" id="kpiGrid" aria-live="polite"></div>
+
+          <div id="validationSection">
+            <h3 style="margin:0 0 8px 0; font-size:0.96rem;">Veri Doğrulama ve Denetim</h3>
+            <div id="validationMessages" class="msg-box msg-ok">
+              Henüz değerlendirme çalıştırılmadı. Örnek Vaka 1 veya 2 butonuna basabilir ya da alanları doldurup "Değerlendirmeyi Çalıştır" butonuna tıklayabilirsin.
+            </div>
+          </div>
+
+          <hr class="section-divider" />
+
+          <div>
+            <h3 style="margin:0 0 6px 0; font-size:0.96rem;">Hesap ve Kural Güvenlik Kontrolü</h3>
+            <div class="chart-wrap" id="calcChartWrap"></div>
+            <div class="calc-table-wrap" id="calcTableWrap"></div>
+            <ul class="bullet-list" id="calcNotesList">
+              <li>Doz bilgisi yalnızca resmi ilaç etiketinden alınan referanstır; reçete değildir ve uzman onayı gerekir.</li>
+            </ul>
+            <h3 style="margin:14px 0 6px 0; font-size:0.96rem;">Etiket Referans Doz Bilgisi</h3>
+            <div id="doseRefWrap"></div>
+          </div>
+
+          <hr class="section-divider" />
+
+          <div>
+            <h3 style="margin:0 0 6px 0; font-size:0.96rem;">Güvenilir Kaynak Erişimi (Yerel RAG — 15 Literatür Kaynağı)</h3>
+            <p id="ragSummaryText" style="margin:0 0 10px 0; font-size:0.88rem; color:var(--muted);">
+              Vaka çalıştırıldığında ilgili literatür pasajları burada listelenir.
+            </p>
+            <div id="ragMatchesContainer"></div>
+          </div>
+
+          <hr class="section-divider" />
+          <div id="llmPanel">
+            <h3 style="margin:0 0 6px 0; font-size:0.96rem;">Yapay Zekâ Özeti (isteğe bağlı · yerel Ollama)</h3>
+            <p class="calc-note">İsteğe bağlıdır; sistem LLM olmadan da tam çalışır. Veriler bilgisayarınızdan çıkmaz. LLM <strong>doz yazamaz</strong>: çıktıda doz, geçersiz kaynak atfı veya uzman vurgusu eksikliği varsa metin gösterilmez.
+              Kurulum: <code>ollama.com</code> → <code>ollama pull llama3.2</code>. Siteyi dosyadan veya internetten açıyorsanız Ollama'yı şöyle başlatın (Ollama uygulaması açıksa önce kapatın):
+              Windows PowerShell: <code>$env:OLLAMA_ORIGINS="*"; ollama serve</code> · Mac/Linux: <code>OLLAMA_ORIGINS=* ollama serve</code></p>
+            <div class="llm-row">
+              <input type="text" id="llmModel" value="llama3.2" aria-label="Ollama model adı" />
+              <input type="text" id="llmUrl" value="http://localhost:11434" aria-label="Ollama adresi" />
+              <button type="button" id="btnLlm" class="btn-secondary">Özet üret</button>
+            </div>
+            <div id="llmOutput" aria-live="polite"></div>
+          </div>
+          <hr class="section-divider" />
+
+
+          <div>
+            <h3 style="margin:0 0 6px 0; font-size:0.96rem;">İş Akışı Kaydı (deterministik adımlar; LLM karar vermez)</h3>
+            <ul class="bullet-list" id="workflowLogsList">
+              <li>Adımlar henüz başlatılmadı.</li>
+            </ul>
+          </div>
+
+          <div class="approval-box">
+            <h3 style="margin:0 0 8px 0; font-size:0.96rem;">6. Katman: Uzman Onayı ve Kayıt Durumu</h3>
+            <div class="form-row" style="margin-bottom:8px;">
+              <label for="reviewerNote">Uzman / İnceleyici Notu<span class="hint">İsteğe bağlı kayıt notu</span></label>
+              <input type="text" id="reviewerNote" placeholder="Örn. Kreatinin/sistatin C farkı ve TDM birlikte değerlendirildi." />
+            </div>
+            <div style="display:flex; flex-wrap:wrap; align-items:center; gap:10px;">
+              <button type="button" id="btnApprove" class="btn-primary">Uzman İncelemesi Kaydet</button>
+              <span id="expertApprovalStatus" style="font-size:0.86rem; font-weight:600; color:var(--warn-text);">
+                Durum: Uzman incelemesi/onayı bekleniyor (otomatik reçete üretilmez).
+              </span>
+            </div>
+          </div>
+
+          <hr class="section-divider" />
+
+          <div>
+            <h3 style="margin:0 0 4px 0; font-size:0.96rem;">Düz Metin Rapor Çıktısı</h3>
+            <div class="mono-preview" id="plainTextReport">Henüz rapor üretilmedi.</div>
+          </div>
+        </section>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <script src="data_web.js"></script>
+  <script src="core.js"></script>
+  <script>
+    (function () {
+      const { validateCase, calcRenalEstimates, buildDoseReference, evaluateRules, searchKnowledgeBase,
+              evaluateCase, guardLlmOutput, buildLlmPrompt, EVRE_ADLARI, evreSirasi } = window.GeriatrikCore;
+
+      let latestReport = null;
+
+      function showToast(msg) {
+        const toast = document.getElementById("toast");
+        toast.textContent = msg;
+        toast.classList.add("show");
+        setTimeout(() => toast.classList.remove("show"), 2600);
+      }
+
+      function parseNum(id) {
+        const raw = document.getElementById(id).value.trim().replace(",", ".");
+        if (raw === "") return null;
+        const n = Number(raw);
+        return Number.isFinite(n) ? n : NaN;
+      }
+
+      function generateCaseId() {
+        return Math.random().toString(16).substring(2, 10).toUpperCase();
+      }
+
+      async function runLlmSummary() {
+        const out = document.getElementById("llmOutput");
+        const kutu = (sinif, metin) => `<div class="msg-box ${sinif}">${escapeHtml(metin)}</div>`;
+        if (!latestReport) { out.innerHTML = kutu("msg-warn", "Önce bir vaka değerlendirin."); return; }
+        if (latestReport.validation_errors.length > 0) { out.innerHTML = kutu("msg-warn", "Veri hataları olduğu için özet üretilmedi."); return; }
+        const model = document.getElementById("llmModel").value.trim() || "llama3.2";
+        const baseUrl = (document.getElementById("llmUrl").value.trim() || "http://localhost:11434").replace(/\/+$/, "");
+        latestReport.llm_summary = null;
+        latestReport.llm_status = null;
+        document.getElementById("plainTextReport").textContent = buildPlainText(latestReport);
+        out.innerHTML = kutu("msg-ok", "Ollama'ya soruluyor…");
+        const ctrl = new AbortController();
+        const zaman = setTimeout(() => ctrl.abort(), 90000);
+        try {
+          const resp = await fetch(baseUrl + "/api/generate", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ model: model, prompt: buildLlmPrompt(latestReport), stream: false, options: { temperature: 0.2 } }),
+            signal: ctrl.signal
+          });
+          if (!resp.ok) throw new Error("HTTP " + resp.status);
+          const veri = await resp.json();
+          const metin = String(veri.response || "").trim();
+          const g = guardLlmOutput(metin, latestReport.rag_matches.length, latestReport);
+          if (!g.ok) {
+            latestReport.llm_summary = null;
+            latestReport.llm_status = "ENGELLENDI";
+            out.innerHTML = kutu("msg-err", "LLM çıktısı güvenlik denetiminden geçmedi ve gösterilmedi: " + g.ihlaller.join("; ") + ". Raporun diğer bölümleri etkilenmez.");
+            return;
+          }
+          latestReport.llm_summary = metin;
+          latestReport.llm_model = model;
+          latestReport.llm_status = "GECTI";
+          out.innerHTML = kutu("msg-ok", "Güvenlik denetiminden geçti: doz içermiyor, kaynak atıfları geçerli.") +
+            `<div class="llm-out">${escapeHtml(metin)}</div>` +
+            `<p class="calc-note">Model: ${escapeHtml(model)} (yerel). Bu metin yapay zekâ tarafından üretilmiştir; uzman doğrulaması gerekir.</p>`;
+          document.getElementById("plainTextReport").textContent = buildPlainText(latestReport);
+        } catch (err) {
+          latestReport.llm_status = "ULASILAMADI";
+          out.innerHTML = kutu("msg-err", err && err.name === "AbortError"
+            ? "Ollama 90 saniyede yanıt vermedi."
+            : "Ollama'ya ulaşılamadı. Ollama açık mı? Adres ve model adını kontrol edin. Tarayıcı engelliyorsa Ollama'yı OLLAMA_ORIGINS=* ile başlatın.");
+        } finally {
+          clearTimeout(zaman);
+        }
+      }
+
+      function renderKpis(r) {
+        const wrap = document.getElementById("kpiGrid");
+        const est = r.renal_estimates;
+        const kart = (etiket, deger, alt, sinif) =>
+          `<div class="kpi ${sinif || ""}"><div class="k-label">${escapeHtml(etiket)}</div><div class="k-value">${escapeHtml(deger)}</div><div class="k-sub">${escapeHtml(alt)}</div></div>`;
+        if (!est || est.items.length === 0) {
+          wrap.innerHTML = kart("Referans klerens", "—", "hesaplanamadı") + kart("Tahmin aralığı", "—", "yöntem yok") +
+            kart("Kritik bulgu", "—", "değerlendirilemedi") + kart("Etiket bandı", "—", "gösterilmedi");
+          return;
+        }
+        const cg = est.items.find((i) => i.id === "cg");
+        const degerler = est.items.map((i) => i.value);
+        const kritikSayi = est.flags.filter((f) => f.critical).length;
+        const dr = r.dose_reference;
+        let bandDeger = "—", bandAlt = "gösterilmedi";
+        if (dr && dr.durum === "VAR") { bandDeger = dr.band.etiket; bandAlt = dr.ilac; }
+        else if (dr && dr.durum === "AUC") { bandDeger = "AUC izlemi"; bandAlt = "sabit doz tablosu yok"; }
+        else if (dr && dr.durum === "TABLO_YOK") { bandAlt = "bu ilaç için tablo yok"; }
+        wrap.innerHTML =
+          kart("Referans klerens (Cockcroft-Gault)", cg ? Math.round(cg.value) + " mL/dk" : "—", cg ? EVRE_ADLARI[evreSirasi(cg.value)] : "kilo veya cinsiyet eksik") +
+          kart("Tahmin aralığı", Math.round(Math.min(...degerler)) + "–" + Math.round(Math.max(...degerler)), est.items.length + " yöntem, mL/dk") +
+          kart("Kritik bulgu", kritikSayi > 0 ? String(kritikSayi) : "Yok", kritikSayi > 0 ? "uzman incelemesi zorunlu" : "kritik bulgu saptanmadı", kritikSayi > 0 ? "crit" : "ok") +
+          kart("Etiket bandı", bandDeger, bandAlt);
+      }
+
+      function renderChart(est) {
+        const wrap = document.getElementById("calcChartWrap");
+        if (!est || est.items.length === 0) { wrap.innerHTML = ""; return; }
+        const W = 420, left = 10, plotW = 400, top = 30, rowH = 40, max = 120;
+        const n = est.items.length;
+        const x = (v) => left + (Math.min(Math.max(v, 0), max) / max) * plotW;
+        const H = top + n * rowH + 22;
+        let g = "";
+        [[0, 15, "zone3", "<15"], [15, 30, "zone2", "15–29"], [30, 60, "zone1", "30–59"], [60, 120, "zone0", "≥60"]].forEach((z) => {
+          g += `<rect class="${z[2]}" x="${x(z[0])}" y="${top - 6}" width="${x(z[1]) - x(z[0])}" height="${n * rowH + 8}" />`;
+          g += `<text class="axis-text" x="${(x(z[0]) + x(z[1])) / 2}" y="${top - 12}" text-anchor="middle">${z[3]}</text>`;
+        });
+        [15, 30, 60].forEach((v) => { g += `<line class="gridline" x1="${x(v)}" x2="${x(v)}" y1="${top - 6}" y2="${top + n * rowH + 2}" />`; });
+        est.items.forEach((it, i) => {
+          const y = top + i * rowH, k = evreSirasi(it.value), xe = x(it.value);
+          const icerde = xe > left + plotW - 40;
+          g += `<text class="lbl" x="${left}" y="${y + 10}">${escapeHtml(it.name)}</text>`;
+          g += `<rect class="bar${k}" x="${left}" y="${y + 16}" width="${Math.max(xe - left, 2)}" height="12" rx="3" />`;
+          g += `<text class="${icerde ? "val-in" : "val"}" x="${icerde ? xe - 6 : xe + 6}" y="${y + 26}" text-anchor="${icerde ? "end" : "start"}">${Math.round(it.value)}</text>`;
+        });
+        g += `<text class="axis-text" x="${left}" y="${H - 6}">mL/dk (ölçek 0–120; kategori sınırları 15, 30, 60)</text>`;
+        const ozet = est.items.map((i) => i.name + " " + Math.round(i.value)).join("; ");
+        wrap.innerHTML = `<div class="chart-title">Yöntemlere göre böbrek işlevi</div><svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${escapeHtml("Böbrek işlevi tahminleri (mL/dk): " + ozet)}" xmlns="http://www.w3.org/2000/svg">${g}</svg>`;
+      }
+
+      function renderDoseReference(dr) {
+        const wrap = document.getElementById("doseRefWrap");
+        if (!dr) { wrap.innerHTML = ""; return; }
+        const uyari = '<div class="msg-box msg-warn" style="margin-bottom:8px;">Bu bilgi resmi ilaç etiketinden alınmıştır; <strong>reçete değildir</strong>. Uygulanacak doz ve aralığı uzman belirler.</div>';
+        if (dr.durum !== "VAR") {
+          wrap.innerHTML = uyari + '<p class="calc-note">' + escapeHtml(dr.mesaj) + "</p>";
+          return;
+        }
+        const tablo = (b) => {
+          const satirlar = dr.kolonlar.map((k, i) => `<tr><td>${escapeHtml(k)}</td><td class="num">${escapeHtml(b.sonuc[i])}</td></tr>`).join("");
+          return `<table class="calc-table"><thead><tr><th>Böbrek işlevi normalken uygulanan rejim</th><th>Bu bantta etiket dozu</th></tr></thead><tbody>${satirlar}</tbody></table>`;
+        };
+        let html = uyari;
+        if (dr.kritik) {
+          html += '<div class="msg-box msg-err" style="margin-bottom:8px;">Kritik bulgu var: bu tablo tek başına kullanılamaz; hangi bandın uygulanacağı uzman tarafından belirlenmelidir.</div>';
+        }
+        html += `<p style="margin:0 0 6px 0;"><strong>${escapeHtml(dr.ilac)}</strong> · Etiket bandı: <strong>${escapeHtml(dr.band.etiket)}</strong> (Cockcroft-Gault${dr.duzeltilmisKilo ? ", düzeltilmiş kilo" : ""} = ${Math.round(dr.cgDeger)} mL/dk) · ${escapeHtml(dr.band.etiketMetni)}</p>`;
+        html += '<div class="calc-table-wrap">' + tablo(dr.band) + "</div>";
+        if (dr.uzmanKarari) {
+          html += `<div class="msg-box msg-err" style="margin:8px 0;"><strong>Uzman kararı gerekir:</strong> kilo ideal kilonun %120'sini aşıyor. Düzeltilmiş kiloyla seçilen bant (birincil, muhafazakâr) ile gerçek kiloyla seçilen bant (${escapeHtml(dr.bandGercekKilo.etiket)}, CG = ${Math.round(dr.cgGercekDeger)} mL/dk) farklı. Hangi bandın uygulanacağını uzman belirler.</div>`;
+          html += '<div class="calc-table-wrap">' + tablo(dr.bandGercekKilo) + "</div>";
+        }
+        if (dr.farkli) {
+          html += `<p style="margin:8px 0 6px 0;"><strong>Dikkat:</strong> en düşük mL/dk tahmini (${Math.round(dr.dusukDeger)}) farklı bir etiket bandına denk geliyor: <strong>${escapeHtml(dr.dusukBand.etiket)}</strong> (${escapeHtml(dr.dusukBand.etiketMetni)}). Bant seçimi uzmana aittir.</p>`;
+          html += '<div class="calc-table-wrap">' + tablo(dr.dusukBand) + "</div>";
+        }
+        html += "<ul class=\"bullet-list\">" + dr.notlar.map((x) => "<li>" + escapeHtml(x) + "</li>").join("") + "</ul>";
+        html += `<p class="calc-note">Kaynak: ${escapeHtml(dr.kaynak.baslik)}. <a href="${escapeHtml(dr.kaynak.url)}" target="_blank" rel="noopener noreferrer">Etiketi aç</a> (erişim: ${escapeHtml(dr.kaynak.erisim)}). Ölçüt: ${escapeHtml(dr.olcut)}.</p>`;
+        wrap.innerHTML = html;
+      }
+
+      function runEvaluation(e) {
+        if (e) e.preventDefault();
+
+        const data = {
+          age: parseNum("age"),
+          sex: document.getElementById("sex").value,
+          weightKg: parseNum("weightKg"),
+          heightCm: parseNum("heightCm"),
+          creatinine: parseNum("creatinine"),
+          creatinineUnit: document.getElementById("creatinineUnit").value,
+          cystatinC: parseNum("cystatinC"),
+          cystatinUnit: document.getElementById("cystatinUnit").value,
+          reportedRenalValue: parseNum("reportedRenalValue"),
+          renalValueType: document.getElementById("renalValueType").value,
+          antibiotic: document.getElementById("antibiotic").value.trim(),
+          indication: document.getElementById("indication").value.trim(),
+          currentRegimen: document.getElementById("currentRegimen").value.trim(),
+          notes: document.getElementById("notes").value.trim()
+        };
+
+        const caseId = generateCaseId();
+        const createdAt = new Date().toISOString().slice(0, 19);
+        const ev = evaluateCase(data);   // core.js: doğrulama, RAG, kontrol hesabı, etiket bandı (testlerle sınanır)
+
+        latestReport = {
+          case_id: caseId,
+          created_at: createdAt,
+          status: ev.status,
+          expert_review_required: true,
+          expert_review_completed: false,
+          reviewer_note: "",
+          patient_input: data,
+          validation_errors: ev.errors,
+          validation_warnings: ev.warnings,
+          calculation_notes: ev.calcNotes,
+          renal_estimates: ev.est,
+          dose_reference: ev.dose,
+          rag_summary: ev.rag.summary,
+          rag_matches: ev.rag.matches,
+          workflow_logs: ev.workflowLogs,
+          disclaimer: "Bu yazılım araştırma ve karar destek prototipidir. Reçete oluşturmaz; etiket referans dozu yalnızca bilgi amaçlıdır; tüm çıktılar uzman onayına tabidir."
+        };
+
+        renderReport(latestReport);
+
+        if (window.innerWidth && window.innerWidth < 1040) {
+
+          const rc = document.getElementById("reportCard");
+
+          if (rc && rc.scrollIntoView) rc.scrollIntoView({ behavior: "smooth", block: "start" });
+
+        }
+        showToast(`Vaka #${caseId} değerlendirildi.`);
+      }
+
+      function renderReport(r) {
+        document.getElementById("caseIdLabel").textContent = `VAKA NO: ${r.case_id}`;
+        document.getElementById("timestampLabel").textContent = `(${r.created_at})`;
+
+        const badge = document.getElementById("statusBadge");
+        badge.textContent = r.status;
+        badge.className = "badge " + ((r.validation_errors.length > 0 || (r.renal_estimates && r.renal_estimates.critical)) ? "badge-err" : "badge-warn");
+
+        const valContainer = document.getElementById("validationMessages");
+        valContainer.innerHTML = "";
+        if (r.validation_errors.length === 0 && r.validation_warnings.length === 0) {
+          valContainer.className = "msg-box msg-ok";
+          valContainer.textContent = "Kritik veri giriş hatası bulunmadı.";
+        } else {
+          valContainer.className = "";
+          r.validation_errors.forEach((err) => {
+            const div = document.createElement("div");
+            div.className = "msg-box msg-err";
+            div.textContent = "HATA: " + err;
+            valContainer.appendChild(div);
+          });
+          r.validation_warnings.forEach((warn) => {
+            const div = document.createElement("div");
+            div.className = "msg-box msg-warn";
+            div.textContent = "UYARI: " + warn;
+            valContainer.appendChild(div);
+          });
+        }
+
+        const tableWrap = document.getElementById("calcTableWrap");
+        const est = r.renal_estimates;
+        if (est && est.items.length > 0) {
+          const rows = est.items.map((i) => {
+            const ev = EVRE_ADLARI[evreSirasi(i.value)];
+            return `<tr><td>${escapeHtml(i.name)}</td><td class="num">${Math.round(i.value)}</td><td>${escapeHtml(i.unit)}</td><td>${escapeHtml(ev)}</td></tr>`;
+          }).join("");
+          tableWrap.innerHTML = `<table class="calc-table"><thead><tr><th>Yöntem</th><th>Sonuç</th><th>Birim</th><th>Kategori</th></tr></thead><tbody>${rows}</tbody></table>`;
+        } else {
+          tableWrap.innerHTML = "";
+        }
+
+        renderDoseReference(r.dose_reference);
+        document.getElementById("llmOutput").innerHTML = "";
+        renderKpis(r);
+        renderChart(r.renal_estimates);
+
+        const calcList = document.getElementById("calcNotesList");
+        calcList.innerHTML = "";
+        r.calculation_notes.forEach((n) => {
+          const li = document.createElement("li");
+          li.textContent = n;
+          calcList.appendChild(li);
+        });
+
+        document.getElementById("ragSummaryText").textContent = r.rag_summary;
+        const ragBox = document.getElementById("ragMatchesContainer");
+        ragBox.innerHTML = "";
+        r.rag_matches.forEach((m, idx) => {
+          const card = document.createElement("div");
+          card.className = "rag-card";
+          card.innerHTML = `
+            <div class="rag-meta">[${idx + 1}] ${m.tur === "etiket" ? "İLAÇ ETİKETİ" : "Arka plan literatür"} • ${escapeHtml(m.source)} • ${escapeHtml(m.id)}</div>
+            <div class="rag-title">${escapeHtml(m.title)}</div>
+            <p class="rag-body">${escapeHtml(m.text)}</p>
+          `;
+          ragBox.appendChild(card);
+        });
+
+        const logList = document.getElementById("workflowLogsList");
+        logList.innerHTML = "";
+        r.workflow_logs.forEach((l) => {
+          const li = document.createElement("li");
+          li.textContent = l;
+          logList.appendChild(li);
+        });
+
+        const expStatus = document.getElementById("expertApprovalStatus");
+        if (r.expert_review_completed) {
+          expStatus.textContent = `Uzman incelemesi kaydedildi (${r.reviewer_note || "Not eklenmedi"}). Reçete oluşturulmaz.`;
+          expStatus.style.color = "var(--ok-text)";
+        } else {
+          expStatus.textContent = "Durum: Uzman incelemesi/onayı bekleniyor (otomatik reçete üretilmez).";
+          expStatus.style.color = "var(--warn-text)";
+        }
+
+        document.getElementById("plainTextReport").textContent = buildPlainText(r);
+      }
+
+      function buildPlainText(r) {
+        const lines = [
+          `VAKA NO: ${r.case_id}`,
+          `Durum: ${r.status}`,
+          "",
+          "VERİ DOĞRULAMA"
+        ];
+
+        if (r.validation_errors.length === 0 && r.validation_warnings.length === 0) {
+          lines.push("Kritik veri giriş hatası bulunmadı.");
+        } else {
+          r.validation_errors.forEach((e) => lines.push("HATA: " + e));
+          r.validation_warnings.forEach((w) => lines.push("UYARI: " + w));
+        }
+
+        lines.push("", "HESAP / KURAL KONTROLÜ");
+        if (r.renal_estimates && r.renal_estimates.items.length > 0) {
+          lines.push("Kontrol hesabı (bilgi amaçlı):");
+          r.renal_estimates.items.forEach((i) => {
+            lines.push(`  - ${i.name}: ${Math.round(i.value)} ${i.unit} — ${EVRE_ADLARI[evreSirasi(i.value)]}`);
+          });
+        }
+        r.calculation_notes.forEach((n) => lines.push("• " + n));
+        if (r.llm_summary) {
+          lines.push("", `YAPAY ZEKÂ ÖZETİ (yerel model: ${r.llm_model}; güvenlik denetiminden geçti; uzman doğrulaması gerekir)`);
+          lines.push(r.llm_summary);
+        }
+        if (r.dose_reference) {
+          const dr = r.dose_reference;
+          lines.push("", "ETİKET REFERANS DOZ BİLGİSİ (reçete değildir)");
+          if (dr.durum !== "VAR") {
+            lines.push("• " + dr.mesaj);
+          } else {
+            lines.push(`İlaç: ${dr.ilac}`);
+            lines.push(`Kaynak: ${dr.kaynak.baslik} (${dr.kaynak.url}; erişim ${dr.kaynak.erisim})`);
+            lines.push(`Etiket bandı: ${dr.band.etiket} (Cockcroft-Gault${dr.duzeltilmisKilo ? ", düzeltilmiş kilo" : ""} ${Math.round(dr.cgDeger)} mL/dk) — ${dr.band.etiketMetni}`);
+            dr.kolonlar.forEach((k, i) => lines.push(`  - ${k} → ${dr.band.sonuc[i]}`));
+            if (dr.uzmanKarari) {
+              lines.push(`UZMAN KARARI GEREKİR: gerçek kiloyla seçilen bant ${dr.bandGercekKilo.etiket} (CG ${Math.round(dr.cgGercekDeger)} mL/dk) — ${dr.bandGercekKilo.etiketMetni}`);
+              dr.kolonlar.forEach((k, i) => lines.push(`  - ${k} → ${dr.bandGercekKilo.sonuc[i]}`));
+            }
+            if (dr.farkli) {
+              lines.push(`DİKKAT: En düşük kontrol tahmini (${Math.round(dr.dusukDeger)}) farklı banda denk geliyor: ${dr.dusukBand.etiket} — ${dr.dusukBand.etiketMetni}`);
+              dr.kolonlar.forEach((k, i) => lines.push(`  - ${k} → ${dr.dusukBand.sonuc[i]}`));
+            }
+            if (dr.kritik) lines.push("• KRİTİK BULGU: bu bilgi tek başına kullanılamaz; bant seçimi uzmana aittir.");
+            dr.notlar.forEach((x) => lines.push("• " + x));
+          }
+        }
+
+        lines.push("", "YEREL KAYNAK ARAMA (RAG)", r.rag_summary);
+        r.rag_matches.forEach((m, idx) => {
+          lines.push(`[${idx + 1}] ${m.tur === "etiket" ? "İLAÇ ETİKETİ" : "arka plan literatür"} (${m.source} | ${m.id}) ${m.title}`);
+          lines.push("    " + m.text);
+        });
+
+        lines.push("", "İŞ AKIŞI KAYDI");
+        r.workflow_logs.forEach((l) => lines.push("• " + l));
+
+        lines.push(
+          "",
+          `Uzman İnceleme Kaydı: ${r.expert_review_completed ? "Kaydedildi" : "Bekleniyor"}`,
+          "SONUÇ: Uzman incelemesi gereklidir. Bu prototip reçete oluşturmaz; etiket referans dozu yalnızca bilgi amaçlıdır."
+        );
+        return lines.join("\n");
+      }
+
+      function markExpertReviewed() {
+        if (!latestReport) {
+          showToast("Önce bir vaka değerlendirmesi çalıştırın.");
+          return;
+        }
+        latestReport.expert_review_completed = true;
+        latestReport.reviewer_note = document.getElementById("reviewerNote").value.trim();
+        renderReport(latestReport);
+        showToast("Uzman inceleme kaydı rapora işlendi.");
+      }
+
+      function copyReportText() {
+        if (!latestReport) {
+          showToast("Kopyalanacak rapor henüz oluşturulmadı.");
+          return;
+        }
+        const txt = buildPlainText(latestReport);
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(txt).then(
+            () => showToast("Rapor düz metin olarak panoya kopyalandı."),
+            () => fallbackCopy(txt)
+          );
+        } else {
+          fallbackCopy(txt);
+        }
+      }
+
+      function fallbackCopy(txt) {
+        const ta = document.createElement("textarea");
+        ta.value = txt;
+        document.body.appendChild(ta);
+        ta.select();
+        document.execCommand("copy");
+        document.body.removeChild(ta);
+        showToast("Rapor panoya kopyalandı.");
+      }
+
+      function downloadJsonReport() {
+        if (!latestReport) {
+          showToast("İndirilecek JSON raporu henüz oluşturulmadı.");
+          return;
+        }
+        const blob = new Blob([JSON.stringify(latestReport, null, 2)], { type: "application/json;charset=utf-8" });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement("a");
+        a.href = url;
+        a.download = `vaka_${latestReport.case_id}.json`;
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        URL.revokeObjectURL(url);
+        showToast(`vaka_${latestReport.case_id}.json indirildi.`);
+      }
+
+      function fillCase1() {
+        document.getElementById("age").value = "78";
+        document.getElementById("sex").value = "Kadın";
+        document.getElementById("weightKg").value = "64";
+        document.getElementById("heightCm").value = "";
+        document.getElementById("creatinine").value = "1.45";
+        document.getElementById("creatinineUnit").value = "mg/dL";
+        document.getElementById("cystatinC").value = "1.62";
+        document.getElementById("cystatinUnit").value = "mg/L";
+        document.getElementById("reportedRenalValue").value = "42";
+        document.getElementById("renalValueType").value = "eGFR (mL/dk/1.73m²)";
+        document.getElementById("antibiotic").value = "Vankomisin";
+        document.getElementById("indication").value = "İdrar yolu enfeksiyonu / bakteriyemi şüphesi";
+        document.getElementById("currentRegimen").value = "1000 mg IV 12 saatte bir (test verisi)";
+        document.getElementById("notes").value = "Geriatrik test vakasi; kreatinin ve sistatin C birlikte girildi, uzman onayi gerektirir.";
+        showToast("Örnek Vaka 1 dolduruldu.");
+      }
+
+      function fillCase3() {
+        document.getElementById("age").value = "72";
+        document.getElementById("sex").value = "Kadın";
+        document.getElementById("weightKg").value = "70";
+        document.getElementById("heightCm").value = "160";
+        document.getElementById("creatinine").value = "1.2";
+        document.getElementById("creatinineUnit").value = "mg/dL";
+        document.getElementById("cystatinC").value = "";
+        document.getElementById("reportedRenalValue").value = "47";
+        document.getElementById("renalValueType").value = "CrCl – Cockcroft-Gault (mL/dk)";
+        document.getElementById("antibiotic").value = "Sefepim";
+        document.getElementById("indication").value = "Hastane kökenli pnömoni";
+        document.getElementById("currentRegimen").value = "2 g IV 8 saatte bir (test verisi)";
+        document.getElementById("notes").value = "72 yas kadin test vakasi; tum yontemler orta duzey azalma gosterir.";
+        showToast("Örnek Vaka 3 dolduruldu.");
+      }
+
+      function fillCase2() {
+        document.getElementById("age").value = "84";
+        document.getElementById("sex").value = "Erkek";
+        document.getElementById("weightKg").value = "58";
+        document.getElementById("heightCm").value = "168";
+        document.getElementById("creatinine").value = "0.95";
+        document.getElementById("creatinineUnit").value = "mg/dL";
+        document.getElementById("cystatinC").value = "1.85";
+        document.getElementById("cystatinUnit").value = "mg/L";
+        document.getElementById("reportedRenalValue").value = "38";
+        document.getElementById("renalValueType").value = "eGFR (mL/dk/1.73m²)";
+        document.getElementById("antibiotic").value = "Piperasilin-tazobaktam";
+        document.getElementById("indication").value = "Pnömoni";
+        document.getElementById("currentRegimen").value = "4.5 g IV 8 saatte bir (test verisi)";
+        document.getElementById("notes").value = "84 yas erkek test vakasi; dusuk kreatinin ve yuksek sistatin C birlikte girildi.";
+        showToast("Örnek Vaka 2 dolduruldu.");
+      }
+
+      function clearForm() {
+        document.getElementById("caseForm").reset();
+        document.getElementById("reviewerNote").value = "";
+        latestReport = null;
+        document.getElementById("caseIdLabel").textContent = "VAKA NO: —";
+        document.getElementById("timestampLabel").textContent = "";
+        const badge = document.getElementById("statusBadge");
+        badge.textContent = "DEĞERLENDİRME BEKLENİYOR";
+        badge.className = "badge badge-warn";
+        document.getElementById("validationMessages").className = "msg-box msg-ok";
+        document.getElementById("validationMessages").textContent = "Form temizlendi. Yeni bir vaka girebilir veya örnek vaka seçebilirsin.";
+        document.getElementById("calcTableWrap").innerHTML = "";
+        document.getElementById("doseRefWrap").innerHTML = "";
+        document.getElementById("kpiGrid").innerHTML = "";
+        document.getElementById("llmOutput").innerHTML = "";
+        document.getElementById("calcChartWrap").innerHTML = "";
+        document.getElementById("calcNotesList").innerHTML = "<li>Doz bilgisi yalnızca resmi ilaç etiketinden alınan referanstır; reçete değildir ve uzman onayı gerekir.</li>";
+        document.getElementById("ragSummaryText").textContent = "Vaka çalıştırıldığında ilgili literatür pasajları burada listelenir.";
+        document.getElementById("ragMatchesContainer").innerHTML = "";
+        document.getElementById("workflowLogsList").innerHTML = "<li>Görevler henüz başlatılmadı.</li>";
+        document.getElementById("expertApprovalStatus").textContent = "Durum: Uzman incelemesi/onayı bekleniyor (otomatik reçete üretilmez).";
+        document.getElementById("expertApprovalStatus").style.color = "var(--warn-text)";
+        document.getElementById("plainTextReport").textContent = "Henüz rapor üretilmedi.";
+        showToast("Form temizlendi.");
+      }
+
+      function escapeHtml(str) {
+        return String(str)
+          .replace(/&/g, "&amp;")
+          .replace(/</g, "&lt;")
+          .replace(/>/g, "&gt;")
+          .replace(/"/g, "&quot;");
+      }
+
+      document.getElementById("btnEval").addEventListener("click", () => runEvaluation());
+      document.getElementById("btnCase1").addEventListener("click", fillCase1);
+      document.getElementById("btnCase2").addEventListener("click", fillCase2);
+      document.getElementById("btnCase3").addEventListener("click", fillCase3);
+      document.getElementById("btnPrint").addEventListener("click", () => window.print());
+      document.getElementById("btnLlm").addEventListener("click", runLlmSummary);
+
+      function applyTheme(t) {
+        try { document.documentElement.setAttribute("data-theme", t); } catch (e) { /* test ortamı */ }
+        const b = document.getElementById("btnTheme");
+        if (b) b.textContent = t === "dark" ? "Açık tema" : "Koyu tema";
+      }
+      (function initTheme() {
+        let t = null;
+        try { t = localStorage.getItem("theme"); } catch (e) { /* depolama kapalı */ }
+        if (!t && window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches) t = "dark";
+        applyTheme(t || "light");
+        document.getElementById("btnTheme").addEventListener("click", () => {
+          const yeni = document.documentElement.getAttribute("data-theme") === "dark" ? "light" : "dark";
+          applyTheme(yeni);
+          try { localStorage.setItem("theme", yeni); } catch (e) { /* yoksay */ }
+        });
+        if (window.addEventListener) {
+          let onceki = null;
+          window.addEventListener("beforeprint", () => { onceki = document.documentElement.getAttribute("data-theme"); document.documentElement.setAttribute("data-theme", "light"); });
+          window.addEventListener("afterprint", () => { if (onceki) document.documentElement.setAttribute("data-theme", onceki); });
+        }
+      })();
+      document.getElementById("btnClear").addEventListener("click", clearForm);
+      document.getElementById("btnCopy").addEventListener("click", copyReportText);
+      document.getElementById("btnJson").addEventListener("click", downloadJsonReport);
+      document.getElementById("btnApprove").addEventListener("click", markExpertReviewed);
+      document.getElementById("caseForm").addEventListener("submit", runEvaluation);
+    })();
+  </script>
+</body>
+</html>

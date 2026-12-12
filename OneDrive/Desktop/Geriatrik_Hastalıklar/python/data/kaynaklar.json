@@ -1,0 +1,86 @@
+[
+  {
+    "id": "dowling2013",
+    "baslik": "GFR denklemleri yaşlılarda kreatinin klerensini yüksek tahmin eder",
+    "atif": "Dowling vd., 2013, Pharmacotherapy 33(9):912-921",
+    "metin": "Yaşlı bireylerde MDRD ve CKD-EPI denklemleri Cockcroft-Gault'a göre kreatinin klerensini daha yüksek tahmin etme eğilimindedir ve renal ilaç dozlamasında doz kategorisi uyumsuzluğuna yol açabilir. Renal doz değerlendirmesinde hangi denklemin kullanıldığı belirtilmelidir."
+  },
+  {
+    "id": "yuan2024",
+    "baslik": "Sistatin C ve kreatinin eGFR farkı, kas kütlesi ve kırılganlık",
+    "atif": "Yuan vd., 2024, J Am Geriatr Soc 72(10):3163-3170",
+    "metin": "İleri yaştaki erkeklerde kreatinin ve sistatin C ile hesaplanan eGFR arasındaki fark kas kütlesi ve kırılganlıkla ilişkilidir. Yaşlılarda yalnızca serum kreatinine güvenmek yetersiz olabilir; kas kütlesi azalması durumunda böbrek işlevi olduğundan iyi görünür."
+  },
+  {
+    "id": "erstad2023",
+    "baslik": "Düşük yağsız kütlede ilaç dozlaması ve sistatin C",
+    "atif": "Erstad & Nix, 2023, Am J Health-Syst Pharm 80(12):712-718",
+    "metin": "Kas atrofisi, yetersiz beslenme ve kronik hastalıkta kreatinine dayalı hesaplar böbrek işlevini olduğundan yüksek gösterebilir ve doz kararlarını etkiler. Sistatin C bazı hastalarda ek bilgi sağlar ancak her ölçümün kendi sınırlılıkları vardır."
+  },
+  {
+    "id": "rybak2020",
+    "baslik": "Vankomisin terapötik izlem uzlaşı kılavuzu",
+    "atif": "Rybak vd., 2020, Am J Health-Syst Pharm 77(11):835-864",
+    "metin": "Ciddi MRSA enfeksiyonlarında vankomisin için tek bir kan düzeyi yerine AUC temelli izlem önerilir. Maruziyet ile nefrotoksisite ilişkilidir; farmakokinetik hesaplar ayrı araçlarla ve uzman denetiminde yürütülmelidir."
+  },
+  {
+    "id": "awdishu2016",
+    "baslik": "Böbrek işlevine duyarlı gerçek zamanlı reçete uyarıları",
+    "atif": "Awdishu vd., 2016, J Am Med Inform Assoc 23(3):609-616",
+    "metin": "Böbrek hastalığında elektronik reçete sırasında verilen gerçek zamanlı uyarılar uygun doz düzenleme veya ilaç kesme oranını artırmıştır (müdahale %17, kontrol %5,7). Yeni reçete anındaki uyarılar daha etkilidir."
+  },
+  {
+    "id": "eyre2026",
+    "baslik": "Kılavuza dayalı RAG antibiyotik sohbet sistemi değerlendirmesi",
+    "atif": "Eyre vd., 2026, J Infect 93(2):106789",
+    "metin": "Yerel antibiyotik kılavuzlarına dayalı RAG sisteminde simüle soruların %87'si tamamen doğru bulunmuştur; ancak böbrek fonksiyon bozukluğu gibi karmaşık koşullarda hatalar sürmüştür. Klinisyen onayı olmadan güvenli doz kararı garanti edilemez."
+  },
+  {
+    "id": "ioannou2026",
+    "baslik": "Böbrek işlevine göre uygunsuz antimikrobiyal dozlama",
+    "atif": "Ioannou vd., 2026, Medicina 62(4):743",
+    "metin": "Üçüncü basamak hastanede 235 hastanın %15,7'sinde en az bir uygunsuz antimikrobiyal doz saptanmıştır; hatalı dozlanan grubun yaş ortalaması daha yüksektir."
+  },
+  {
+    "id": "liu2025",
+    "baslik": "Biyomedikal LLM uygulamalarında RAG meta-analizi",
+    "atif": "Liu vd., 2025, J Am Med Inform Assoc 32(4):605-615",
+    "metin": "RAG eklenmesi temel LLM'e göre olumlu etki göstermiştir (OR 1,35; %95 GA 1,19-1,53); bu doğrudan %35 doğruluk artışı demek değildir ve belirli bir ilaç doz kararı için tek başına kanıt sayılmaz."
+  },
+  {
+    "id": "collaco2026",
+    "baslik": "Sağlıkta Agentic AI kapsam derlemesi",
+    "atif": "Collaco vd., 2026, npj Digit Med 9:345",
+    "metin": "Agentic AI için hasta içeren klinik kanıt çok sınırlıdır; her araç kullanan dil modeli gelişmiş ajan sayılamaz ve gerçek kullanım için güvenlik denetimi gerekir."
+  },
+  {
+    "id": "yang2026",
+    "baslik": "Tıpta RAG kapsam derlemesi: teknik uygulamalar ve etik",
+    "atif": "Yang vd., 2026, Cell Rep Med, 102927",
+    "metin": "251 tıbbi RAG çalışması incelenmiştir. Dış belgelerden bilgi çekmek yanıtları kaynaklara dayandırmayı amaçlar; ancak bilgi getirme başarısı tek başına klinik karar doğruluğunu kanıtlamaz. Farklı hasta gruplarında sınama, güvenlik değerlendirmesi, etik denetim ve çok dillilik bakımından eksikler bildirilmiştir; doğru kaynak seçimi ve uzman doğrulaması gerekir."
+  },
+  {
+    "id": "xu2026",
+    "baslik": "Sağlıkta yapay zekâ ajanları kapsamlı derleme",
+    "atif": "Xu vd., 2026, J Biomed Inform 179:105045",
+    "metin": "200'den fazla çalışma incelenmiştir. Ajan mimarileri birden çok görevi koordine edebilir ancak araştırmaların büyük bölümü test ortamında yapılmıştır. Gerçek hastane süreçleri için veri gizliliği, güvenilirlik, hesap verebilirlik ve ölçülebilir klinik başarı önemlidir; veri doğrulama, kaynak erişimi ve uzman kontrolü ayrı sorumluluklarla tasarlanabilir."
+  },
+  {
+    "id": "chen2025",
+    "baslik": "Vankomisin maruziyeti: popülasyon farmakokinetiği, Bayes ve makine öğrenmesi",
+    "atif": "Chen vd., 2025, Microbiol Spectr 13(5):e00499-25",
+    "metin": "Sepsis hastalarında (MIMIC-IV, 4.059 kişi) popülasyon farmakokinetiği, Bayes, makine öğrenmesi ve hibrit modeller karşılaştırılmıştır. İlaç düzeyi ölçümü varken Bayes modeli en iyi sonucu vermiştir (MAPE %13,37); tek bir model her veri koşulunda en iyi değildir. Güvenli karar desteği dil modeli dışında hesaplama ve farmakokinetik doğrulama araçları gerektirebilir."
+  },
+  {
+    "id": "miao2025",
+    "baslik": "Tıp ve hemşirelikte RAG kapsam derlemesi",
+    "atif": "Miao vd., 2025, J Med Internet Res 27:e80557",
+    "metin": "917 kayıttan 67 çalışma incelenmiştir; altısı ajan tabanlı RAG olarak sınıflanmıştır. Birçok çalışmada akıl yürütme süreçleri, klinik iş akışına uyum ve etik değerlendirme sınırlıdır. Belge arama, klinik bağlamı anlama ve güvenlik denetimi birlikte tasarlanmalıdır."
+  },
+  {
+    "id": "amugongo2025",
+    "baslik": "Sağlıkta büyük dil modelleri için RAG sistematik derlemesi",
+    "atif": "Amugongo vd., 2025, PLOS Digit Health 4(6):e0000877",
+    "metin": "70 çalışma incelenmiştir. Çalışmaların çoğunda İngilizce veriler ve genel amaçlı ticari modeller kullanılmış, performans ölçütleri standart değildir; mahremiyet, önyargı, güvenlik ve açıklanabilirlik yeterince araştırılmamıştır. Kaynak gösterme yararlıdır ancak yalnızca kaynak getiren bir sistem hatasız sayılamaz."
+  }
+]

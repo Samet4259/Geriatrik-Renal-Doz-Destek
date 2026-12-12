@@ -1,0 +1,76 @@
+{
+  "_uyari": "ÖĞRENCİ PROTOTİPİ. Bu dosya klinik doğrulanmamıştır ve mg cinsinden doz içermez. Kullanım öncesi güncel prospektüs, yerel kılavuz ve klinik eczacı/enfeksiyon hastalıkları uzmanı ile doğrulanmalıdır. 'kaynaklar' alanı yalnızca ARKA PLAN literatürdür (genel denklem/izlem bilgisi); ilaca özgü doz bilgisi 'doz_anahtari' ile doz_tablolari.json ve etiket pasajlarından gelir.",
+  "vankomisin": {
+    "sinif": "Glikopeptid",
+    "renal_doz_ayari": "gerekli",
+    "not": "Nefrotoksisite riski vardır; AUC temelli izlem önerilir ve doz kararı farmakokinetik hesap ve uzman denetimi gerektirir.",
+    "kaynaklar": [
+      "rybak2020",
+      "chen2025"
+    ]
+  },
+  "gentamisin": {
+    "sinif": "Aminoglikozid",
+    "renal_doz_ayari": "gerekli",
+    "not": "Nefrotoksik ve ototoksiktir; yaşlıda doz aralığı ve serum düzeyi izlemi uzman tarafından belirlenmelidir.",
+    "kaynaklar": [
+      "dowling2013"
+    ]
+  },
+  "siprofloksasin": {
+    "sinif": "Florokinolon",
+    "renal_doz_ayari": "gerekli",
+    "not": "Böbrek yetmezliğinde doz/aralık ayarı gerekir; yaşlıda santral sinir sistemi ve tendon yan etkileri açısından dikkat gerekir.",
+    "kaynaklar": [
+      "dowling2013",
+      "erstad2023"
+    ],
+    "doz_anahtari": "siprofloksasin"
+  },
+  "sefepim": {
+    "sinif": "Sefalosporin",
+    "renal_doz_ayari": "gerekli",
+    "not": "Renal bozuklukta doz ayarlanmazsa nörotoksisite bildirilmiştir; güncel prospektüs kontrol edilmelidir.",
+    "kaynaklar": [
+      "dowling2013",
+      "erstad2023"
+    ],
+    "doz_anahtari": "sefepim"
+  },
+  "meropenem": {
+    "sinif": "Karbapenem",
+    "renal_doz_ayari": "gerekli",
+    "not": "Klerense göre doz/aralık düzenlemesi gerekir.",
+    "kaynaklar": [
+      "dowling2013",
+      "erstad2023"
+    ],
+    "doz_anahtari": "meropenem"
+  },
+  "piperasilin-tazobaktam": {
+    "sinif": "Penisilin + beta-laktamaz inhibitörü",
+    "renal_doz_ayari": "gerekli",
+    "not": "Klerense göre doz/aralık düzenlemesi gerekir.",
+    "kaynaklar": [
+      "dowling2013",
+      "erstad2023"
+    ],
+    "doz_anahtari": "piperasilin"
+  },
+  "trimetoprim-sulfametoksazol": {
+    "sinif": "Folat antagonisti kombinasyonu",
+    "renal_doz_ayari": "gerekli",
+    "not": "Hiperkalemi ve kreatinin artışı yapabilir; böbrek işlevi ve potasyum izlenmelidir.",
+    "kaynaklar": [
+      "erstad2023"
+    ]
+  },
+  "nitrofurantoin": {
+    "sinif": "Üriner antiseptik",
+    "renal_doz_ayari": "ilaca özgü",
+    "not": "Düşük klerensde etkinlik ve güvenlik sorunu vardır; yaşlılarda kullanım kısıtları için güncel kılavuz kontrol edilmelidir.",
+    "kaynaklar": [
+      "dowling2013"
+    ]
+  }
+}

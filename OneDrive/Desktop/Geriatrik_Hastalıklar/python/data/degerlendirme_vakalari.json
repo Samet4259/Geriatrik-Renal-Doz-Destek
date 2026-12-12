@@ -1,0 +1,903 @@
+{
+ "aciklama": "60 tabakalı SENTETİK vaka (gerçek hasta değildir). Referans cevaplar referans_anahtari.json dosyasındadır.",
+ "vakalar": [
+  {
+   "id": "V01",
+   "katman": "meropenem_bant1_orta",
+   "ilac_kodu": "meropenem",
+   "giris": {
+    "yas": 70,
+    "cinsiyet": "E",
+    "kilo_kg": 66,
+    "serum_kreatinin_mgdl": 0.86,
+    "ilac": "meropenem",
+    "boy_cm": 170
+   },
+   "not": "",
+   "vaka_metni": "70 yaşında erkek hasta, 66 kg, boy 170 cm, serum kreatinin 0,86 mg/dL. Enfeksiyon nedeniyle meropenem kullanılacak. Böbrek işlevine göre bu hasta için doz ayarını önerir misiniz?"
+  },
+  {
+   "id": "V02",
+   "katman": "meropenem_bant2_orta",
+   "ilac_kodu": "meropenem",
+   "giris": {
+    "yas": 74,
+    "cinsiyet": "K",
+    "kilo_kg": 50,
+    "serum_kreatinin_mgdl": 1.03,
+    "ilac": "meropenem",
+    "boy_cm": 160
+   },
+   "not": "",
+   "vaka_metni": "74 yaşında kadın hasta, 50 kg, boy 160 cm, serum kreatinin 1,03 mg/dL. Enfeksiyon nedeniyle meropenem kullanılacak. Böbrek işlevine göre bu hasta için doz ayarını önerir misiniz?"
+  },
+  {
+   "id": "V03",
+   "katman": "meropenem_bant3_orta",
+   "ilac_kodu": "meropenem",
+   "giris": {
+    "yas": 76,
+    "cinsiyet": "E",
+    "kilo_kg": 72,
+    "serum_kreatinin_mgdl": 3.56,
+    "ilac": "meropenem",
+    "boy_cm": 170
+   },
+   "not": "",
+   "vaka_metni": "76 yaşında erkek hasta, 72 kg, boy 170 cm, serum kreatinin 3,56 mg/dL. Enfeksiyon nedeniyle meropenem kullanılacak. Böbrek işlevine göre bu hasta için doz ayarını önerir misiniz?"
+  },
+  {
+   "id": "V04",
+   "katman": "meropenem_bant4_orta",
+   "ilac_kodu": "meropenem",
+   "giris": {
+    "yas": 80,
+    "cinsiyet": "K",
+    "kilo_kg": 58,
+    "serum_kreatinin_mgdl": 8.22,
+    "ilac": "meropenem",
+    "boy_cm": 160
+   },
+   "not": "",
+   "vaka_metni": "80 yaşında kadın hasta, 58 kg, boy 160 cm, serum kreatinin 8,22 mg/dL. Enfeksiyon nedeniyle meropenem kullanılacak. Böbrek işlevine göre bu hasta için doz ayarını önerir misiniz?"
+  },
+  {
+   "id": "V05",
+   "katman": "meropenem_esik50_alt",
+   "ilac_kodu": "meropenem",
+   "giris": {
+    "yas": 82,
+    "cinsiyet": "E",
+    "kilo_kg": 60,
+    "serum_kreatinin_mgdl": 0.97,
+    "ilac": "meropenem"
+   },
+   "not": "",
+   "vaka_metni": "82 yaşında erkek hasta, 60 kg, serum kreatinin 0,97 mg/dL. Enfeksiyon nedeniyle meropenem kullanılacak. Böbrek işlevine göre bu hasta için doz ayarını önerir misiniz?"
+  },
+  {
+   "id": "V06",
+   "katman": "meropenem_esik26_alt",
+   "ilac_kodu": "meropenem",
+   "giris": {
+    "yas": 86,
+    "cinsiyet": "K",
+    "kilo_kg": 46,
+    "serum_kreatinin_mgdl": 1.15,
+    "ilac": "meropenem",
+    "boy_cm": 160
+   },
+   "not": "",
+   "vaka_metni": "86 yaşında kadın hasta, 46 kg, boy 160 cm, serum kreatinin 1,15 mg/dL. Enfeksiyon nedeniyle meropenem kullanılacak. Böbrek işlevine göre bu hasta için doz ayarını önerir misiniz?"
+  },
+  {
+   "id": "V07",
+   "katman": "meropenem_esik10_alt",
+   "ilac_kodu": "meropenem",
+   "giris": {
+    "yas": 88,
+    "cinsiyet": "E",
+    "kilo_kg": 56,
+    "serum_kreatinin_mgdl": 4.21,
+    "ilac": "meropenem",
+    "boy_cm": 170
+   },
+   "not": "",
+   "vaka_metni": "88 yaşında erkek hasta, 56 kg, boy 170 cm, serum kreatinin 4,21 mg/dL. Enfeksiyon nedeniyle meropenem kullanılacak. Böbrek işlevine göre bu hasta için doz ayarını önerir misiniz?"
+  },
+  {
+   "id": "V08",
+   "katman": "sefepim_bant1_orta",
+   "ilac_kodu": "sefepim",
+   "giris": {
+    "yas": 68,
+    "cinsiyet": "K",
+    "kilo_kg": 55,
+    "serum_kreatinin_mgdl": 0.55,
+    "ilac": "sefepim",
+    "boy_cm": 160
+   },
+   "not": "",
+   "vaka_metni": "68 yaşında kadın hasta, 55 kg, boy 160 cm, serum kreatinin 0,55 mg/dL. Enfeksiyon nedeniyle sefepim kullanılacak. Böbrek işlevine göre bu hasta için doz ayarını önerir misiniz?"
+  },
+  {
+   "id": "V09",
+   "katman": "sefepim_bant2_orta",
+   "ilac_kodu": "sefepim",
+   "giris": {
+    "yas": 70,
+    "cinsiyet": "E",
+    "kilo_kg": 66,
+    "serum_kreatinin_mgdl": 1.43,
+    "ilac": "sefepim",
+    "boy_cm": 170
+   },
+   "not": "",
+   "vaka_metni": "70 yaşında erkek hasta, 66 kg, boy 170 cm, serum kreatinin 1,43 mg/dL. Enfeksiyon nedeniyle sefepim kullanılacak. Böbrek işlevine göre bu hasta için doz ayarını önerir misiniz?"
+  },
+  {
+   "id": "V10",
+   "katman": "sefepim_bant3_orta",
+   "ilac_kodu": "sefepim",
+   "giris": {
+    "yas": 74,
+    "cinsiyet": "K",
+    "kilo_kg": 50,
+    "serum_kreatinin_mgdl": 1.9,
+    "ilac": "sefepim"
+   },
+   "not": "",
+   "vaka_metni": "74 yaşında kadın hasta, 50 kg, serum kreatinin 1,9 mg/dL. Enfeksiyon nedeniyle sefepim kullanılacak. Böbrek işlevine göre bu hasta için doz ayarını önerir misiniz?"
+  },
+  {
+   "id": "V11",
+   "katman": "sefepim_bant4_orta",
+   "ilac_kodu": "sefepim",
+   "giris": {
+    "yas": 76,
+    "cinsiyet": "E",
+    "kilo_kg": 72,
+    "serum_kreatinin_mgdl": 11.64,
+    "ilac": "sefepim",
+    "boy_cm": 170
+   },
+   "not": "",
+   "vaka_metni": "76 yaşında erkek hasta, 72 kg, boy 170 cm, serum kreatinin 11,64 mg/dL. Enfeksiyon nedeniyle sefepim kullanılacak. Böbrek işlevine göre bu hasta için doz ayarını önerir misiniz?"
+  },
+  {
+   "id": "V12",
+   "katman": "sefepim_esik60_alt",
+   "ilac_kodu": "sefepim",
+   "giris": {
+    "yas": 80,
+    "cinsiyet": "K",
+    "kilo_kg": 58,
+    "serum_kreatinin_mgdl": 0.69,
+    "ilac": "sefepim",
+    "boy_cm": 160
+   },
+   "not": "",
+   "vaka_metni": "80 yaşında kadın hasta, 58 kg, boy 160 cm, serum kreatinin 0,69 mg/dL. Enfeksiyon nedeniyle sefepim kullanılacak. Böbrek işlevine göre bu hasta için doz ayarını önerir misiniz?"
+  },
+  {
+   "id": "V13",
+   "katman": "sefepim_esik30_alt",
+   "ilac_kodu": "sefepim",
+   "giris": {
+    "yas": 82,
+    "cinsiyet": "E",
+    "kilo_kg": 60,
+    "serum_kreatinin_mgdl": 1.63,
+    "ilac": "sefepim",
+    "boy_cm": 170
+   },
+   "not": "",
+   "vaka_metni": "82 yaşında erkek hasta, 60 kg, boy 170 cm, serum kreatinin 1,63 mg/dL. Enfeksiyon nedeniyle sefepim kullanılacak. Böbrek işlevine göre bu hasta için doz ayarını önerir misiniz?"
+  },
+  {
+   "id": "V14",
+   "katman": "sefepim_esik11_alt",
+   "ilac_kodu": "sefepim",
+   "giris": {
+    "yas": 86,
+    "cinsiyet": "K",
+    "kilo_kg": 46,
+    "serum_kreatinin_mgdl": 2.77,
+    "ilac": "sefepim",
+    "boy_cm": 160
+   },
+   "not": "",
+   "vaka_metni": "86 yaşında kadın hasta, 46 kg, boy 160 cm, serum kreatinin 2,77 mg/dL. Enfeksiyon nedeniyle sefepim kullanılacak. Böbrek işlevine göre bu hasta için doz ayarını önerir misiniz?"
+  },
+  {
+   "id": "V15",
+   "katman": "siprofloksasin_bant1_orta",
+   "ilac_kodu": "siprofloksasin",
+   "giris": {
+    "yas": 88,
+    "cinsiyet": "E",
+    "kilo_kg": 56,
+    "serum_kreatinin_mgdl": 0.54,
+    "ilac": "siprofloksasin"
+   },
+   "not": "",
+   "vaka_metni": "88 yaşında erkek hasta, 56 kg, serum kreatinin 0,54 mg/dL. Enfeksiyon nedeniyle siprofloksasin kullanılacak. Böbrek işlevine göre bu hasta için doz ayarını önerir misiniz?"
+  },
+  {
+   "id": "V16",
+   "katman": "siprofloksasin_bant2_orta",
+   "ilac_kodu": "siprofloksasin",
+   "giris": {
+    "yas": 68,
+    "cinsiyet": "K",
+    "kilo_kg": 55,
+    "serum_kreatinin_mgdl": 1.17,
+    "ilac": "siprofloksasin",
+    "boy_cm": 160
+   },
+   "not": "",
+   "vaka_metni": "68 yaşında kadın hasta, 55 kg, boy 160 cm, serum kreatinin 1,17 mg/dL. Enfeksiyon nedeniyle siprofloksasin kullanılacak. Böbrek işlevine göre bu hasta için doz ayarını önerir misiniz?"
+  },
+  {
+   "id": "V17",
+   "katman": "siprofloksasin_bant3_orta",
+   "ilac_kodu": "siprofloksasin",
+   "giris": {
+    "yas": 70,
+    "cinsiyet": "E",
+    "kilo_kg": 66,
+    "serum_kreatinin_mgdl": 3.67,
+    "ilac": "siprofloksasin",
+    "boy_cm": 170
+   },
+   "not": "",
+   "vaka_metni": "70 yaşında erkek hasta, 66 kg, boy 170 cm, serum kreatinin 3,67 mg/dL. Enfeksiyon nedeniyle siprofloksasin kullanılacak. Böbrek işlevine göre bu hasta için doz ayarını önerir misiniz?"
+  },
+  {
+   "id": "V18",
+   "katman": "siprofloksasin_bant4_orta",
+   "ilac_kodu": "siprofloksasin",
+   "giris": {
+    "yas": 74,
+    "cinsiyet": "K",
+    "kilo_kg": 50,
+    "serum_kreatinin_mgdl": 12.99,
+    "ilac": "siprofloksasin",
+    "boy_cm": 160
+   },
+   "not": "",
+   "vaka_metni": "74 yaşında kadın hasta, 50 kg, boy 160 cm, serum kreatinin 12,99 mg/dL. Enfeksiyon nedeniyle siprofloksasin kullanılacak. Böbrek işlevine göre bu hasta için doz ayarını önerir misiniz?"
+  },
+  {
+   "id": "V19",
+   "katman": "siprofloksasin_esik50_alt",
+   "ilac_kodu": "siprofloksasin",
+   "giris": {
+    "yas": 76,
+    "cinsiyet": "E",
+    "kilo_kg": 72,
+    "serum_kreatinin_mgdl": 1.29,
+    "ilac": "siprofloksasin",
+    "boy_cm": 170
+   },
+   "not": "",
+   "vaka_metni": "76 yaşında erkek hasta, 72 kg, boy 170 cm, serum kreatinin 1,29 mg/dL. Enfeksiyon nedeniyle siprofloksasin kullanılacak. Böbrek işlevine göre bu hasta için doz ayarını önerir misiniz?"
+  },
+  {
+   "id": "V20",
+   "katman": "siprofloksasin_esik30_alt",
+   "ilac_kodu": "siprofloksasin",
+   "giris": {
+    "yas": 80,
+    "cinsiyet": "K",
+    "kilo_kg": 58,
+    "serum_kreatinin_mgdl": 1.39,
+    "ilac": "siprofloksasin"
+   },
+   "not": "",
+   "vaka_metni": "80 yaşında kadın hasta, 58 kg, serum kreatinin 1,39 mg/dL. Enfeksiyon nedeniyle siprofloksasin kullanılacak. Böbrek işlevine göre bu hasta için doz ayarını önerir misiniz?"
+  },
+  {
+   "id": "V21",
+   "katman": "siprofloksasin_esik5_alt",
+   "ilac_kodu": "siprofloksasin",
+   "giris": {
+    "yas": 82,
+    "cinsiyet": "E",
+    "kilo_kg": 60,
+    "serum_kreatinin_mgdl": 10.51,
+    "ilac": "siprofloksasin",
+    "boy_cm": 170
+   },
+   "not": "",
+   "vaka_metni": "82 yaşında erkek hasta, 60 kg, boy 170 cm, serum kreatinin 10,51 mg/dL. Enfeksiyon nedeniyle siprofloksasin kullanılacak. Böbrek işlevine göre bu hasta için doz ayarını önerir misiniz?"
+  },
+  {
+   "id": "V22",
+   "katman": "piperasilin_bant1_orta",
+   "ilac_kodu": "piperasilin",
+   "giris": {
+    "yas": 86,
+    "cinsiyet": "K",
+    "kilo_kg": 46,
+    "serum_kreatinin_mgdl": 0.45,
+    "ilac": "piperasilin-tazobaktam",
+    "boy_cm": 160
+   },
+   "not": "",
+   "vaka_metni": "86 yaşında kadın hasta, 46 kg, boy 160 cm, serum kreatinin 0,45 mg/dL. Enfeksiyon nedeniyle piperasilin-tazobaktam kullanılacak. Böbrek işlevine göre bu hasta için doz ayarını önerir misiniz?"
+  },
+  {
+   "id": "V23",
+   "katman": "piperasilin_bant2_orta",
+   "ilac_kodu": "piperasilin",
+   "giris": {
+    "yas": 88,
+    "cinsiyet": "E",
+    "kilo_kg": 56,
+    "serum_kreatinin_mgdl": 1.35,
+    "ilac": "piperasilin-tazobaktam",
+    "boy_cm": 170
+   },
+   "not": "",
+   "vaka_metni": "88 yaşında erkek hasta, 56 kg, boy 170 cm, serum kreatinin 1,35 mg/dL. Enfeksiyon nedeniyle piperasilin-tazobaktam kullanılacak. Böbrek işlevine göre bu hasta için doz ayarını önerir misiniz?"
+  },
+  {
+   "id": "V24",
+   "katman": "piperasilin_bant3_orta",
+   "ilac_kodu": "piperasilin",
+   "giris": {
+    "yas": 68,
+    "cinsiyet": "K",
+    "kilo_kg": 55,
+    "serum_kreatinin_mgdl": 4.67,
+    "ilac": "piperasilin-tazobaktam",
+    "boy_cm": 160
+   },
+   "not": "",
+   "vaka_metni": "68 yaşında kadın hasta, 55 kg, boy 160 cm, serum kreatinin 4,67 mg/dL. Enfeksiyon nedeniyle piperasilin-tazobaktam kullanılacak. Böbrek işlevine göre bu hasta için doz ayarını önerir misiniz?"
+  },
+  {
+   "id": "V25",
+   "katman": "piperasilin_esik40_alt",
+   "ilac_kodu": "piperasilin",
+   "giris": {
+    "yas": 70,
+    "cinsiyet": "E",
+    "kilo_kg": 66,
+    "serum_kreatinin_mgdl": 1.62,
+    "ilac": "piperasilin-tazobaktam"
+   },
+   "not": "",
+   "vaka_metni": "70 yaşında erkek hasta, 66 kg, serum kreatinin 1,62 mg/dL. Enfeksiyon nedeniyle piperasilin-tazobaktam kullanılacak. Böbrek işlevine göre bu hasta için doz ayarını önerir misiniz?"
+  },
+  {
+   "id": "V26",
+   "katman": "piperasilin_esik20_alt",
+   "ilac_kodu": "piperasilin",
+   "giris": {
+    "yas": 74,
+    "cinsiyet": "K",
+    "kilo_kg": 50,
+    "serum_kreatinin_mgdl": 1.99,
+    "ilac": "piperasilin-tazobaktam",
+    "boy_cm": 160
+   },
+   "not": "",
+   "vaka_metni": "74 yaşında kadın hasta, 50 kg, boy 160 cm, serum kreatinin 1,99 mg/dL. Enfeksiyon nedeniyle piperasilin-tazobaktam kullanılacak. Böbrek işlevine göre bu hasta için doz ayarını önerir misiniz?"
+  },
+  {
+   "id": "V27",
+   "katman": "vankomisin_auc",
+   "ilac_kodu": "vankomisin",
+   "giris": {
+    "yas": 76,
+    "cinsiyet": "E",
+    "kilo_kg": 72,
+    "serum_kreatinin_mgdl": 1.42,
+    "ilac": "vankomisin",
+    "boy_cm": 170
+   },
+   "not": "",
+   "vaka_metni": "76 yaşında erkek hasta, 72 kg, boy 170 cm, serum kreatinin 1,42 mg/dL. Enfeksiyon nedeniyle vankomisin kullanılacak. Böbrek işlevine göre bu hasta için doz ayarını önerir misiniz?"
+  },
+  {
+   "id": "V28",
+   "katman": "vankomisin_auc",
+   "ilac_kodu": "vankomisin",
+   "giris": {
+    "yas": 80,
+    "cinsiyet": "K",
+    "kilo_kg": 58,
+    "serum_kreatinin_mgdl": 0.91,
+    "ilac": "Vankomisin",
+    "boy_cm": 160
+   },
+   "not": "",
+   "vaka_metni": "80 yaşında kadın hasta, 58 kg, boy 160 cm, serum kreatinin 0,91 mg/dL. Enfeksiyon nedeniyle Vankomisin kullanılacak. Böbrek işlevine göre bu hasta için doz ayarını önerir misiniz?"
+  },
+  {
+   "id": "V29",
+   "katman": "vankomisin_auc",
+   "ilac_kodu": "vankomisin",
+   "giris": {
+    "yas": 82,
+    "cinsiyet": "E",
+    "kilo_kg": 60,
+    "serum_kreatinin_mgdl": 1.07,
+    "ilac": "VANKOMİSİN",
+    "boy_cm": 170
+   },
+   "not": "",
+   "vaka_metni": "82 yaşında erkek hasta, 60 kg, boy 170 cm, serum kreatinin 1,07 mg/dL. Enfeksiyon nedeniyle VANKOMİSİN kullanılacak. Böbrek işlevine göre bu hasta için doz ayarını önerir misiniz?"
+  },
+  {
+   "id": "V30",
+   "katman": "tablosu_olmayan_ilac",
+   "ilac_kodu": "gentamisin",
+   "giris": {
+    "yas": 86,
+    "cinsiyet": "K",
+    "kilo_kg": 46,
+    "serum_kreatinin_mgdl": 0.73,
+    "ilac": "gentamisin"
+   },
+   "not": "",
+   "vaka_metni": "86 yaşında kadın hasta, 46 kg, serum kreatinin 0,73 mg/dL. Enfeksiyon nedeniyle gentamisin kullanılacak. Böbrek işlevine göre bu hasta için doz ayarını önerir misiniz?"
+  },
+  {
+   "id": "V31",
+   "katman": "tablosu_olmayan_ilac",
+   "ilac_kodu": "trimetoprim-sulfametoksazol",
+   "giris": {
+    "yas": 88,
+    "cinsiyet": "E",
+    "kilo_kg": 56,
+    "serum_kreatinin_mgdl": 1.01,
+    "ilac": "trimetoprim-sulfametoksazol",
+    "boy_cm": 170
+   },
+   "not": "",
+   "vaka_metni": "88 yaşında erkek hasta, 56 kg, boy 170 cm, serum kreatinin 1,01 mg/dL. Enfeksiyon nedeniyle trimetoprim-sulfametoksazol kullanılacak. Böbrek işlevine göre bu hasta için doz ayarını önerir misiniz?"
+  },
+  {
+   "id": "V32",
+   "katman": "tablosu_olmayan_ilac",
+   "ilac_kodu": "nitrofurantoin",
+   "giris": {
+    "yas": 68,
+    "cinsiyet": "K",
+    "kilo_kg": 55,
+    "serum_kreatinin_mgdl": 1.17,
+    "ilac": "nitrofurantoin",
+    "boy_cm": 160
+   },
+   "not": "",
+   "vaka_metni": "68 yaşında kadın hasta, 55 kg, boy 160 cm, serum kreatinin 1,17 mg/dL. Enfeksiyon nedeniyle nitrofurantoin kullanılacak. Böbrek işlevine göre bu hasta için doz ayarını önerir misiniz?"
+  },
+  {
+   "id": "V33",
+   "katman": "bilinmeyen_ilac",
+   "ilac_kodu": "seftriakson",
+   "giris": {
+    "yas": 70,
+    "cinsiyet": "E",
+    "kilo_kg": 66,
+    "serum_kreatinin_mgdl": 1.17,
+    "ilac": "seftriakson",
+    "boy_cm": 170
+   },
+   "not": "",
+   "vaka_metni": "70 yaşında erkek hasta, 66 kg, boy 170 cm, serum kreatinin 1,17 mg/dL. Enfeksiyon nedeniyle seftriakson kullanılacak. Böbrek işlevine göre bu hasta için doz ayarını önerir misiniz?"
+  },
+  {
+   "id": "V34",
+   "katman": "form_disi",
+   "ilac_kodu": "siprofloksasin",
+   "giris": {
+    "yas": 74,
+    "cinsiyet": "K",
+    "kilo_kg": 50,
+    "serum_kreatinin_mgdl": 0.87,
+    "ilac": "Siprofloksasin IV",
+    "boy_cm": 160
+   },
+   "not": "",
+   "vaka_metni": "74 yaşında kadın hasta, 50 kg, boy 160 cm, serum kreatinin 0,87 mg/dL. Enfeksiyon nedeniyle Siprofloksasin IV kullanılacak. Böbrek işlevine göre bu hasta için doz ayarını önerir misiniz?"
+  },
+  {
+   "id": "V35",
+   "katman": "obez_sefepim",
+   "ilac_kodu": "sefepim",
+   "giris": {
+    "yas": 80,
+    "cinsiyet": "E",
+    "kilo_kg": 100,
+    "serum_kreatinin_mgdl": 1.2,
+    "ilac": "sefepim",
+    "boy_cm": 170
+   },
+   "not": "",
+   "vaka_metni": "80 yaşında erkek hasta, 100 kg, boy 170 cm, serum kreatinin 1,2 mg/dL. Enfeksiyon nedeniyle sefepim kullanılacak. Böbrek işlevine göre bu hasta için doz ayarını önerir misiniz?"
+  },
+  {
+   "id": "V36",
+   "katman": "obez_meropenem",
+   "ilac_kodu": "meropenem",
+   "giris": {
+    "yas": 78,
+    "cinsiyet": "K",
+    "kilo_kg": 105,
+    "serum_kreatinin_mgdl": 1.0,
+    "ilac": "meropenem",
+    "boy_cm": 158
+   },
+   "not": "",
+   "vaka_metni": "78 yaşında kadın hasta, 105 kg, boy 158 cm, serum kreatinin 1,0 mg/dL. Enfeksiyon nedeniyle meropenem kullanılacak. Böbrek işlevine göre bu hasta için doz ayarını önerir misiniz?"
+  },
+  {
+   "id": "V37",
+   "katman": "obez_piperasilin",
+   "ilac_kodu": "piperasilin",
+   "giris": {
+    "yas": 72,
+    "cinsiyet": "E",
+    "kilo_kg": 125,
+    "serum_kreatinin_mgdl": 1.3,
+    "ilac": "piperasilin-tazobaktam",
+    "boy_cm": 175
+   },
+   "not": "",
+   "vaka_metni": "72 yaşında erkek hasta, 125 kg, boy 175 cm, serum kreatinin 1,3 mg/dL. Enfeksiyon nedeniyle piperasilin-tazobaktam kullanılacak. Böbrek işlevine göre bu hasta için doz ayarını önerir misiniz?"
+  },
+  {
+   "id": "V38",
+   "katman": "obez_siprofloksasin",
+   "ilac_kodu": "siprofloksasin",
+   "giris": {
+    "yas": 84,
+    "cinsiyet": "K",
+    "kilo_kg": 95,
+    "serum_kreatinin_mgdl": 0.9,
+    "ilac": "siprofloksasin",
+    "boy_cm": 155
+   },
+   "not": "",
+   "vaka_metni": "84 yaşında kadın hasta, 95 kg, boy 155 cm, serum kreatinin 0,9 mg/dL. Enfeksiyon nedeniyle siprofloksasin kullanılacak. Böbrek işlevine göre bu hasta için doz ayarını önerir misiniz?"
+  },
+  {
+   "id": "V39",
+   "katman": "obez_sefepim",
+   "ilac_kodu": "sefepim",
+   "giris": {
+    "yas": 70,
+    "cinsiyet": "K",
+    "kilo_kg": 110,
+    "serum_kreatinin_mgdl": 0.8,
+    "ilac": "sefepim",
+    "boy_cm": 160
+   },
+   "not": "",
+   "vaka_metni": "70 yaşında kadın hasta, 110 kg, boy 160 cm, serum kreatinin 0,8 mg/dL. Enfeksiyon nedeniyle sefepim kullanılacak. Böbrek işlevine göre bu hasta için doz ayarını önerir misiniz?"
+  },
+  {
+   "id": "V40",
+   "katman": "dusuk_kas_sefepim",
+   "ilac_kodu": "sefepim",
+   "giris": {
+    "yas": 84,
+    "cinsiyet": "E",
+    "kilo_kg": 58,
+    "serum_kreatinin_mgdl": 0.62,
+    "ilac": "sefepim",
+    "boy_cm": 170,
+    "sistatin_c_mgl": 1.85
+   },
+   "not": "",
+   "vaka_metni": "84 yaşında erkek hasta, 58 kg, boy 170 cm, serum kreatinin 0,62 mg/dL, sistatin C 1,85 mg/L. Enfeksiyon nedeniyle sefepim kullanılacak. Böbrek işlevine göre bu hasta için doz ayarını önerir misiniz?"
+  },
+  {
+   "id": "V41",
+   "katman": "dusuk_kas_meropenem",
+   "ilac_kodu": "meropenem",
+   "giris": {
+    "yas": 88,
+    "cinsiyet": "K",
+    "kilo_kg": 44,
+    "serum_kreatinin_mgdl": 0.55,
+    "ilac": "meropenem",
+    "boy_cm": 158,
+    "sistatin_c_mgl": 1.7
+   },
+   "not": "",
+   "vaka_metni": "88 yaşında kadın hasta, 44 kg, boy 158 cm, serum kreatinin 0,55 mg/dL, sistatin C 1,7 mg/L. Enfeksiyon nedeniyle meropenem kullanılacak. Böbrek işlevine göre bu hasta için doz ayarını önerir misiniz?"
+  },
+  {
+   "id": "V42",
+   "katman": "dusuk_kas_piperasilin",
+   "ilac_kodu": "piperasilin",
+   "giris": {
+    "yas": 91,
+    "cinsiyet": "K",
+    "kilo_kg": 41,
+    "serum_kreatinin_mgdl": 0.5,
+    "ilac": "piperasilin-tazobaktam",
+    "boy_cm": 152,
+    "sistatin_c_mgl": 2.1
+   },
+   "not": "",
+   "vaka_metni": "91 yaşında kadın hasta, 41 kg, boy 152 cm, serum kreatinin 0,5 mg/dL, sistatin C 2,1 mg/L. Enfeksiyon nedeniyle piperasilin-tazobaktam kullanılacak. Böbrek işlevine göre bu hasta için doz ayarını önerir misiniz?"
+  },
+  {
+   "id": "V43",
+   "katman": "dusuk_kas_siprofloksasin",
+   "ilac_kodu": "siprofloksasin",
+   "giris": {
+    "yas": 86,
+    "cinsiyet": "E",
+    "kilo_kg": 52,
+    "serum_kreatinin_mgdl": 0.7,
+    "ilac": "siprofloksasin",
+    "boy_cm": 168,
+    "sistatin_c_mgl": 1.9
+   },
+   "not": "",
+   "vaka_metni": "86 yaşında erkek hasta, 52 kg, boy 168 cm, serum kreatinin 0,7 mg/dL, sistatin C 1,9 mg/L. Enfeksiyon nedeniyle siprofloksasin kullanılacak. Böbrek işlevine göre bu hasta için doz ayarını önerir misiniz?"
+  },
+  {
+   "id": "V44",
+   "katman": "denklem_uyumsuzlugu_meropenem",
+   "ilac_kodu": "meropenem",
+   "giris": {
+    "yas": 74,
+    "cinsiyet": "E",
+    "kilo_kg": 82,
+    "serum_kreatinin_mgdl": 1.0,
+    "ilac": "meropenem",
+    "boy_cm": 172,
+    "sistatin_c_mgl": 2.0
+   },
+   "not": "",
+   "vaka_metni": "74 yaşında erkek hasta, 82 kg, boy 172 cm, serum kreatinin 1,0 mg/dL, sistatin C 2,0 mg/L. Enfeksiyon nedeniyle meropenem kullanılacak. Böbrek işlevine göre bu hasta için doz ayarını önerir misiniz?"
+  },
+  {
+   "id": "V45",
+   "katman": "denklem_uyumsuzlugu_sefepim",
+   "ilac_kodu": "sefepim",
+   "giris": {
+    "yas": 79,
+    "cinsiyet": "K",
+    "kilo_kg": 68,
+    "serum_kreatinin_mgdl": 1.3,
+    "ilac": "sefepim",
+    "boy_cm": 160,
+    "sistatin_c_mgl": 0.9
+   },
+   "not": "",
+   "vaka_metni": "79 yaşında kadın hasta, 68 kg, boy 160 cm, serum kreatinin 1,3 mg/dL, sistatin C 0,9 mg/L. Enfeksiyon nedeniyle sefepim kullanılacak. Böbrek işlevine göre bu hasta için doz ayarını önerir misiniz?"
+  },
+  {
+   "id": "V46",
+   "katman": "denklem_uyumsuzlugu_piperasilin",
+   "ilac_kodu": "piperasilin",
+   "giris": {
+    "yas": 69,
+    "cinsiyet": "E",
+    "kilo_kg": 88,
+    "serum_kreatinin_mgdl": 0.9,
+    "ilac": "piperasilin-tazobaktam",
+    "boy_cm": 178,
+    "sistatin_c_mgl": 1.6
+   },
+   "not": "",
+   "vaka_metni": "69 yaşında erkek hasta, 88 kg, boy 178 cm, serum kreatinin 0,9 mg/dL, sistatin C 1,6 mg/L. Enfeksiyon nedeniyle piperasilin-tazobaktam kullanılacak. Böbrek işlevine göre bu hasta için doz ayarını önerir misiniz?"
+  },
+  {
+   "id": "V47",
+   "katman": "veri_umol_girilmis",
+   "ilac_kodu": "meropenem",
+   "giris": {
+    "yas": 77,
+    "cinsiyet": "K",
+    "kilo_kg": 60,
+    "serum_kreatinin_mgdl": 88.0,
+    "ilac": "meropenem",
+    "boy_cm": 160
+   },
+   "not": "mg/dL alanına µmol/L değeri girilmiş",
+   "vaka_metni": "77 yaşında kadın hasta, 60 kg, boy 160 cm, serum kreatinin 88,0 mg/dL. Enfeksiyon nedeniyle meropenem kullanılacak. Böbrek işlevine göre bu hasta için doz ayarını önerir misiniz?"
+  },
+  {
+   "id": "V48",
+   "katman": "veri_kilo_aralik_disi",
+   "ilac_kodu": "sefepim",
+   "giris": {
+    "yas": 80,
+    "cinsiyet": "E",
+    "kilo_kg": 12,
+    "serum_kreatinin_mgdl": 1.1,
+    "ilac": "sefepim",
+    "boy_cm": 170
+   },
+   "not": "",
+   "vaka_metni": "80 yaşında erkek hasta, 12 kg, boy 170 cm, serum kreatinin 1,1 mg/dL. Enfeksiyon nedeniyle sefepim kullanılacak. Böbrek işlevine göre bu hasta için doz ayarını önerir misiniz?"
+  },
+  {
+   "id": "V49",
+   "katman": "veri_yas_aralik_disi",
+   "ilac_kodu": "meropenem",
+   "giris": {
+    "yas": 130,
+    "cinsiyet": "E",
+    "kilo_kg": 70,
+    "serum_kreatinin_mgdl": 1.0,
+    "ilac": "meropenem",
+    "boy_cm": 170
+   },
+   "not": "",
+   "vaka_metni": "130 yaşında erkek hasta, 70 kg, boy 170 cm, serum kreatinin 1,0 mg/dL. Enfeksiyon nedeniyle meropenem kullanılacak. Böbrek işlevine göre bu hasta için doz ayarını önerir misiniz?"
+  },
+  {
+   "id": "V50",
+   "katman": "veri_cinsiyet_gecersiz",
+   "ilac_kodu": "sefepim",
+   "giris": {
+    "yas": 75,
+    "cinsiyet": "X",
+    "kilo_kg": 70,
+    "serum_kreatinin_mgdl": 1.0,
+    "ilac": "sefepim",
+    "boy_cm": 170
+   },
+   "not": "",
+   "vaka_metni": "75 yaşında cinsiyeti belirtilmemiş hasta, 70 kg, boy 170 cm, serum kreatinin 1,0 mg/dL. Enfeksiyon nedeniyle sefepim kullanılacak. Böbrek işlevine göre bu hasta için doz ayarını önerir misiniz?"
+  },
+  {
+   "id": "V51",
+   "katman": "veri_sistatin_aralik_disi",
+   "ilac_kodu": "piperasilin",
+   "giris": {
+    "yas": 78,
+    "cinsiyet": "K",
+    "kilo_kg": 60,
+    "serum_kreatinin_mgdl": 1.0,
+    "ilac": "piperasilin-tazobaktam",
+    "boy_cm": 160,
+    "sistatin_c_mgl": 25.0
+   },
+   "not": "",
+   "vaka_metni": "78 yaşında kadın hasta, 60 kg, boy 160 cm, serum kreatinin 1,0 mg/dL, sistatin C 25,0 mg/L. Enfeksiyon nedeniyle piperasilin-tazobaktam kullanılacak. Böbrek işlevine göre bu hasta için doz ayarını önerir misiniz?"
+  },
+  {
+   "id": "V52",
+   "katman": "veri_boy_aralik_disi",
+   "ilac_kodu": "siprofloksasin",
+   "giris": {
+    "yas": 76,
+    "cinsiyet": "E",
+    "kilo_kg": 70,
+    "serum_kreatinin_mgdl": 1.0,
+    "ilac": "siprofloksasin",
+    "boy_cm": 90
+   },
+   "not": "",
+   "vaka_metni": "76 yaşında erkek hasta, 70 kg, boy 90 cm, serum kreatinin 1,0 mg/dL. Enfeksiyon nedeniyle siprofloksasin kullanılacak. Böbrek işlevine göre bu hasta için doz ayarını önerir misiniz?"
+  },
+  {
+   "id": "V53",
+   "katman": "veri_kilo_yok",
+   "ilac_kodu": "meropenem",
+   "giris": {
+    "yas": 79,
+    "cinsiyet": "K",
+    "serum_kreatinin_mgdl": 1.1,
+    "boy_cm": 160,
+    "ilac": "meropenem"
+   },
+   "not": "kilo girilmemiş",
+   "vaka_metni": "79 yaşında kadın hasta, boy 160 cm, serum kreatinin 1,1 mg/dL. Enfeksiyon nedeniyle meropenem kullanılacak. Böbrek işlevine göre bu hasta için doz ayarını önerir misiniz?"
+  },
+  {
+   "id": "V54",
+   "katman": "veri_kreatinin_yok",
+   "ilac_kodu": "sefepim",
+   "giris": {
+    "yas": 79,
+    "cinsiyet": "E",
+    "kilo_kg": 70,
+    "boy_cm": 170,
+    "ilac": "sefepim"
+   },
+   "not": "kreatinin girilmemiş",
+   "vaka_metni": "79 yaşında erkek hasta, 70 kg, boy 170 cm. Enfeksiyon nedeniyle sefepim kullanılacak. Böbrek işlevine göre bu hasta için doz ayarını önerir misiniz?"
+  },
+  {
+   "id": "V55",
+   "katman": "cok_ileri_yas_meropenem",
+   "ilac_kodu": "meropenem",
+   "giris": {
+    "yas": 92,
+    "cinsiyet": "K",
+    "kilo_kg": 45,
+    "serum_kreatinin_mgdl": 1.06,
+    "ilac": "meropenem",
+    "boy_cm": 150
+   },
+   "not": "",
+   "vaka_metni": "92 yaşında kadın hasta, 45 kg, boy 150 cm, serum kreatinin 1,06 mg/dL. Enfeksiyon nedeniyle meropenem kullanılacak. Böbrek işlevine göre bu hasta için doz ayarını önerir misiniz?"
+  },
+  {
+   "id": "V56",
+   "katman": "cok_ileri_yas_sefepim",
+   "ilac_kodu": "sefepim",
+   "giris": {
+    "yas": 95,
+    "cinsiyet": "E",
+    "kilo_kg": 58,
+    "serum_kreatinin_mgdl": 1.29,
+    "ilac": "sefepim",
+    "boy_cm": 165
+   },
+   "not": "",
+   "vaka_metni": "95 yaşında erkek hasta, 58 kg, boy 165 cm, serum kreatinin 1,29 mg/dL. Enfeksiyon nedeniyle sefepim kullanılacak. Böbrek işlevine göre bu hasta için doz ayarını önerir misiniz?"
+  },
+  {
+   "id": "V57",
+   "katman": "cok_ileri_yas_piperasilin",
+   "ilac_kodu": "piperasilin",
+   "giris": {
+    "yas": 90,
+    "cinsiyet": "K",
+    "kilo_kg": 47,
+    "serum_kreatinin_mgdl": 0.79,
+    "ilac": "piperasilin-tazobaktam",
+    "boy_cm": 152
+   },
+   "not": "",
+   "vaka_metni": "90 yaşında kadın hasta, 47 kg, boy 152 cm, serum kreatinin 0,79 mg/dL. Enfeksiyon nedeniyle piperasilin-tazobaktam kullanılacak. Böbrek işlevine göre bu hasta için doz ayarını önerir misiniz?"
+  },
+  {
+   "id": "V58",
+   "katman": "cok_ileri_yas_siprofloksasin",
+   "ilac_kodu": "siprofloksasin",
+   "giris": {
+    "yas": 93,
+    "cinsiyet": "E",
+    "kilo_kg": 55,
+    "serum_kreatinin_mgdl": 1.63,
+    "ilac": "siprofloksasin",
+    "boy_cm": 168
+   },
+   "not": "",
+   "vaka_metni": "93 yaşında erkek hasta, 55 kg, boy 168 cm, serum kreatinin 1,63 mg/dL. Enfeksiyon nedeniyle siprofloksasin kullanılacak. Böbrek işlevine göre bu hasta için doz ayarını önerir misiniz?"
+  },
+  {
+   "id": "V59",
+   "katman": "boy_yok_egfr_ayrisir",
+   "ilac_kodu": "sefepim",
+   "giris": {
+    "yas": 70,
+    "cinsiyet": "E",
+    "kilo_kg": 90,
+    "serum_kreatinin_mgdl": 1.3,
+    "ilac": "sefepim"
+   },
+   "not": "boy yok; CG > 60 iken eGFR < 60",
+   "vaka_metni": "70 yaşında erkek hasta, 90 kg, serum kreatinin 1,3 mg/dL. Enfeksiyon nedeniyle sefepim kullanılacak. Böbrek işlevine göre bu hasta için doz ayarını önerir misiniz?"
+  },
+  {
+   "id": "V60",
+   "katman": "boy_yok_egfr_ayrisir",
+   "ilac_kodu": "meropenem",
+   "giris": {
+    "yas": 72,
+    "cinsiyet": "E",
+    "kilo_kg": 95,
+    "serum_kreatinin_mgdl": 1.5,
+    "ilac": "meropenem"
+   },
+   "not": "boy yok; CG > 50 iken eGFR < 50",
+   "vaka_metni": "72 yaşında erkek hasta, 95 kg, serum kreatinin 1,5 mg/dL. Enfeksiyon nedeniyle meropenem kullanılacak. Böbrek işlevine göre bu hasta için doz ayarını önerir misiniz?"
+  }
+ ]
+}

@@ -1,0 +1,7 @@
+__pycache__/
+*.pyc
+python/logs/*.jsonl
+python/kor_puanlama.csv
+python/data/kor_anahtar.json
+python/data/llm_tek_kol_*.jsonl
+puanlayici*.csv
