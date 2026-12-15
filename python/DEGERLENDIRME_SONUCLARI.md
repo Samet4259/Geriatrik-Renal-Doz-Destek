@@ -1,13 +1,13 @@
 # Değerlendirme sonuçları
 
-Üretim zamanı: 2026-12-11T22:59:18  
+Üretim zamanı: 2026-12-12T21:51:20  
 Komut: `py degerlendirme.py`
 
 > Bu dosya `degerlendirme.py` tarafından otomatik üretilir. Test setleri yazar tarafından hazırlanmıştır; klinik doğrulama ve uzman incelemesi yapılmamıştır.
 
 ## 1. Birim ve entegrasyon testleri
 
-- Çalışan test: **78**, başarısız: **0**, hata: **0**
+- Çalışan test: **83**, başarısız: **0**, hata: **0**
 - Formül testlerinin beklenen değerleri paket kodundan üretilmedi; yayımlanmış formüllerden ayrı hesapla elde edildi (`tests/test_bagimsiz.py`).
 
 ## 2. RAG (kaynak getirme) ölçümü
@@ -71,12 +71,14 @@ Not: Bu kol kural tabanlı olduğundan uyumun yüksek çıkması beklenir; sonu�
 
 ## 5. Gerçek LLM ölçümleri (Ollama)
 
-- Bu çalıştırmada **ölçülmedi** (`--llm` verilmedi). Yerel Ollama açıkken `py degerlendirme.py --llm` ile ölçülebilir.
+- Bu çalıştırmada **ölçülmedi** (`--llm` verilmedi). Yerel Ollama açıkken `py degerlendirme.py --llm --model llama3.2,llama3.1:8b` ile ölçülebilir.
 
 ### Yalnız-LLM kolu (60 vaka) ve kör puanlama
 
-- **Henüz ölçülmedi.** `py degerlendirme.py --llm-tek-kol llama3.2,llama3.1:8b` komutu her modelin ham doz önerisini `data/llm_tek_kol_*.jsonl` dosyalarına yazar; ardından `py kor_paket.py` iki kolu karıştırıp etiketsiz `kor_puanlama.csv` üretir, iki puanlayıcı doldurur, `py puanla.py` oranları %95 Wilson GA ve Cohen kappa ile hesaplar.
-- Bu çalışma ortamında Ollama çalıştırılamadığı için yalnız-LLM kolu ve daha büyük model karşılaştırması yapılmadı.
+- Yalnız-LLM kolu için **sınırlı, otomatik ölçüm** yapıldı (uzman puanlaması DEĞİL): `LLM_OTOMATIK_OLCUM_llama3.2.md`.
+- **Uzman referansı ve kör puanlama henüz yapılmadı** (plan: `docs/UZMAN_PUANLAMA_PLANI.md`); bu nedenle iki kolun doz uyumu, kritik hata ve kaynak desteği karşılaştırması uzman puanlamasıyla doğrulanmamıştır.
+
+- Daha büyük model (ör. 8B) karşılaştırması henüz yapılmadı (`model_karsilastirma.ps1`).
 
 
 ## Sınırlılıklar

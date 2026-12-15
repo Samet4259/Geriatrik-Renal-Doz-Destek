@@ -59,15 +59,51 @@ cd python
 python main.py --demo                    # örnek hastalar
 python main.py --dosya ornek_vakalar.json
 python main.py --demo --llm              # isteğe bağlı: yerel Ollama ile özet (ollama pull llama3.2)
-python -m unittest discover -s tests -v  # Python testleri (78)
+python -m unittest discover -s tests -v  # Python testleri (101)
 node ../testler/test_site.js             # site testleri (Node gerekir)
 python gui.py                            # pencereli (Tkinter) arayüz
 python degerlendirme.py                  # tüm ölçümleri çalıştırır, DEGERLENDIRME_SONUCLARI.md üretir
-python degerlendirme.py --llm            # ek: yerel Ollama ile 24 vakada LLM özet ölçümü
+python degerlendirme.py --llm            # ek: yerel Ollama ile 60 vakada LLM özet ölçümü (serbest metin)
+python degerlendirme.py --llm --yapilandirilmis   # aynı ölçüm, modelden JSON şemalı çıktı istenir (aşağıya bakın)
+python degerlendirme.py --llm --yapilandirilmis --deneme 3 --yedek-ozet   # reddedilirse ret nedeniyle 3 kez dener; hâlâ olmazsa sistem özeti
+python degerlendirme.py --llm --yapilandirilmis --deneme 3 --yedek-ozet --kalite-denetimi   # + yabancı sözcük/tekrar denetimi
 python degerlendirme.py --llm-tek-kol llama3.2,llama3.1:8b   # yalnız-LLM kolu (60 vaka)
 python kor_paket.py                      # kör puanlama paketi -> kor_puanlama.csv (PUANLAMA_REHBERI.md)
 python puanla.py puanlayici1.csv puanlayici2.csv             # oranlar, %95 Wilson GA, Cohen kappa
+python kor_paket.py --vaka-sayisi 30     # puanlayıcı yükünü azaltmak için 30 vakalık tabakalı alt küme
+python llm_tekrar_dene.py llama3.2       # zaman aşımına uğrayan vakaları daha uzun beklemeyle yeniden dener
+python llm_otomatik_olc.py data/llm_tek_kol_llama3.2.jsonl data/llm_tek_kol_llama3.1_8b.jsonl
+                                         # uzman puanlaması YERİNE GEÇMEYEN sınırlı otomatik ölçüm + model karşılaştırma tablosu
+# Hepsini sırayla (PowerShell): .\model_karsilastirma.ps1 -Python "<python.exe yolu>"
 ```
+**Yapılandırılmış çıktı modu (`--yapilandirilmis`):** model yalnızca `{"cumleler": [{"metin": ..., "kaynak_no": ...}]}` biçiminde cümle ve
+kaynak numarası döndürür (Ollama JSON şeması ile zorlanır); `[n]` atıf işaretini ve "Nihai değerlendirme uzmana aittir." cümlesini **sistem**
+ekler. Bu yüzden bu modda atıf ve uzman vurgusu denetimleri biçimsel olarak karşılanır; **doz, dolaylı doz, tedavi değiştirme, sayısal sadakat ve
+uzunluk denetimleri aynen çalışır**. Serbest metin modu ile yapılandırılmış mod ayrı ölçülür ve ayrı raporlanır; yapılandırılmış mod
+"LLM'in doz yazması mümkün değil" garantisi vermez, yalnızca biçim hatalarını ortadan kaldırır.
+
+**Yeniden deneme ve yedek özet (`--deneme N`, `--yedek-ozet`):** denetimi geçemeyen LLM çıktısı, ret nedenleri istemde bildirilerek en fazla N kez
+yeniden sorulur; her deneme **aynı denetimden** geçer. Tüm denemeler engellenirse `--yedek-ozet` ile sistemin kendi hesapladığı değerlerden kurulan
+deterministik özet gösterilir (durum `YEDEK`). Bu özet LLM'den gelmez; ölçümlerde LLM çıktısından **ayrı** sayılır ve raporlanır. Yedek özet,
+60 vakanın veri hatası olmayan 52'sinde denetimi geçer (testle doğrulanır); bu, "kullanıcıya denetimli bir özet her zaman gösterilir" demektir,
+"LLM her zaman geçer" demek değildir.
+
+**Denetimin sınırı ve kalite denetimi (`--kalite-denetimi`):** Denetimi geçmek, özetin *doğru* olduğu anlamına gelmez. Denetim doz, dolaylı doz, atıf,
+uzman vurgusu, sayısal sadakat ve uzunluğa bakar; anlam doğruluğuna bakmaz. 60 vakalık yapılandırılmış çıktı ölçümünde denetimi geçen 48 `llama3.2`
+özetinin ham metinleri incelendiğinde: hiçbirinde yanlış eşik iddiası görülmedi, ancak 12'sinde İngilizce/Almanca sözcük ("used", "being", "found"),
+10'unda tekrarlanan cümle vardı (toplam 19'u en az bir biçim bozukluğu içeriyordu) ve örnek olarak bakılan bir özette (V01) literatürün tersini söyleyen
+bir cümle denetimden geçmişti. İsteğe bağlı kalite denetimi yabancı dil sözcüğü ve tekrarlanan cümleyi ret nedeni sayar; anlam hatalarını yakalamaz.
+Bu yüzden LLM özeti kullanıcıya her zaman "uzman doğrulaması gerekir" ibaresiyle sunulur.
+
+**Zaman aşımı:** `--yedek-ozet` açıkken Ollama yanıt vermezse (zaman aşımı) de deterministik sistem özeti gösterilir; ölçümde `yedek_nedeni` ile
+"denetimi geçemedi" ve "LLM'e ulaşılamadı" ayrı sayılır.
+
+**Sayısal denetim notu:** `sayisal_sadakat`, sistemin LLM'e kendisinin verdiği bulgulardaki mL/dk sayılarını (ör. "Klerens < 30 mL/dk") modelin
+tekrarlaması durumunda ihlal saymaz (bunlar uydurma değil, sistem tarafından verilmiş eşiklerdir). Uydurma sayılar yine engellenir. Bu düzeltme,
+ilk 60 vakalık ölçümden (serbest metin, 26 "sayısal tutarsızlık" engeli) sonra yapıldı; ilk ölçüm sonuçları `DEGERLENDIRME_SONUCLARI.md`
+geçmişinde ve raporda ayrıca belirtilmiştir.
+
+Uzman referansı ve kör puanlama planı: `docs/UZMAN_PUANLAMA_PLANI.md`. Daha büyük model (ör. `llama3.1:8b`) için `--zaman-asimi 300` veya üstünü verin.
 
 Python 3.10+ yeterlidir, harici paket gerekmez. Python raporu etiket **bandını** (ör. "30–60 mL/dk") ve kaynağını gösterir; mg değerlerini göstermez (mg/aralık satırı sitededir).
 
@@ -140,8 +176,13 @@ Hiçbir çalışma bu prototipin klinik doğruluğunu göstermez.
 - **Değerlendirme eksiktir:** uzman referanslı vaka seti, yalnız-LLM karşılaştırması ve kör puanlama sonuçları henüz yoktur;
   60 vakalık set sentetiktir ve referansı algoritmiktir. Prototip kolundaki yüksek uyum yalnızca kuralların doğru uygulandığını
   gösterir, klinik doğruluğu değil.
-- Obez hastada düzeltilmiş kilo kullanımı (%120 eşiği, 0,4 katsayısı) bu projede kaynakla gerekçelendirilmemiştir; eşiği ve
-  katsayıyı destekleyen bir kaynak eklenmeli ya da bant seçimi her zaman uzman kararına bırakılmalıdır.
+- Obez hastada düzeltilmiş kilo: 0,4 katsayısı Winter ve ark. (Pharmacotherapy 2012;32(7):604-612, doi:10.1002/j.1875-9114.2012.01098.x)
+  çalışmasına dayanır (fazla kilolu, obez ve morbid obez hastada CG için ABW0,4 en az yanlı ve en doğru yöntem bulunmuştur).
+  **%120 eşiği** kaynaktan değil uygulama kuralından gelir (pratikte %120–130 kullanılır). Hangi kilonun kullanılacağı
+  literatürde tartışmalıdır (ör. Pai, Pharmacotherapy 2012;32(9):856-868, doi:10.1002/j.1875-9114.2012.01108.x). Ayrıca
+  National Kidney Foundation çalışma grubu, ilaç dozlamasında Cockcroft-Gault yerine vücut yüzeyine göre düzeltilmiş (mL/dk)
+  eGFR'ye geçilmesini önerir; etiket tabloları çoğunlukla CG'ye dayandığı için bu sistem CG kullanır. Bu yüzden iki kilo farklı
+  bant verirse sistem karar vermez, **uzman kararı** işaretler.
 - LLM çıktı denetimi kural tabanlıdır (yasaklı kalıp + cümle düzeyinde fiil/isim kuralları); yapılandırılmış çıktıya
   (şablon doldurma) geçilmemiştir. Hocanın örnek cümleleri artık engellenir, ancak yeni ifadeler yine kaçabilir.
   Ek cümleleri bir yapay zekâ yazmıştır; bir uzman yeni cümle eklemelidir.
@@ -159,5 +200,5 @@ Hiçbir çalışma bu prototipin klinik doğruluğunu göstermez.
 - Değerlendirme setleri (RAG soruları, etiketli LLM cümleleri) yazar tarafından hazırlanmış küçük setlerdir; yüksek skorlar
   genellenebilir kanıt sayılmamalıdır. Bilinen kaçırma: "Doz aralığı 24 saate uzatılmalı" gibi rakamsız-sayısız dolaylı doz
   talimatları denetimden geçebilir.
-- Etiket doz tablosu ile Türkiye KÜB karşılaştırması henüz yapılmamıştır: `docs/KUB_karsilastirma.md` şablonu hazırdır, KÜB sütunları doldurulmalıdır.
+- Etiket doz tablosu ile Türkiye KÜB karşılaştırması `docs/KUB_karsilastirma.md` dosyasındadır: meropenemde uyum var; sefepim, siprofloksasin ve piperasilin-tazobaktamda fark var (KÜB'ler ürüne göre de ayrışıyor). Dosyadaki bulgular arama özetlerinden alınmıştır, sayfa numaraları PDF'lerden doğrulanmalıdır.
 - Sistem doz önerisi üretmez; etiket doz satırları yalnızca sitede, kaynaklı referans olarak gösterilir.

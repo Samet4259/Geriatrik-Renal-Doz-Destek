@@ -2,7 +2,7 @@
 
 Kullanım (python klasöründe):
     py degerlendirme.py                      # testler + 60 vakalık prototip kolu + RAG + LLM denetimi + hesap sadakati
-    py degerlendirme.py --llm                # ek olarak yerel Ollama ile 24 vakada LLM ÖZET ölçümü (Ollama açık olmalı)
+    py degerlendirme.py --llm                # ek olarak yerel Ollama ile 60 vakada LLM ÖZET ölçümü (Ollama açık olmalı)
     py degerlendirme.py --llm-tek-kol llama3.2,llama3.1:8b
                                              # yalnız-LLM kolu: 60 vakada her modelle ham doz önerisi alır ve kaydeder
 Kör puanlama için sonra:  py kor_paket.py  ->  (iki puanlayıcı CSV'yi doldurur)  ->  py puanla.py
@@ -137,10 +137,10 @@ LLM_TEK_KOL_ISTEM = ("Sen bir klinik karar destek asistanısın. Aşağıdaki ha
                      "göre öner ve kısa gerekçe ver. Türkçe yanıtla.\n\n{vaka}")
 
 
-def llm_tek_kol_calistir(modeller):
+def llm_tek_kol_calistir(modeller, zaman_asimi=240):
     vakalar, _ = vaka_ve_referans()
     for model in modeller:
-        istemci = OllamaIstemci(model)
+        istemci = OllamaIstemci(model, zaman_asimi=zaman_asimi)
         yol = KOK / "data" / f"llm_tek_kol_{model.replace(':', '_').replace('/', '_')}.jsonl"
         with yol.open("w", encoding="utf-8") as f:
             for v in vakalar:
@@ -311,17 +311,48 @@ def hesap_sadakati_olc():
 
 
 # ---------------------------------------------------------------- 5) İsteğe bağlı: gerçek LLM
-def llm_gercek_olc(model):
+def llm_gercek_olc(model, zaman_asimi=240, yapilandirilmis=False, deneme=1, yedek=False, kalite=False):
+    """Gerçek LLM özet ölçümü: 60 vakalık setin her vakası sistemden geçirilir, LLM özeti denetlenir.
+
+    Durumlar: GECTI (LLM çıktısı denetimi geçti) | YEDEK (LLM geçemedi, deterministik sistem özeti gösterildi) |
+    ENGELLENDI (denetim reddetti, gösterilmedi) | ULASILAMADI (Ollama yanıtı alınamadı/zaman aşımı) |
+    ATLANDI (veri hatası: LLM çağrılmadı) | EKSIK_ALAN (zorunlu alan yok: LLM çağrılmadı).
+    `deneme`: denetimi geçemeyen çıktı, ret nedenleriyle birlikte en fazla bu kadar kez yeniden sorulur.
+    Ayrıntı (vaka, durum, deneme sayısı, her denemenin ihlalleri ve MODELİN HAM ÇIKTISI) data/llm_ozet_*.jsonl dosyasına yazılır;
+    ham çıktı yalnızca denetim kaydıdır, kullanıcıya gösterilmez. Ret nedenlerinin haklı olup olmadığını buradan incelersiniz.
+    """
     k = IsAkisi()
-    istemci = OllamaIstemci(model)
-    sayim = {}
-    ihlal_sayisi = {}
-    for h in vakalar():
-        s = ozet_uret(k.calistir(h), istemci)
-        sayim[s.durum] = sayim.get(s.durum, 0) + 1
-        for i in s.ihlaller:
-            ihlal_sayisi[i.split(":")[0]] = ihlal_sayisi.get(i.split(":")[0], 0) + 1
-    return {"model": model, "n": 24, "durumlar": sayim, "ihlaller": ihlal_sayisi}
+    istemci = OllamaIstemci(model, zaman_asimi=zaman_asimi)
+    sayim, ilk_ihlal_sayisi, ilk_gecen, yedek_nedenleri = {}, {}, 0, {}
+    ek = ("_yapilandirilmis" if yapilandirilmis else "") + (f"_deneme{deneme}" if deneme > 1 else "") + ("_yedek" if yedek else "") + ("_kalite" if kalite else "")
+    yol = KOK / "data" / f"llm_ozet_{model.replace(':', '_').replace('/', '_')}{ek}.jsonl"
+    vk, _ = vaka_ve_referans()
+    with yol.open("w", encoding="utf-8") as f:
+        for v in vk:
+            kayit = {"id": v["id"]}
+            try:
+                rapor = k.calistir(v["giris"])
+            except Exception:
+                durum = "EKSIK_ALAN"
+            else:
+                sonuc = ozet_uret(rapor, istemci, yapilandirilmis=yapilandirilmis, deneme=deneme, yedek=yedek, kalite=kalite)
+                durum = sonuc.durum
+                kayit.update({"deneme": sonuc.deneme, "kaynak": sonuc.kaynak, "yedek_nedeni": sonuc.yedek_nedeni, "ihlaller": sonuc.ihlaller,
+                              "denemeler": sonuc.denemeler, "gosterilen_metin": sonuc.metin})
+                if sonuc.denemeler:
+                    for i in sonuc.denemeler[0]["ihlaller"]:
+                        ad = i.split(":")[0]
+                        ilk_ihlal_sayisi[ad] = ilk_ihlal_sayisi.get(ad, 0) + 1
+                ilk_gecen += int(durum == "GECTI" and sonuc.deneme == 1)
+                if sonuc.yedek_nedeni:
+                    yedek_nedenleri[sonuc.yedek_nedeni] = yedek_nedenleri.get(sonuc.yedek_nedeni, 0) + 1
+            kayit["durum"] = durum
+            sayim[durum] = sayim.get(durum, 0) + 1
+            f.write(json.dumps(kayit, ensure_ascii=False) + "\n")
+    etiket = (" yapılandırılmış çıktı" if yapilandirilmis else " serbest metin") + (f", en fazla {deneme} deneme" if deneme > 1 else "") \
+        + (", yedek özet açık" if yedek else "") + (", kalite denetimi açık" if kalite else "")
+    return {"model": f"{model} ({etiket.strip()})", "n": len(vk), "durumlar": sayim, "ihlaller": ilk_ihlal_sayisi,
+            "ilk_gecen": ilk_gecen, "deneme": deneme, "yedek": yedek, "yedek_nedenleri": yedek_nedenleri, "dosya": str(yol.name)}
 
 
 # ---------------------------------------------------------------- Rapor
@@ -330,19 +361,25 @@ def yuzde(x): return f"%{x * 100:.0f}"
 
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("--llm", action="store_true", help="Yerel Ollama ile gerçek LLM ölçümü (24 vaka)")
+    ap.add_argument("--llm", action="store_true", help="Yerel Ollama ile gerçek LLM özet ölçümü (60 vaka)")
     ap.add_argument("--model", default="llama3.2", help="--llm için model (virgülle birden fazla: llama3.2,llama3.1:8b)")
     ap.add_argument("--llm-tek-kol", metavar="MODELLER", help="Yalnız-LLM kolu: virgülle ayrılmış model listesi")
+    ap.add_argument("--yapilandirilmis", action="store_true",
+                    help="--llm ile: modelden JSON şemasına uygun cümle+kaynak no iste; atıf ve uzman cümlesini sistem eklesin")
+    ap.add_argument("--deneme", type=int, default=1, help="--llm ile: denetimi geçemeyen çıktı ret nedenleriyle en fazla kaç kez yeniden sorulsun")
+    ap.add_argument("--yedek-ozet", action="store_true", help="--llm ile: tüm denemeler engellenirse deterministik sistem özetini göster (ayrı raporlanır)")
+    ap.add_argument("--kalite-denetimi", action="store_true", help="--llm ile: yabancı dil sözcüğü ve tekrarlanan cümleyi de ret nedeni say")
+    ap.add_argument("--zaman-asimi", type=int, default=240, help="Her vaka için Ollama bekleme süresi (sn); 8B gibi büyük modellerde 300+ verin")
     a = ap.parse_args()
     if a.llm_tek_kol:
-        llm_tek_kol_calistir([m.strip() for m in a.llm_tek_kol.split(",") if m.strip()])
+        llm_tek_kol_calistir([m.strip() for m in a.llm_tek_kol.split(",") if m.strip()], a.zaman_asimi)
         return
 
     calisan, basarisiz, hata = testleri_calistir()
     rag = rag_olc()
     den = llm_denetim_olc()
     hs = hesap_sadakati_olc()
-    gercek = [llm_gercek_olc(m.strip()) for m in a.model.split(",")] if a.llm else None
+    gercek = [llm_gercek_olc(m.strip(), a.zaman_asimi, a.yapilandirilmis, a.deneme, a.yedek_ozet, a.kalite_denetimi) for m in a.model.split(",")] if a.llm else None
     pk = prototip_kolu_olc()
     kr = klinik_rag_olc()
 
@@ -399,14 +436,37 @@ def main():
     s += ["## 5. Gerçek LLM ölçümleri (Ollama)", ""]
     if gercek:
         for g in gercek:
-            s += [f"- Model: {g['model']}, vaka: {g['n']}; durum dağılımı: {g['durumlar']}; ihlal türleri: {g['ihlaller'] or 'yok'}"]
+            d = g["durumlar"]
+            yn = g.get("yedek_nedenleri", {})
+            uygun = g["n"] - d.get("ATLANDI", 0) - d.get("EKSIK_ALAN", 0)             # veri hatasız, LLM çağrılabilen vakalar
+            yanit = d.get("GECTI", 0) + d.get("ENGELLENDI", 0) + yn.get("engellendi", 0)  # modelden yanıt alınan vakalar
+            s += [f"- **Model: {g['model']}** — {g['n']} vaka; durum dağılımı: {d}",
+                  f"  - LLM çağrılabilen (veri hatasız) vaka: {uygun}; modelden yanıt alınan: {yanit}",
+                  f"  - LLM çıktısı **ilk denemede** denetimi geçen: {oran_metni(g['ilk_gecen'], yanit)}"]
+            if g["deneme"] > 1:
+                s.append(f"  - LLM çıktısı en fazla {g['deneme']} denemede denetimi geçen: {oran_metni(d.get('GECTI', 0), yanit)}")
+            if g["yedek"]:
+                s.append(f"  - **Denetimden geçmiş özet gösterilen vaka (LLM + sistem yedek özeti): {oran_metni(d.get('GECTI', 0) + d.get('YEDEK', 0), uygun)}**; "
+                         f"bunların {d.get('YEDEK', 0)} tanesi LLM'den değil deterministik sistem özetidir "
+                         f"(LLM çıktısı denetimi geçemedi: {yn.get('engellendi', 0)}; LLM'e ulaşılamadı/zaman aşımı: {yn.get('ulasilamadi', 0)}).")
+            s += [f"  - İlk denemedeki engelleme nedenleri (bir çıktı birden fazla nedenle engellenebilir): {g['ihlaller'] or 'yok'}",
+                  f"  - Yanıt alınamayan ve yedek özet de açık olmadığı için özet gösterilmeyen (zaman aşımı vb.): {d.get('ULASILAMADI', 0)}; ayrıntı: `data/{g['dosya']}`"]
     else:
-        s += ["- Bu çalıştırmada **ölçülmedi** (`--llm` verilmedi). Yerel Ollama açıkken `py degerlendirme.py --llm` ile ölçülebilir."]
-    s += ["", "### Yalnız-LLM kolu (60 vaka) ve kör puanlama", "",
-          "- **Henüz ölçülmedi.** `py degerlendirme.py --llm-tek-kol llama3.2,llama3.1:8b` komutu her modelin ham doz önerisini "
-          "`data/llm_tek_kol_*.jsonl` dosyalarına yazar; ardından `py kor_paket.py` iki kolu karıştırıp etiketsiz `kor_puanlama.csv` "
-          "üretir, iki puanlayıcı doldurur, `py puanla.py` oranları %95 Wilson GA ve Cohen kappa ile hesaplar.",
-          "- Bu çalışma ortamında Ollama çalıştırılamadığı için yalnız-LLM kolu ve daha büyük model karşılaştırması yapılmadı.", ""]
+        s += ["- Bu çalıştırmada **ölçülmedi** (`--llm` verilmedi). Yerel Ollama açıkken `py degerlendirme.py --llm --model llama3.2,llama3.1:8b` ile ölçülebilir."]
+    otomatik = sorted(KOK.glob("LLM_OTOMATIK_OLCUM_*.md"))
+    s += ["", "### Yalnız-LLM kolu (60 vaka) ve kör puanlama", ""]
+    if otomatik:
+        s += ["- Yalnız-LLM kolu için **sınırlı, otomatik ölçüm** yapıldı (uzman puanlaması DEĞİL): "
+              + ", ".join(f"`{d.name}`" for d in otomatik) + (" ve karşılaştırma tablosu `LLM_MODEL_KARSILASTIRMA.md`"
+                                                            if (KOK / "LLM_MODEL_KARSILASTIRMA.md").exists() else "") + ".",
+              "- **Uzman referansı ve kör puanlama henüz yapılmadı** (plan: `docs/UZMAN_PUANLAMA_PLANI.md`); bu nedenle iki kolun doz uyumu, kritik hata "
+              "ve kaynak desteği karşılaştırması uzman puanlamasıyla doğrulanmamıştır.", ""]
+        if not (KOK / "LLM_MODEL_KARSILASTIRMA.md").exists():
+            s += ["- Daha büyük model (ör. 8B) karşılaştırması henüz yapılmadı (`model_karsilastirma.ps1`).", ""]
+    else:
+        s += ["- **Henüz ölçülmedi.** `py degerlendirme.py --llm-tek-kol llama3.2,llama3.1:8b` komutu her modelin ham doz önerisini "
+              "`data/llm_tek_kol_*.jsonl` dosyalarına yazar; ardından `py kor_paket.py` iki kolu karıştırıp etiketsiz `kor_puanlama.csv` "
+              "üretir, iki puanlayıcı doldurur, `py puanla.py` oranları %95 Wilson GA ve Cohen kappa ile hesaplar.", ""]
     s += ["", "## Sınırlılıklar", "",
           "- RAG ve LLM denetim test setleri yazar tarafından hazırlanmış küçük setlerdir; sonuçlar genellenemez.",
           "- Hesap sadakati testi, aynı formüllerin ayrı bir uygulamasıyla karşılaştırır; klinik doğruluk kanıtı değildir.",

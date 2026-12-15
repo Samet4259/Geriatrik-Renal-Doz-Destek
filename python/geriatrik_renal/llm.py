@@ -23,9 +23,12 @@ class OllamaIstemci:
     def __init__(self, model: str = "llama3.2", url: str = "http://localhost:11434", zaman_asimi: int = 90):
         self.model, self.url, self.zaman_asimi = model, url.rstrip("/"), zaman_asimi
 
-    def uret(self, istem: str) -> str:
-        govde = json.dumps({"model": self.model, "prompt": istem, "stream": False,
-                            "options": {"temperature": 0.2}}).encode("utf-8")
+    def uret(self, istem: str, bicim: dict | None = None) -> str:
+        """`bicim`: Ollama'nın yapılandırılmış çıktı özelliği için JSON şeması (model bu şemaya uygun JSON üretmeye zorlanır)."""
+        yuk = {"model": self.model, "prompt": istem, "stream": False, "options": {"temperature": 0.2}}
+        if bicim is not None:
+            yuk["format"] = bicim
+        govde = json.dumps(yuk).encode("utf-8")
         istek = urllib.request.Request(self.url + "/api/generate", data=govde, method="POST",
                                        headers={"Content-Type": "application/json"})
         try:
@@ -94,6 +97,25 @@ def dolayli_doz_var_mi(metin: str) -> bool:
     return False
 
 
+# --- İsteğe bağlı KALİTE denetimi ---------------------------------------------------------------------
+# Küçük modellerin çıktılarında gözlenen biçim bozuklukları: Türkçe metne karışan İngilizce/Almanca sözcükler ve aynı cümlenin
+# tekrarı. Bu denetim doğruluğu (anlam) ölçmez; yalnızca bariz biçim bozukluklarını yakalar.
+_YABANCI_SOZCUK = re.compile(
+    r"\b(?:being|used|found|slightly|accuracy|reason|why|which|however|therefore|the|and|with|that|this|is|are|was|were|"
+    r"decision|support|creatinine|verwendet|während|und|der|die|das|nicht)\b", re.IGNORECASE)
+
+
+def kalite_ihlalleri(metin: str) -> list[str]:
+    ihlaller = []
+    yab = sorted({m.lower() for m in _YABANCI_SOZCUK.findall(metin or "")})
+    if yab:
+        ihlaller.append("Yabancı dil sözcüğü: " + ", ".join(yab[:5]))
+    cumleler = [re.sub(r"\s+", " ", c).strip().lower() for c in re.split(r"[.!?]\s", metin or "") if c.strip()]
+    if len(cumleler) != len(set(cumleler)):
+        ihlaller.append("Tekrarlanan cümle")
+    return ihlaller
+
+
 def cikti_denetle(metin: str, kaynak_sayisi: int) -> list[str]:
     """İhlal listesi döndürür; boşsa metin güvenlidir."""
     ihlaller: list[str] = []
@@ -127,6 +149,13 @@ def sayisal_sadakat(metin: str, r: Rapor) -> list[str]:
     gecerli = [v for v in (x.cg_mlmin, x.ckdepi_kreatinin_mlmin, x.ckdepi_sistatin_mlmin,
                            x.ckdepi_kreatinin_ml173, x.ckdepi_sistatin_ml173) if v is not None]
     ihlaller: list[str] = []
+
+    # Sistemin LLM'e kendisinin verdiği bulgu metinlerindeki mL/dk sayıları (ör. "Klerens < 30 mL/dk", "30-60 mL/dk")
+    # sistem tarafından verilmiş gerçek eşiklerdir; modelin bunları tekrarlaması uydurma sayılmaz.
+    verilen = " ".join((r.karar.gerekceler if r.karar else []) + list(x.notlar))
+    izinli = [float(a.replace(",", ".")) for a in re.findall(r"(\d+(?:[.,]\d+)?)\s*(?:[-–]\s*\d+(?:[.,]\d+)?\s*)?mL\s*/\s*dk", verilen)]
+    izinli += [float(b.replace(",", ".")) for b in re.findall(r"\d+(?:[.,]\d+)?\s*[-–]\s*(\d+(?:[.,]\d+)?)\s*mL\s*/\s*dk", verilen)]
+    gecerli = gecerli + izinli
 
     def sayilar(desen: str) -> list[float]:
         return [float(m.replace(",", ".")) for m in re.findall(desen, metin, re.IGNORECASE)]
@@ -173,6 +202,32 @@ def istem_olustur(r: Rapor) -> str:
     return "\n".join(satirlar)
 
 
+UZMAN_CUMLESI = "Nihai değerlendirme uzmana aittir."
+
+
+def sema_olustur(kaynak_sayisi: int) -> dict:
+    """Ollama yapılandırılmış çıktı şeması: 3-5 cümle, her biri metin + geçerli bir kaynak numarası."""
+    kaynak_no = {"type": "integer", "minimum": 1, "maximum": max(kaynak_sayisi, 1)}
+    return {"type": "object", "required": ["cumleler"], "properties": {"cumleler": {
+        "type": "array", "minItems": 3, "maxItems": 5,
+        "items": {"type": "object", "required": ["metin", "kaynak_no"],
+                  "properties": {"metin": {"type": "string"}, "kaynak_no": kaynak_no}}}}}
+
+
+def istem_olustur_yapilandirilmis(r: Rapor) -> str:
+    """Yapılandırılmış mod istemi: model yalnızca cümle ve kaynak numarası döndürür; [n] atfı ve uzman cümlesini SİSTEM ekler."""
+    govde = istem_olustur(r).split("\n\n", 1)[1]      # hasta ve bulgu bölümü (baştaki serbest metin kuralları atılır)
+    baslik = [
+        "Sen bir klinik karar destek asistanısın. Yalnızca aşağıdaki bilgileri kullan.",
+        "ÇIKTI BİÇİMİ: Yalnızca şu JSON'u döndür: {\"cumleler\": [{\"metin\": \"...\", \"kaynak_no\": 1}]}. 3-5 cümle yaz.",
+        "Her cümle aşağıdaki bulgulardan birini sade Türkçe ile anlatsın; kaynak_no, cümlenin dayandığı kaynağın numarası olsun "
+        "(yalnızca aşağıdaki numaralar). Metne [1] gibi atıf işareti ve 'uzman' cümlesi YAZMA, sistem ekler.",
+        "KESİN KURALLAR: Doz, mg, g, mL, saat aralığı, ilaç sıklığı, ilaç değiştirme veya reçete önerme. Bilgi ve sayı uydurma; "
+        "yalnızca aşağıda verilen sayıları kullan.",
+    ]
+    return "\n".join(baslik) + "\n\n" + govde
+
+
 @dataclass
 class LLMSonucu:
     durum: str                      # GECTI | ENGELLENDI | ULASILAMADI | ATLANDI
@@ -180,17 +235,118 @@ class LLMSonucu:
     ihlaller: list[str] = field(default_factory=list)
     mesaj: str = ""
     model: str = ""
+    # Modelin ham çıktısı: YALNIZCA değerlendirme/denetim kaydı içindir, kullanıcıya ASLA gösterilmez
+    # (engellenen çıktı dahil). Ret nedenlerini incelemek için degerlendirme.py bunu data/llm_ozet_*.jsonl'e yazar.
+    ham_metin: str = ""
+    deneme: int = 1                         # kaç denemede sonuçlandı
+    kaynak: str = "llm"                     # "llm" (model üretti) | "yedek" (sistem özeti; model denetimi geçemedi)
+    yedek_nedeni: str = ""                  # "engellendi" (denetim reddetti) | "ulasilamadi" (zaman aşımı / Ollama yanıt vermedi)
+    denemeler: list = field(default_factory=list)   # [{deneme, ihlaller, ham_metin}] yalnızca değerlendirme kaydı için
 
 
-def ozet_uret(r: Rapor, istemci: OllamaIstemci) -> LLMSonucu:
+def yedek_ozet(r: Rapor) -> str:
+    """Deterministik, LLM'siz özet: LLM çıktısı denetimi geçemezse gösterilir. Her cümle sistemin kendi hesapladığı
+    değerlerden kurulur; aynı doz/atıf/uzman/sayı denetiminden geçer (testlerle 60 vakada doğrulanır)."""
+    h, x, k = r.hasta, r.renal, r.karar
+    a = " [1]" if r.kaynaklar else ""
+    cins = "kadın" if h.kadin_mi else "erkek"
+    c = [f"{h.yas} yaşında {cins} hastada Cockcroft-Gault ile hesaplanan klerens yaklaşık {x.cg_mlmin:.0f} mL/dk'dır{a}."]
+    if x.ckdepi_kreatinin_mlmin:
+        c.append(f"CKD-EPI (kreatinin) tahmini yaklaşık {x.ckdepi_kreatinin_mlmin:.0f} mL/dk'dır{a}.")
+    if x.ckdepi_sistatin_mlmin:
+        c.append(f"CKD-EPI (sistatin C) tahmini yaklaşık {x.ckdepi_sistatin_mlmin:.0f} mL/dk'dır{a}.")
+    evre = re.sub(r"\s*\(.*?\)", "", x.evre or "").strip()
+    if evre:
+        c.append(f"Muhafazakâr değerlendirmeye göre böbrek işlevi düzeyi: {evre}{a}.")
+    if x.denklem_uyumsuzlugu:
+        c.append(f"Yöntemler arasında belirgin fark vardır; hangi değerin esas alınacağı uzmanca netleştirilmelidir{a}.")
+    if x.dusuk_kas_olasiligi:
+        c.append(f"Düşük kas kütlesi olasılığı bulunmaktadır; sistatin C ile karşılaştırma önemlidir{a}.")
+    d = r.doz_referansi or {}
+    if d.get("durum") == "VAR" and d.get("uzman_karari"):
+        c.append(f"Kilo nedeniyle iki farklı etiket bandı oluşmuştur; band seçimi uzmanca belirlenmelidir{a}.")
+    if d.get("durum") == "AUC":
+        c.append(f"Bu ilaç için sabit tablo yoktur; farmakokinetik izlem uzman tarafından yürütülür{a}.")
+    if k is not None and k.kritik:
+        c.append(f"Bulgular kritik olarak işaretlenmiştir; yakın uzman incelemesi gerekir{a}.")
+    c.append(UZMAN_CUMLESI)
+    return " ".join(c)
+
+
+def _yapilandirilmis_metin(ham: str):
+    """Model JSON'unu cümle listesine çevirir ve atıf/uzman cümlesini ekler. (metin | None, ihlaller)."""
+    try:
+        cumleler = json.loads(ham)["cumleler"]
+        if not isinstance(cumleler, list) or not cumleler:
+            raise ValueError
+        parcalar = []
+        for c in cumleler:
+            metin, no = str(c["metin"]).strip().rstrip("."), c["kaynak_no"]
+            if not metin or isinstance(no, bool) or not isinstance(no, int):
+                raise ValueError
+            parcalar.append(f"{metin} [{no}].")
+    except (ValueError, KeyError, TypeError, json.JSONDecodeError):
+        return None, ["Geçersiz JSON yapısı"]
+    return " ".join(parcalar) + " " + UZMAN_CUMLESI, []
+
+
+def _tek_deneme(r: Rapor, istemci, yapilandirilmis: bool, ek: str = "", kalite: bool = False):
+    """(geçen_metin | None, ham, ihlaller, hata | None)."""
+    try:
+        if yapilandirilmis:
+            ham = istemci.uret(istem_olustur_yapilandirilmis(r) + ek, bicim=sema_olustur(len(r.kaynaklar)))
+        else:
+            ham = istemci.uret(istem_olustur(r) + ek)
+    except LLMHatasi as hata:
+        return None, "", [], hata
+    if yapilandirilmis:
+        metin, on_ihlal = _yapilandirilmis_metin(ham)
+        if metin is None:
+            return None, ham, on_ihlal, None
+        ham = f"{ham}\n-> birleştirilen metin: {metin}"
+    else:
+        metin = ham
+    ihlaller = cikti_denetle(metin, len(r.kaynaklar)) + sayisal_sadakat(metin, r)
+    if kalite:
+        ihlaller += kalite_ihlalleri(metin)
+    return (None if ihlaller else metin), ham, ihlaller, None
+
+
+def ozet_uret(r: Rapor, istemci: OllamaIstemci, yapilandirilmis: bool = False, deneme: int = 1,
+              yedek: bool = False, kalite: bool = False) -> LLMSonucu:
+    """LLM özeti üretir ve denetler.
+
+    - `yapilandirilmis`: model JSON şemasına uygun cümle + kaynak no üretir; atıf ve uzman cümlesi sistem tarafından eklenir.
+    - `deneme`: denetimi geçemezse, reddedilme nedenleri istemle birlikte bildirilerek en fazla bu kadar kez yeniden sorulur.
+      Her deneme aynı denetimden geçer (ekstra gevşetme yoktur).
+    - `yedek`: tüm denemeler engellenirse VEYA Ollama yanıt vermezse (zaman aşımı) deterministik `yedek_ozet` gösterilir
+      (durum "YEDEK", kaynak "yedek", `yedek_nedeni` ile). Bu özet LLM'den gelmez; raporlarda LLM çıktısından ayrı sayılmalıdır.
+    - `kalite`: isteğe bağlı kalite denetimi (yabancı dil sözcüğü, tekrarlanan cümle) ek ret nedeni olur.
+    """
     if r.renal is None:
         return LLMSonucu("ATLANDI", mesaj="Veri hatası nedeniyle LLM özeti üretilmedi.", model=istemci.model)
-    try:
-        metin = istemci.uret(istem_olustur(r))
-    except LLMHatasi as hata:
-        return LLMSonucu("ULASILAMADI", mesaj=f"{hata} Ollama açık mı? (ollama serve)", model=istemci.model)
-    ihlaller = cikti_denetle(metin, len(r.kaynaklar)) + sayisal_sadakat(metin, r)
-    if ihlaller:
-        return LLMSonucu("ENGELLENDI", ihlaller=ihlaller, model=istemci.model,
-                         mesaj="LLM çıktısı güvenlik denetiminden geçmedi ve gösterilmedi.")
-    return LLMSonucu("GECTI", metin=metin, model=istemci.model)
+    denemeler: list = []
+    ek = ""
+    for i in range(1, max(deneme, 1) + 1):
+        metin, ham, ihlaller, hata = _tek_deneme(r, istemci, yapilandirilmis, ek, kalite)
+        if hata is not None:
+            if yedek:
+                return LLMSonucu("YEDEK", metin=yedek_ozet(r), model=istemci.model, deneme=i, kaynak="yedek",
+                                 yedek_nedeni="ulasilamadi", denemeler=denemeler,
+                                 mesaj=f"{hata} LLM'e ulaşılamadı; deterministik sistem özeti gösteriliyor.")
+            return LLMSonucu("ULASILAMADI", mesaj=f"{hata} Ollama açık mı? (ollama serve)", model=istemci.model,
+                             deneme=i, denemeler=denemeler)
+        denemeler.append({"deneme": i, "ihlaller": ihlaller, "ham_metin": ham})
+        if metin is not None:
+            return LLMSonucu("GECTI", metin=metin, model=istemci.model, ham_metin=ham, deneme=i, denemeler=denemeler)
+        ek = ("\n\nÖNCEKİ YANITIN GÜVENLİK DENETİMİNDE REDDEDİLDİ. Nedenler: " + "; ".join(ihlaller)
+              + ". Bu nedenleri gidererek yanıtı yeniden yaz.")
+    son = denemeler[-1]
+    if yedek:
+        return LLMSonucu("YEDEK", metin=yedek_ozet(r), ihlaller=son["ihlaller"], model=istemci.model,
+                         ham_metin=son["ham_metin"], deneme=len(denemeler), kaynak="yedek", denemeler=denemeler,
+                         yedek_nedeni="engellendi",
+                         mesaj="LLM çıktısı denetimden geçmedi; deterministik sistem özeti gösteriliyor.")
+    return LLMSonucu("ENGELLENDI", ihlaller=son["ihlaller"], model=istemci.model, ham_metin=son["ham_metin"],
+                     deneme=len(denemeler), denemeler=denemeler,
+                     mesaj="LLM çıktısı güvenlik denetiminden geçmedi ve gösterilmedi.")

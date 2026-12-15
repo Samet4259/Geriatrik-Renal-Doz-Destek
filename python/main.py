@@ -31,6 +31,10 @@ def main() -> None:
     ap.add_argument("--dosya", type=Path)
     ap.add_argument("--uzman", action="store_true", help="Uzman onayı iste ve kaydet")
     ap.add_argument("--llm", action="store_true", help="Yerel Ollama ile isteğe bağlı özet (doz yazamaz, çıktı denetlenir)")
+    ap.add_argument("--yapilandirilmis", action="store_true", help="--llm ile: modelden JSON şemalı çıktı iste (atıf/uzman cümlesini sistem ekler)")
+    ap.add_argument("--deneme", type=int, default=1, help="--llm ile: denetimi geçemezse en fazla kaç kez yeniden sorulsun")
+    ap.add_argument("--kalite-denetimi", action="store_true", help="--llm ile: yabancı dil sözcüğü ve tekrarlanan cümleyi de ret nedeni say")
+    ap.add_argument("--yedek-ozet", action="store_true", help="--llm ile: tüm denemeler engellenirse deterministik sistem özetini göster")
     ap.add_argument("--model", default="llama3.2", help="Ollama model adı")
     ap.add_argument("--ollama-url", default="http://localhost:11434")
     a = ap.parse_args()
@@ -48,11 +52,14 @@ def main() -> None:
         rapor = koordinator.calistir(ham)
         print(rapor_metni(rapor))
         if a.llm:
-            sonuc = ozet_uret(rapor, OllamaIstemci(a.model, a.ollama_url))
+            sonuc = ozet_uret(rapor, OllamaIstemci(a.model, a.ollama_url), yapilandirilmis=a.yapilandirilmis,
+                              deneme=a.deneme, yedek=a.yedek_ozet, kalite=a.kalite_denetimi)
             print(f"[Yapay zekâ özeti | model: {sonuc.model} | durum: {sonuc.durum}]")
-            print(sonuc.metin if sonuc.durum == "GECTI" else "  " + sonuc.mesaj + (" İhlaller: " + "; ".join(sonuc.ihlaller) if sonuc.ihlaller else ""))
+            print(sonuc.metin if sonuc.durum in ("GECTI", "YEDEK") else "  " + sonuc.mesaj + (" İhlaller: " + "; ".join(sonuc.ihlaller) if sonuc.ihlaller else ""))
             if sonuc.durum == "GECTI":
                 print("  (Yapay zekâ tarafından üretilmiştir; uzman doğrulaması gerekir.)")
+            elif sonuc.durum == "YEDEK":
+                print("  (LLM çıktısı denetimi geçemedi; bu metni sistem üretmiştir, yapay zekâ değildir.)")
             print()
         if a.uzman:
             uzman_onayi_al(rapor)

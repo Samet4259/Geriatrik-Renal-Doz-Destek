@@ -145,6 +145,8 @@ def llm_metni(sonuc) -> str:
     satirlar = [f"[Yapay zekâ özeti | model: {sonuc.model} | durum: {sonuc.durum}]"]
     if sonuc.durum == "GECTI":
         satirlar += [sonuc.metin, "(Yapay zekâ tarafından üretilmiştir; uzman doğrulaması gerekir.)"]
+    elif sonuc.durum == "YEDEK":
+        satirlar += [sonuc.metin, "(LLM çıktısı denetimi geçemedi; bu metni sistem üretmiştir, yapay zekâ değildir.)"]
     else:
         satirlar.append(sonuc.mesaj)
         if sonuc.ihlaller:
