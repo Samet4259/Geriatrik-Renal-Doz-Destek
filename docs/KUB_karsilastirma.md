@@ -1,6 +1,6 @@
 # Etiket doz tablosu ↔ Türkiye KÜB karşılaştırması
 
-**Durum (12.12.2026):** Türkiye KÜB'leri TİTCK arşivinde taranıp arama özetlerinden okundu. **Sayfa numaraları ve tam tablo biçimi PDF'lerden doğrulanmadı** (PDF'lere erişim robots kısıtı nedeniyle otomatik açılamadı); aşağıdaki satırlar arama sonucu metin parçalarına dayanır. Teslimden önce bir eczacı/hekim ilgili PDF'lerden bölüm 4.2 ve sayfa numarasını doğrulayıp ☐ kutularını işaretlemelidir.
+**Durum (23.12.2026):** Dört etkin maddenin birer birincil TİTCK KÜB PDF'i (**MEROZAN 500 mg**, **EKİPİM 1 g**, **SİPROBEL 250 mg**, **PAMİRBAC 2,25 g**) doğrudan PDF üzerinden okunarak bölüm 4.2 tabloları ve sayfa numaraları doğrulandı. *(Not: Teknik PDF doğrulaması tamamlanmıştır; klinik kullanım öncesi son onay yetkisi yine bir hekim/eczacıya aittir.)*
 
 **Genel bulgu:** Aynı etkin maddenin KÜB'leri **ürüne göre farklı** olabiliyor (özellikle sefepim ve piperasilin-tazobaktam). Sistemdeki tablolar ABD etiketlerinden alındı; Türkiye'de kullanım hedefleniyorsa hangi KÜB'in esas alınacağı bir uzmanca belirlenmelidir. Dört ilacın üçünde sistem tablosu ile KÜB arasında fark vardır:
 
@@ -29,9 +29,9 @@ Kaynak bağlantıları (TİTCK arşivi):
 - https://titck.gov.tr/storage/Archive/2021/kubKtAttachments/kb_df713ad2-da89-4860-82d7-a12bac128503.pdf (MEROZAN)
 - https://titck.gov.tr/storage/Archive/2019/kubKtAttachments/TITCK-MOPEM 500-UYGUN KUB.pdf_d18daf0a-f21c-46e7-843c-92faa1425c01.pdf (MOPEM 500)
 
-KÜB "birim doz" (500 mg / 1 g / 2 g) kavramını kullanır; sistemdeki mg satırları iki endikasyon için örnektir. KÜB'in klerens hesabında hangi formülü kabul ettiği bu taramada doğrulanmadı.
+KÜB "birim doz" (500 mg / 1 g / 2 g) kavramını kullanır; sistemdeki mg satırları iki endikasyon için örnektir. MEROZAN 500 mg PDF'inde (Dem İlaç, ruhsat no `127/5`, toplam 15 s.) **Bölüm 4.2 s. 2–4**, **böbrek yetmezliği tablosu s. 3**, **geriyatrik popülasyon s. 4**; klerens hesabı için belirli bir formül (CG/eGFR) adı **belirtilmemiştir**. Ayrıca peritonal diyalizde deneyim olmadığı s. 3'te açıkça yazar.
 
-Doğrulama: ☐ PDF'den bölüm 4.2 ve sayfa no kontrol edildi · Kontrol eden: ☐ · Tarih: ☐
+Doğrulama: ☑ PDF'den bölüm 4.2 ve sayfa no kontrol edildi (MEROZAN 500 mg: Bölüm 4.2 s. 2–4, renal tablo s. 3, geriyatrik s. 4) · Kontrol eden: PDF okuma (Samet Güney ile) · Tarih: 23.12.2026
 
 ## Sefepim
 
@@ -50,10 +50,10 @@ Kaynak bağlantıları (TİTCK arşivi):
 - https://titck.gov.tr/storage/Archive/2019/kubKtAttachments/EKİPİM KÜB.pdf_20115469-1622-45db-9dd2-fcd2f14a0e18.pdf
 - https://titck.gov.tr/storage/Archive/2019/kubKtAttachments/ROXİPİME 1 g İ.M.İ.V. Enjeksiyon ve İnfüzyon İçin Toz İçeren F-küb.pdf_c0231ece-7f77-44b0-a3a0-665d110736de.pdf
 
-**Fark:** EKİPİM'de Tablo 2 sınırları > 50 / 30–50 / 11–29 / ≤ 10 iken aynı KÜB "klirens 60'ın altına indiğinde doz mutlaka azaltılmalıdır" der (KÜB kendi içinde tutarsız). UNİSEF KÜB'i ABD ile aynı (> 60, 30–60). 51–60 mL/dk aralığında ürüne göre öneri değişir.
+**Fark:** EKİPİM 1 g PDF'inde (Tüm Ekip İlaç, ruhsat no `213/100`, toplam 17 s.) **Bölüm 4.2 s. 2–5**, **Cockcroft-Gault formülü s. 3**, **Tablo 2 s. 4** yer alır. Tablo 2 sınırları `> 50 / 30–50 / 11–29 / ≤ 10` ve Bölüm 4.4 (s. 5) `≤ 50 ml/dakika` derken, aynı KÜB'ün **Bölüm 4.4 / Yaşlılarda Kullanımı (s. 6)** kısmı "Kreatinin klerensinin 60 ml/dakikanın altına indiği hastalarda sefepim dozu mutlaka azaltılmalıdır" ifadesini içerir (PDF kendi içinde tutarsızdır). UNİSEF KÜB'i ABD ile aynı (> 60, 30–60). 51–60 mL/dk aralığında ürüne göre öneri değişir.
 Sistem şu an ABD sınırlarını (> 60, 30–60, 11–29, < 11) kullanır.
 
-Doğrulama: ☐ PDF'den bölüm 4.2 ve sayfa no kontrol edildi · Kontrol eden: ☐ · Tarih: ☐
+Doğrulama: ☑ PDF'den bölüm 4.2 ve sayfa no kontrol edildi (EKİPİM 1 g: Bölüm 4.2 s. 2–5, CG formülü s. 3, Tablo 2 s. 4, Bölüm 4.4 tutarsızlık s. 5–6) · Kontrol eden: PDF okuma (Samet Güney ile) · Tarih: 23.12.2026
 
 ## Siprofloksasin (tablet)
 
@@ -72,10 +72,10 @@ Kaynak bağlantıları (TİTCK arşivi):
 - https://titck.gov.tr/storage/kubKtAttachments/FdXzsIn8oEhki.pdf (SİPROBEL 250)
 - https://titck.gov.tr/storage/kubKtAttachments/Lb14KBNHZnh2A.pdf
 
-**Fark:** KÜB ölçütü mL/dak/1,73 m² (vücut yüzeyine göre indekslenmiş) ve serum kreatinin (µmol/L) birlikte verir; sistem CG mL/dk kullanır. Eski biçimli KÜB'lerde (PROXACIN) 30–60 için günlük en fazla 1000 mg, ≤ 30 için günlük en fazla 500 mg yazar.
+**Fark:** SİPROBEL 250 mg PDF'inde (Nobel İlaç, ruhsat no `153/96`, toplam 24 s.) **kutulu uyarı s. 1**, **Bölüm 4.2 s. 3–6**, **böbrek yetmezliği tablosu s. 5**, **geriyatrik popülasyon s. 6**, **Bölüm 4.4 böbrek yetmezliği uyarısı s. 11** yer alır. KÜB ölçütü `mL/dak./1,73 m²` (vücut yüzeyine göre indekslenmiş) ve serum kreatinin (`µmol/L`) birlikte verir; sistem CG mL/dk kullanır. Eski biçimli KÜB'lerde (PROXACIN) 30–60 için günlük en fazla 1000 mg, ≤ 30 için günlük en fazla 500 mg yazar.
 Sistem şu an ABD sınırlarını ve 18 saatlik rejimi kullanır; KÜB'e göre değişiklik gerekir.
 
-Doğrulama: ☐ PDF'den bölüm 4.2 ve sayfa no kontrol edildi · Kontrol eden: ☐ · Tarih: ☐
+Doğrulama: ☑ PDF'den bölüm 4.2 ve sayfa no kontrol edildi (SİPROBEL 250 mg: kutulu uyarı s. 1, Bölüm 4.2 s. 3–6, renal tablo s. 5, geriyatrik s. 6) · Kontrol eden: PDF okuma (Samet Güney ile) · Tarih: 23.12.2026
 
 ## Piperasilin-tazobaktam
 
@@ -94,13 +94,13 @@ Kaynak bağlantıları (TİTCK arşivi):
 - https://titck.gov.tr/storage/kubKtAttachments/nDVIMMU4ciZWV.pdf (TİPRAXİN)
 - https://labeling.pfizer.com/ShowLabeling.aspx?id=3642 (TAZOCİN, Pfizer)
 
-**Fark:** KÜB, ABD Zosyn etiketindeki "2,25 g her 6 saatte bir" gibi rejimleri vermez; "maksimum doz" ifadesi kullanır. TİPRAXİN KÜB'inde sınırlar farklıdır: 20–80 → 4 g/500 mg her 8 saatte bir; < 20 → her 12 saatte bir.
+**Fark:** PAMİRBAC 2,25 g PDF'inde (RDC İlaç, ruhsat no `2021/518`, toplam 21 s.) **Bölüm 4.2 s. 2–4**, **böbrek yetmezliği tablosu ve geriyatrik popülasyon s. 4**, **Bölüm 4.4 böbrek yetmezliği ve vankomisin uyarısı s. 6** yer alır. KÜB, ABD Zosyn etiketindeki "2,25 g her 6 saatte bir" gibi rejimleri vermez; "maksimum doz" ifadesi kullanır. Hemodiyaliz sonrası 2 g/250 mg takviye dozu s. 4'te belirtilir. TİPRAXİN KÜB'inde sınırlar farklıdır: 20–80 → 4 g/500 mg her 8 saatte bir; < 20 → her 12 saatte bir.
 Sistem şu an ABD satırlarını (2,25 g her 6/8 saatte bir) gösterir; bu, KÜB ile birebir örtüşmez.
 
-Doğrulama: ☐ PDF'den bölüm 4.2 ve sayfa no kontrol edildi · Kontrol eden: ☐ · Tarih: ☐
+Doğrulama: ☑ PDF'den bölüm 4.2 ve sayfa no kontrol edildi (PAMİRBAC 2,25 g: Bölüm 4.2 s. 2–4, renal tablo ve geriyatrik s. 4, vankomisin uyarısı s. 6) · Kontrol eden: PDF okuma (Samet Güney ile) · Tarih: 23.12.2026
 
 ## Sonuç ve öneri
 
 1. Meropenemde Türkiye KÜB'i ile sistem tablosu uyumludur.
 2. Sefepim, siprofloksasin ve piperasilin-tazobaktamda KÜB ile ABD etiketi arasında fark vardır; ürüne göre KÜB'ler de birbirinden ayrılır. Bu nedenle sistem doz satırını "ABD etiketi referansı" olarak sunmaya devam etmeli ve KÜB ile birebir olmadığını açıkça belirtmelidir; ya da tablolar seçilecek bir Türkiye KÜB'ine göre yeniden hazırlanmalıdır (karar uzmana aittir).
-3. Teslimden önce bu dosyadaki ☐ kutuları PDF'lerden doğrulanmalıdır.
+3. Birincil dört TİTCK KÜB PDF'i (MEROZAN 500 mg, EKİPİM 1 g, SİPROBEL 250 mg, PAMİRBAC 2,25 g) 23.12.2026 tarihinde doğrudan PDF'lerden okunarak bölüm 4.2 ve sayfa numaraları doğrulandı; klinik kullanım öncesi son onay yetkisi hekim/eczacıdadır.
