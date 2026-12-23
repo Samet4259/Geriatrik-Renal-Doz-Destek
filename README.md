@@ -183,8 +183,8 @@ Hiçbir çalışma bu prototipin klinik doğruluğunu göstermez.
   eGFR'ye geçilmesini önerir; etiket tabloları çoğunlukla CG'ye dayandığı için bu sistem CG kullanır. Bu yüzden iki kilo farklı
   bant verirse sistem karar vermez, **uzman kararı** işaretler.
 - Serbest metin LLM çıktı denetimi kural tabanlıdır; Hafta-5 dış test setindeki (`python/tests/llm_dis_test.json`) 6 yeni dolaylı doz cümlesinin 6'sı da serbest metin denetiminden kaçmıştır (overfitting olmaması için kurallar bu cümlelere yamalanmadı). Bunun kalıcı çözümü olarak `llm.py` içine **bulgu-kodu (şablon) modu** (`sablon=True`) eklendi: model yalnızca izin verilen enum kodlarını seçer ve Türkçe cümleyi sistem şablonu üretir.
-- Etiket pasajları, doz tablosundaki ifadelerden türetilmiştir (etiketin birebir alıntısı değildir); bölüm/tablo bilgisi
-  vardır, sayfa numarası yoktur. Klinik soru setinde bir sorgu (siprofloksasin uyarı pasajı) ilk 3'te gelmedi; eşik bunun
+- Etiket bant özetleri doz tablosundan türetilir; uyarı pasajları (`etiket-*-uyarilar`) ise resmi FDA/DailyMed
+  etiketlerinden birebir İngilizce alıntılar (`ozgun_alintilar`) ve kaynak bağlantıları içerir. Bölüm/tablo bilgisi vardır, sayfa numarası yoktur. Klinik soru setinde bir sorgu (siprofloksasin uyarı pasajı) ilk 3'te gelmedi; eşik bunun
   için ayarlanmadı.
 - İlaç adı eşleştirme takma ad listesiyle yapılır; listede olmayan ticari adlar "tablosu yok" sonucu verir (güvenli yön).
   Birden fazla tabloya uyan ad ("meropenem + sefepim") band üretmez; siprofloksasin için IV ifadesi geçerse tablo gösterilmez.

@@ -13,7 +13,29 @@
     "ilac": "meropenem",
     "baslik": "Meropenem etiketi: böbrek yetmezliği, yaşlı hasta ve güvenlik uyarıları",
     "atif": "Meropenem for Injection, USP (I.V.) – ABD ilaç etiketi (Hospira/Pfizer), revizyon 05/2022, Bölüm 2.2 Tablo 1",
-    "metin": "Etikete göre klerens ≤ 50 mL/dk ise doz azaltılmalıdır; ileri yaşta da nöbet riski nedeniyle doz ayarı önerilir. Yarım doz değerleri (250 mg ve 500 mg), etiketteki \"önerilen dozun yarısı\" ifadesinden hesaplanmıştır. Etiketteki aralıklar tam sayıdır; aralar arasındaki değerler (örn. 25,5) muhafazakâr olarak alt banda atanır. Hemodiyaliz ve periton diyalizi için etikette yeterli bilgi yoktur; bu tablo diyaliz hastalarına uygulanamaz."
+    "metin": "Etikete göre klerens ≤ 50 mL/dk ise doz azaltılmalıdır; ileri yaşta da nöbet riski nedeniyle doz ayarı önerilir. Yarım doz değerleri (250 mg ve 500 mg), etiketteki \"önerilen dozun yarısı\" ifadesinden hesaplanmıştır. Etiketteki aralıklar tam sayıdır; aralar arasındaki değerler (örn. 25,5) muhafazakâr olarak alt banda atanır. Hemodiyaliz ve periton diyalizi için etikette yeterli bilgi yoktur; bu tablo diyaliz hastalarına uygulanamaz. Özgün etiket alıntısı (Bölüm 2.2 / 8.6 (DailyMed), EN): \"Dosage should be reduced in patients with creatinine clearance of 50 mL/min or less.\" Özgün etiket alıntısı (Bölüm 2.2 (DailyMed), EN): \"Renal Impairment: Dose adjustment is necessary, if creatinine clearance is 50 mL/min or less. (2.2, 8.6)\" Özgün etiket alıntısı (Bölüm 2.2 (DailyMed / FDA), EN): \"There is inadequate information regarding the use of meropenem for injection in patients on hemodialysis or peritoneal dialysis.\" Özgün etiket alıntısı (Bölüm 8.6 / Uyarılar (DailyMed / FDA), EN): \"For patients with varying degrees of renal impairment, the incidence of heart failure, kidney failure, seizure and shock reported irrespective of relationship to meropenem for injection, increased in patients with moderately severe renal impairment (creatinine clearance greater than 10 to 26 mL/min)\"",
+    "ozgun_alintilar": [
+      {
+        "bolum": "Bölüm 2.2 / 8.6 (DailyMed)",
+        "metin": "Dosage should be reduced in patients with creatinine clearance of 50 mL/min or less.",
+        "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=31dd2160-7dbd-51fa-e054-00144ff88e88&audience=consumer"
+      },
+      {
+        "bolum": "Bölüm 2.2 (DailyMed)",
+        "metin": "Renal Impairment: Dose adjustment is necessary, if creatinine clearance is 50 mL/min or less. (2.2, 8.6)",
+        "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=31dd2160-7dbd-51fa-e054-00144ff88e88&audience=consumer"
+      },
+      {
+        "bolum": "Bölüm 2.2 (DailyMed / FDA)",
+        "metin": "There is inadequate information regarding the use of meropenem for injection in patients on hemodialysis or peritoneal dialysis.",
+        "url": "https://dailymed.nlm.nih.gov/dailymed/fda/fdaDrugXsl.cfm?setid=3b952a55-6ef7-45c8-be21-16eefe37ec2e"
+      },
+      {
+        "bolum": "Bölüm 8.6 / Uyarılar (DailyMed / FDA)",
+        "metin": "For patients with varying degrees of renal impairment, the incidence of heart failure, kidney failure, seizure and shock reported irrespective of relationship to meropenem for injection, increased in patients with moderately severe renal impairment (creatinine clearance greater than 10 to 26 mL/min)",
+        "url": "https://dailymed.nlm.nih.gov/dailymed/fda/fdaDrugXsl.cfm?setid=3b952a55-6ef7-45c8-be21-16eefe37ec2e"
+      }
+    ]
   },
   {
     "id": "etiket-sefepim-bantlar",
@@ -29,7 +51,24 @@
     "ilac": "sefepim",
     "baslik": "Sefepim (cefepime) etiketi: böbrek yetmezliği, yaşlı hasta ve güvenlik uyarıları",
     "atif": "MAXIPIME (cefepime) for Injection – ABD ilaç etiketi (Hospira), revizyon 08/2021, Bölüm 2.3 Tablo 2",
-    "metin": "Etikete göre klerens ≤ 60 mL/dk ise doz ayarlanmalıdır; başlangıç dozu klerens > 60 ile aynıdır (diyaliz hastaları hariç). Etiket, böbrek yetmezliğinde ayarlanmamış dozlarda yaşlı hastalarda ağır nörolojik olaylar (ensefalopati, miyoklonus, nöbet) bildirildiğini belirtir; uygun doz ayarında bile nörotoksisite görülebilir. Etiketteki aralıklar tam sayıdır; aralar arasındaki değerler (örn. 29,5) muhafazakâr olarak alt banda atanır. Hemodiyaliz ve periton diyalizi için etikette ayrı şemalar vardır; bu tablo diyaliz hastalarına uygulanamaz."
+    "metin": "Etikete göre klerens ≤ 60 mL/dk ise doz ayarlanmalıdır; başlangıç dozu klerens > 60 ile aynıdır (diyaliz hastaları hariç). Etiket, böbrek yetmezliğinde ayarlanmamış dozlarda yaşlı hastalarda ağır nörolojik olaylar (ensefalopati, miyoklonus, nöbet) bildirildiğini belirtir; uygun doz ayarında bile nörotoksisite görülebilir. Etiketteki aralıklar tam sayıdır; aralar arasındaki değerler (örn. 29,5) muhafazakâr olarak alt banda atanır. Hemodiyaliz ve periton diyalizi için etikette ayrı şemalar vardır; bu tablo diyaliz hastalarına uygulanamaz. Özgün etiket alıntısı (Bölüm 2.3 (DailyMed), EN): \"Patients with Renal Impairment: Adjust dose in patients with CrCL less than or equal to 60 mL/min. (2.3)\" Özgün etiket alıntısı (Uyarılar ve Önlemler (DailyMed / Pfizer MAXIPIME), EN): \"If neurotoxicity associated with cefepime therapy occurs, discontinue cefepime and institute appropriate supportive measures.\" Özgün etiket alıntısı (Nörotoksisite / Uyarılar (DailyMed / FDA), EN): \"encephalopathy, myoclonus, and seizures.\"",
+    "ozgun_alintilar": [
+      {
+        "bolum": "Bölüm 2.3 (DailyMed)",
+        "metin": "Patients with Renal Impairment: Adjust dose in patients with CrCL less than or equal to 60 mL/min. (2.3)",
+        "url": "https://dailymed.nlm.nih.gov/dailymed/getFile.cfm?setid=f776421b-bd46-4664-b9ff-533d805e1277&type=pdf"
+      },
+      {
+        "bolum": "Uyarılar ve Önlemler (DailyMed / Pfizer MAXIPIME)",
+        "metin": "If neurotoxicity associated with cefepime therapy occurs, discontinue cefepime and institute appropriate supportive measures.",
+        "url": "https://labeling.pfizer.com/ShowLabeling.aspx?id=4383"
+      },
+      {
+        "bolum": "Nörotoksisite / Uyarılar (DailyMed / FDA)",
+        "metin": "encephalopathy, myoclonus, and seizures.",
+        "url": "https://dailymed.nlm.nih.gov/dailymed/fda/fdaDrugXsl.cfm?setid=1eb8794e-2502-43cc-8a32-dcba78031f15"
+      }
+    ]
   },
   {
     "id": "etiket-siprofloksasin-bantlar",
@@ -45,7 +84,24 @@
     "ilac": "siprofloksasin",
     "baslik": "Siprofloksasin (tablet) etiketi: böbrek yetmezliği, yaşlı hasta ve güvenlik uyarıları",
     "atif": "Ciprofloxacin Tablets – ABD ilaç etiketi (Hikma), revizyon 10/2024, Bölüm 2.3 (DailyMed)",
-    "metin": "Bu tablo ağızdan (tablet) kullanım içindir; intravenöz form için etiket ayrıdır. Etiketin kutulu uyarısı: tendinit ve tendon rüptürü, periferik nöropati, merkezi sinir sistemi etkileri ve miyastenia gravis alevlenmesi; bilinen miyastenia gravis öyküsünde kaçınılması önerilir. Etiketteki aralıklar tam sayıdır; aralar arasındaki değerler (örn. 29,5) muhafazakâr olarak alt banda atanır. Hemodiyaliz ve periton diyalizi hastaları için etikette ayrı doz vardır; bu tablo diyaliz hastalarına uygulanamaz."
+    "metin": "Bu tablo ağızdan (tablet) kullanım içindir; intravenöz form için etiket ayrıdır. Etiketin kutulu uyarısı: tendinit ve tendon rüptürü, periferik nöropati, merkezi sinir sistemi etkileri ve miyastenia gravis alevlenmesi; bilinen miyastenia gravis öyküsünde kaçınılması önerilir. Etiketteki aralıklar tam sayıdır; aralar arasındaki değerler (örn. 29,5) muhafazakâr olarak alt banda atanır. Hemodiyaliz ve periton diyalizi hastaları için etikette ayrı doz vardır; bu tablo diyaliz hastalarına uygulanamaz. Özgün etiket alıntısı (Kutulu Uyarı / Boxed Warning (DailyMed / FDA), EN): \"WARNING: SERIOUS ADVERSE REACTIONS INCLUDING TENDINITIS, TENDON RUPTURE, PERIPHERAL NEUROPATHY, CENTRAL NERVOUS SYSTEM EFFECTS AND EXACERBATION OF MYASTHENIA GRAVIS.\" Özgün etiket alıntısı (Kutulu Uyarı / Tendinit (DailyMed / FDA), EN): \"The risk of developing fluoroquinolone-associated tendinitis and tendon rupture is increased in patients over 60 years of age, in patients taking corticosteroid drugs, and in patients with kidney, heart or lung transplants.\" Özgün etiket alıntısı (Kutulu Uyarı / Tendinit Yönetimi (DailyMed / FDA), EN): \"Discontinue ciprofloxacin immediately if the patient experiences pain, swelling, inflammation or rupture of a tendon.\"",
+    "ozgun_alintilar": [
+      {
+        "bolum": "Kutulu Uyarı / Boxed Warning (DailyMed / FDA)",
+        "metin": "WARNING: SERIOUS ADVERSE REACTIONS INCLUDING TENDINITIS, TENDON RUPTURE, PERIPHERAL NEUROPATHY, CENTRAL NERVOUS SYSTEM EFFECTS AND EXACERBATION OF MYASTHENIA GRAVIS.",
+        "url": "https://dailymed.nlm.nih.gov/dailymed/fda/fdaDrugXsl.cfm?setid=15755a35-e29a-47c1-89ab-e6645bb3ade9&type=display"
+      },
+      {
+        "bolum": "Kutulu Uyarı / Tendinit (DailyMed / FDA)",
+        "metin": "The risk of developing fluoroquinolone-associated tendinitis and tendon rupture is increased in patients over 60 years of age, in patients taking corticosteroid drugs, and in patients with kidney, heart or lung transplants.",
+        "url": "https://dailymed.nlm.nih.gov/dailymed/fda/fdaDrugXsl.cfm?setid=15755a35-e29a-47c1-89ab-e6645bb3ade9&type=display"
+      },
+      {
+        "bolum": "Kutulu Uyarı / Tendinit Yönetimi (DailyMed / FDA)",
+        "metin": "Discontinue ciprofloxacin immediately if the patient experiences pain, swelling, inflammation or rupture of a tendon.",
+        "url": "https://dailymed.nlm.nih.gov/dailymed/fda/fdaDrugXsl.cfm?setid=41206a0f-7a5b-6a12-e063-6394a90a58b1&type=display"
+      }
+    ]
   },
   {
     "id": "etiket-piperasilin-bantlar",
@@ -61,6 +117,23 @@
     "ilac": "piperasilin",
     "baslik": "Piperasilin-tazobaktam etiketi: böbrek yetmezliği, yaşlı hasta ve güvenlik uyarıları",
     "atif": "Piperacillin and Tazobactam for Injection – ABD ilaç etiketi (Wyeth/Pfizer), revizyon 10/2026, Bölüm 2.3 Tablo 1",
-    "metin": "Değerler toplam piperasilin + tazobaktam gramıdır (örn. 3,375 g = 3 g piperasilin + 0,375 g tazobaktam); 30 dakikalık IV infüzyon. Etikete göre klerens ≤ 40 mL/dk ve diyaliz hastalarında doz azaltılır; hemodiyaliz ve CAPD için etikette ayrı şemalar vardır, bu tablo diyaliz hastalarına uygulanamaz. Etiket, vankomisinle birlikte kullanımda akut böbrek hasarı insidansının arttığını ve böbrek işlevinin izlenmesi gerektiğini belirtir (Bölüm 7.3). Etiket, kritik hasta grubunda piperasilin-tazobaktamın böbrek yetmezliği için bağımsız risk faktörü olduğunu bildirir (Bölüm 5.7) ve böbrek yetmezliğinde nöbet ve nöromüsküler uyarılabilirlik riskini vurgular (Bölüm 5.6)."
+    "metin": "Değerler toplam piperasilin + tazobaktam gramıdır (örn. 3,375 g = 3 g piperasilin + 0,375 g tazobaktam); 30 dakikalık IV infüzyon. Etikete göre klerens ≤ 40 mL/dk ve diyaliz hastalarında doz azaltılır; hemodiyaliz ve CAPD için etikette ayrı şemalar vardır, bu tablo diyaliz hastalarına uygulanamaz. Etiket, vankomisinle birlikte kullanımda akut böbrek hasarı insidansının arttığını ve böbrek işlevinin izlenmesi gerektiğini belirtir (Bölüm 7.3). Etiket, kritik hasta grubunda piperasilin-tazobaktamın böbrek yetmezliği için bağımsız risk faktörü olduğunu bildirir (Bölüm 5.7) ve böbrek yetmezliğinde nöbet ve nöromüsküler uyarılabilirlik riskini vurgular (Bölüm 5.6). Özgün etiket alıntısı (Bölüm 2.3 (DailyMed), EN): \"Adult Patients with Renal Impairment: Dosage in patients with renal impairment (creatinine clearance ≤40 mL/min) and dialysis patients should be reduced, based on the degree of renal impairment. (2.3)\" Özgün etiket alıntısı (Bölüm 7.3 (DailyMed), EN): \"Co-administration of piperacillin and tazobactam with vancomycin may increase the incidence of acute kidney injury. Monitor kidney function in patients receiving piperacillin and tazobactam and vancomycin. (7.3)\" Özgün etiket alıntısı (Bölüm 5.6 (DailyMed), EN): \"Closely monitor patients with renal impairment or seizure disorders for signs and symptoms of neuromuscular excitability or seizures. (5.6)\"",
+    "ozgun_alintilar": [
+      {
+        "bolum": "Bölüm 2.3 (DailyMed)",
+        "metin": "Adult Patients with Renal Impairment: Dosage in patients with renal impairment (creatinine clearance ≤40 mL/min) and dialysis patients should be reduced, based on the degree of renal impairment. (2.3)",
+        "url": "https://dailymed.nlm.nih.gov/dailymed/getFile.cfm?setid=7aebc0e6-89db-4ef0-b5ab-d6b3199bcfc4&type=pdf"
+      },
+      {
+        "bolum": "Bölüm 7.3 (DailyMed)",
+        "metin": "Co-administration of piperacillin and tazobactam with vancomycin may increase the incidence of acute kidney injury. Monitor kidney function in patients receiving piperacillin and tazobactam and vancomycin. (7.3)",
+        "url": "https://dailymed.nlm.nih.gov/dailymed/getFile.cfm?setid=7aebc0e6-89db-4ef0-b5ab-d6b3199bcfc4&type=pdf"
+      },
+      {
+        "bolum": "Bölüm 5.6 (DailyMed)",
+        "metin": "Closely monitor patients with renal impairment or seizure disorders for signs and symptoms of neuromuscular excitability or seizures. (5.6)",
+        "url": "https://dailymed.nlm.nih.gov/dailymed/getFile.cfm?setid=7aebc0e6-89db-4ef0-b5ab-d6b3199bcfc4&type=pdf"
+      }
+    ]
   }
 ]

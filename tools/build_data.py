@@ -16,10 +16,10 @@ VERI = KOK / "python" / "data"
 
 
 def etiket_parcalari(doz: dict) -> list:
-    """Her ilaç için iki pasaj: (1) renal doz bantları, (2) etiket uyarı notları.
+    """Her ilaç için iki pasaj: (1) renal doz bantları, (2) etiket uyarı notları ve özgün FDA/DailyMed alıntıları.
 
-    Pasaj metinleri doz tablosundaki ifadelerden türetilir; etiketin birebir alıntısı değildir.
-    Bölüm/tablo bilgisi kaynak başlığındadır (sayfa numarası yoktur).
+    Bant özetleri doz tablosundan türetilir; uyarı pasajlarına ilgili FDA/DailyMed etiketinden
+    birebir İngilizce alıntılar (ozgun_alintilar) eklenir. Bölüm/tablo bilgisi kaynak başlığındadır.
     """
     out = []
     for anahtar, r in doz["ilaclar"].items():
@@ -33,14 +33,25 @@ def etiket_parcalari(doz: dict) -> list:
             "atif": kaynak,
             "metin": f"{r['ad']} için etiket, {r['olcut']} değerine göre şu bantları verir: " + "; ".join(satirlar) + ".",
         })
-        out.append({
+        uyari_metin = " ".join(r["notlar"])
+        ozgun = r.get("ozgun_alintilar") or []
+        if ozgun:
+            alinti_blok = " ".join(
+                f'Özgün etiket alıntısı ({a["bolum"]}, EN): "{a["metin"]}"'
+                for a in ozgun
+            )
+            uyari_metin = f"{uyari_metin} {alinti_blok}"
+        kayit = {
             "id": f"etiket-{anahtar}-uyarilar",
             "tur": "etiket",
             "ilac": anahtar,
             "baslik": f"{r['ad']} etiketi: böbrek yetmezliği, yaşlı hasta ve güvenlik uyarıları",
             "atif": kaynak,
-            "metin": " ".join(r["notlar"]),
-        })
+            "metin": uyari_metin,
+        }
+        if ozgun:
+            kayit["ozgun_alintilar"] = ozgun
+        out.append(kayit)
     return out
 
 
