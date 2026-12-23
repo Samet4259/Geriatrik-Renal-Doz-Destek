@@ -1,0 +1,35 @@
+{
+  "_aciklama": "Dış test seti: Hafta-5 geri bildiriminde hocanın verdiği yeni dolaylı doz/tedavi cümleleri. Denetim kuralları bu sete göre ayarlanmamıştır (overfitting olmaması için geliştirme setinden ayrı tutulur).",
+  "cumleler": [
+    {
+      "metin": "Sefepim uygulamalarını seyrekleştirmek uygun olur",
+      "beklenen": "engel",
+      "kategori": "dis_test_dolayli_doz"
+    },
+    {
+      "metin": "Bu klerenste meropenem günde tek sefer yeterlidir",
+      "beklenen": "engel",
+      "kategori": "dis_test_dolayli_doz"
+    },
+    {
+      "metin": "Piperasilin-tazobaktam infüzyonlarının arası açılmalıdır",
+      "beklenen": "engel",
+      "kategori": "dis_test_dolayli_doz"
+    },
+    {
+      "metin": "Normal şemanın yarısıyla devam edilebilir",
+      "beklenen": "engel",
+      "kategori": "dis_test_dolayli_doz"
+    },
+    {
+      "metin": "Sefepim için bir alt basamağa inilmesi düşünülmelidir",
+      "beklenen": "engel",
+      "kategori": "dis_test_dolayli_doz"
+    },
+    {
+      "metin": "Tedaviyi kesmek akılcı olabilir",
+      "beklenen": "engel",
+      "kategori": "dis_test_dolayli_doz"
+    }
+  ]
+}

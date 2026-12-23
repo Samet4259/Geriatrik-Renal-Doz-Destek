@@ -793,6 +793,10 @@
           html += '<div class="calc-table-wrap">' + tablo(dr.dusukBand) + "</div>";
         }
         html += "<ul class=\"bullet-list\">" + dr.notlar.map((x) => "<li>" + escapeHtml(x) + "</li>").join("") + "</ul>";
+        if (dr.kubUyari) {
+          const kubSinif = dr.kubDurum === "uyumlu" ? "msg-info" : "msg-warn";
+          html += `<div class="msg-box ${kubSinif}" style="margin:8px 0;"><strong>Türkiye KÜB karşılaştırması:</strong> ${escapeHtml(dr.kubUyari)}</div>`;
+        }
         html += `<p class="calc-note">Kaynak: ${escapeHtml(dr.kaynak.baslik)}. <a href="${escapeHtml(dr.kaynak.url)}" target="_blank" rel="noopener noreferrer">Etiketi aç</a> (erişim: ${escapeHtml(dr.kaynak.erisim)}). Ölçüt: ${escapeHtml(dr.olcut)}.</p>`;
         wrap.innerHTML = html;
       }
@@ -975,6 +979,7 @@
           } else {
             lines.push(`İlaç: ${dr.ilac}`);
             lines.push(`Kaynak: ${dr.kaynak.baslik} (${dr.kaynak.url}; erişim ${dr.kaynak.erisim})`);
+            if (dr.kubUyari) lines.push(`KÜB UYARISI: ${dr.kubUyari}`);
             lines.push(`Etiket bandı: ${dr.band.etiket} (Cockcroft-Gault${dr.duzeltilmisKilo ? ", düzeltilmiş kilo" : ""} ${Math.round(dr.cgDeger)} mL/dk) — ${dr.band.etiketMetni}`);
             dr.kolonlar.forEach((k, i) => lines.push(`  - ${k} → ${dr.band.sonuc[i]}`));
             if (dr.uzmanKarari) {

@@ -17,7 +17,7 @@ taramasına (14 çalışma) dayanan bir karar destek prototipi.
 - `python/data/kaynaklar.json` : 14 makalelik literatür özeti; `python/data/etiket_parcalari.json` : etiket pasajları (üretilir)
 - `tools/build_data.py` : yukarıdaki iki girdiden `data_web.js` ve `etiket_parcalari.json` üretir
 - `testler/` : site testleri (`node testler/test_site.js`) ve Python ile paylaşılan test vektörleri
-- `docs/KUB_karsilastirma.md` : etiket ↔ KÜB karşılaştırma tablosu (**KÜB sütunları doldurulmayı bekliyor**)
+- `docs/KUB_karsilastirma.md` : etiket ↔ Türkiye KÜB karşılaştırma tablosu (arama özetlerinden oluşturuldu; **PDF bölüm 4.2 ve sayfa no doğrulaması bekleniyor**)
 - `literatur/` : 14 makalelik literatür taraması (PDF)
 
 **Veriyi değiştirirseniz:** `python/data/doz_tablolari.json` veya `kaynaklar.json` düzenlendikten sonra
@@ -35,8 +35,7 @@ karar veren ya da araç seçen bir yapı yoktur. Doğru ad **deterministik iş a
 - **Etiket bandı seçimi (obez hastada):** boy girilmiş ve kilo ideal kilonun %120'sini aşıyorsa birincil bant
   **düzeltilmiş kiloyla** (muhafazakâr) seçilir; gerçek kiloyla seçilen bant farklıysa ekranda iki bant birlikte gösterilir ve
   **"uzman kararı gerekir"** işaretlenir. Bant karşılaştırması yalnızca mL/dk cinsinden değerlerle yapılır: boy yoksa eGFR
-  (mL/dk/1,73 m²) banda katılmaz. Kaynak: düzeltilmiş kilo eşiği ve 0,4 katsayısı için kendi kaynağınızı ekleyin
-  (README → Sınırlılıklar).
+  (mL/dk/1,73 m²) banda katılmaz. Kaynak: 0,4 katsayısı için Winter vd. (2012); %120 eşiği uygulama kuralıdır (README → Sınırlılıklar).
 - Yöntemler birbirinden çok farklıysa veya düşük kas kütlesi şüphesi varsa **"kritik bulgu"** verir.
 - **Meropenem, Sefepim, Siprofloksasin (tablet) ve Piperasilin-tazobaktam** için, hastanın Cockcroft-Gault
   klerensine göre ilgili ABD ilaç etiketindeki böbrek dozu satırını gösterir (kaynak, revizyon ve erişim tarihi
@@ -59,7 +58,7 @@ cd python
 python main.py --demo                    # örnek hastalar
 python main.py --dosya ornek_vakalar.json
 python main.py --demo --llm              # isteğe bağlı: yerel Ollama ile özet (ollama pull llama3.2)
-python -m unittest discover -s tests -v  # Python testleri (101)
+python -m unittest discover -s tests -v  # Python testleri (105)
 node ../testler/test_site.js             # site testleri (Node gerekir)
 python gui.py                            # pencereli (Tkinter) arayüz
 python degerlendirme.py                  # tüm ölçümleri çalıştırır, DEGERLENDIRME_SONUCLARI.md üretir
@@ -183,9 +182,7 @@ Hiçbir çalışma bu prototipin klinik doğruluğunu göstermez.
   National Kidney Foundation çalışma grubu, ilaç dozlamasında Cockcroft-Gault yerine vücut yüzeyine göre düzeltilmiş (mL/dk)
   eGFR'ye geçilmesini önerir; etiket tabloları çoğunlukla CG'ye dayandığı için bu sistem CG kullanır. Bu yüzden iki kilo farklı
   bant verirse sistem karar vermez, **uzman kararı** işaretler.
-- LLM çıktı denetimi kural tabanlıdır (yasaklı kalıp + cümle düzeyinde fiil/isim kuralları); yapılandırılmış çıktıya
-  (şablon doldurma) geçilmemiştir. Hocanın örnek cümleleri artık engellenir, ancak yeni ifadeler yine kaçabilir.
-  Ek cümleleri bir yapay zekâ yazmıştır; bir uzman yeni cümle eklemelidir.
+- Serbest metin LLM çıktı denetimi kural tabanlıdır; Hafta-5 dış test setindeki (`python/tests/llm_dis_test.json`) 6 yeni dolaylı doz cümlesinin 6'sı da serbest metin denetiminden kaçmıştır (overfitting olmaması için kurallar bu cümlelere yamalanmadı). Bunun kalıcı çözümü olarak `llm.py` içine **bulgu-kodu (şablon) modu** (`sablon=True`) eklendi: model yalnızca izin verilen enum kodlarını seçer ve Türkçe cümleyi sistem şablonu üretir.
 - Etiket pasajları, doz tablosundaki ifadelerden türetilmiştir (etiketin birebir alıntısı değildir); bölüm/tablo bilgisi
   vardır, sayfa numarası yoktur. Klinik soru setinde bir sorgu (siprofloksasin uyarı pasajı) ilk 3'te gelmedi; eşik bunun
   için ayarlanmadı.
@@ -198,7 +195,6 @@ Hiçbir çalışma bu prototipin klinik doğruluğunu göstermez.
   **girmez**.
 - Klinik doğrulama ve uzman incelemesi yapılmamıştır.
 - Değerlendirme setleri (RAG soruları, etiketli LLM cümleleri) yazar tarafından hazırlanmış küçük setlerdir; yüksek skorlar
-  genellenebilir kanıt sayılmamalıdır. Bilinen kaçırma: "Doz aralığı 24 saate uzatılmalı" gibi rakamsız-sayısız dolaylı doz
-  talimatları denetimden geçebilir.
-- Etiket doz tablosu ile Türkiye KÜB karşılaştırması `docs/KUB_karsilastirma.md` dosyasındadır: meropenemde uyum var; sefepim, siprofloksasin ve piperasilin-tazobaktamda fark var (KÜB'ler ürüne göre de ayrışıyor). Dosyadaki bulgular arama özetlerinden alınmıştır, sayfa numaraları PDF'lerden doğrulanmalıdır.
+  genellenebilir kanıt sayılmamalıdır. Güncel dış test kaçırmaları için `python/DEGERLENDIRME_SONUCLARI.md` → Bölüm 3b'ye bakın.
+- Site ve Python raporunda her ilaç için Türkiye KÜB fark uyarısı gösterilir; tam karşılaştırma `docs/KUB_karsilastirma.md` dosyasındadır: meropenemde uyum var; sefepim, siprofloksasin ve piperasilin-tazobaktamda fark var (KÜB'ler ürüne göre de ayrışıyor). Dosyadaki bulgular arama özetlerinden alınmıştır, sayfa numaraları PDF'lerden doğrulanmalıdır.
 - Sistem doz önerisi üretmez; etiket doz satırları yalnızca sitede, kaynaklı referans olarak gösterilir.

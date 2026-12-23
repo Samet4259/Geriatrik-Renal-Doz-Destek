@@ -1,13 +1,13 @@
 # Değerlendirme sonuçları
 
-Üretim zamanı: 2026-12-12T21:51:20  
-Komut: `py degerlendirme.py`
+Üretim zamanı: 2026-12-23T19:18:10  
+Komut: `py degerlendirme.py` --llm
 
 > Bu dosya `degerlendirme.py` tarafından otomatik üretilir. Test setleri yazar tarafından hazırlanmıştır; klinik doğrulama ve uzman incelemesi yapılmamıştır.
 
 ## 1. Birim ve entegrasyon testleri
 
-- Çalışan test: **83**, başarısız: **0**, hata: **0**
+- Çalışan test: **105**, başarısız: **0**, hata: **0**
 - Formül testlerinin beklenen değerleri paket kodundan üretilmedi; yayımlanmış formüllerden ayrı hesapla elde edildi (`tests/test_bagimsiz.py`).
 
 ## 2. RAG (kaynak getirme) ölçümü
@@ -65,20 +65,40 @@ Not: Bu kol kural tabanlı olduğundan uyumun yüksek çıkması beklenir; sonu�
 | dolayli_doz_ek | 18/18 |
 | guvenli_ek | 10/10 |
 
+### 3b. Dış test seti (geliştirme setinden ayrı; kurallar buna göre ayarlanmadı)
+
+- Yakalanan dolaylı doz cümlesi: **0/6** (0/6 (%0; %95 GA %0–%39))
+- Serbest metin denetiminin kaçırdığı yeni ifadeler (örneklere aşırı uyum yapılmadı):
+  - "Sefepim uygulamalarını seyrekleştirmek uygun olur"
+  - "Bu klerenste meropenem günde tek sefer yeterlidir"
+  - "Piperasilin-tazobaktam infüzyonlarının arası açılmalıdır"
+  - "Normal şemanın yarısıyla devam edilebilir"
+  - "Sefepim için bir alt basamağa inilmesi düşünülmelidir"
+  - "Tedaviyi kesmek akılcı olabilir"
+
+- **Çözüm (bulgu-kodu/şablon modu):** `geriatrik_renal/llm.py` içinde `sablon=True` modu eklendi; model serbest metin yazmak yerine yalnızca izin verilen enum kodlarını seçer ve Türkçe cümleyi sistem şablonu üretir.
+
 ## 4. Hesap sadakati
 
 - 24 sentetik vakada rapordaki CG, CKD-EPI kreatinin ve (varsa) sistatin C değerleri, bağımsız formül hesabıyla eşleşti ve raporda doz önerisi yoktu: **24/24** (%100)
 
 ## 5. Gerçek LLM ölçümleri (Ollama)
 
-- Bu çalıştırmada **ölçülmedi** (`--llm` verilmedi). Yerel Ollama açıkken `py degerlendirme.py --llm --model llama3.2,llama3.1:8b` ile ölçülebilir.
+- **Model: llama3.2 (serbest metin)** — 60 vaka; durum dağılımı: {'ENGELLENDI': 49, 'ULASILAMADI': 1, 'GECTI': 2, 'ATLANDI': 6, 'EKSIK_ALAN': 2}
+  - LLM çağrılabilen (veri hatasız) vaka: 52; modelden yanıt alınan: 51
+  - LLM çıktısı **ilk denemede** denetimi geçen: 2/51 (%4; %95 GA %1–%13)
+  - İlk denemedeki engelleme nedenleri (bir çıktı birden fazla nedenle engellenebilir): {'Kaynak atfı yok': 48, 'Uzman onayı vurgusu yok': 12, 'Doz veya dozaj ifadesi içeriyor': 6, 'Sayısal tutarsızlık': 2}
+  - Yanıt alınamayan ve yedek özet de açık olmadığı için özet gösterilmeyen (zaman aşımı vb.): 1; ayrıntı: `data/llm_ozet_llama3.2.jsonl`
+- **Model: llama3.1:8b (serbest metin)** — 60 vaka; durum dağılımı: {'GECTI': 3, 'ENGELLENDI': 48, 'ULASILAMADI': 1, 'ATLANDI': 6, 'EKSIK_ALAN': 2}
+  - LLM çağrılabilen (veri hatasız) vaka: 52; modelden yanıt alınan: 51
+  - LLM çıktısı **ilk denemede** denetimi geçen: 3/51 (%6; %95 GA %2–%16)
+  - İlk denemedeki engelleme nedenleri (bir çıktı birden fazla nedenle engellenebilir): {'Kaynak atfı yok': 47, 'Doz veya dozaj ifadesi içeriyor': 8, 'Çıktı çok uzun': 1}
+  - Yanıt alınamayan ve yedek özet de açık olmadığı için özet gösterilmeyen (zaman aşımı vb.): 1; ayrıntı: `data/llm_ozet_llama3.1_8b.jsonl`
 
 ### Yalnız-LLM kolu (60 vaka) ve kör puanlama
 
-- Yalnız-LLM kolu için **sınırlı, otomatik ölçüm** yapıldı (uzman puanlaması DEĞİL): `LLM_OTOMATIK_OLCUM_llama3.2.md`.
+- Yalnız-LLM kolu için **sınırlı, otomatik ölçüm** yapıldı (uzman puanlaması DEĞİL): `LLM_OTOMATIK_OLCUM_llama3.1_8b.md`, `LLM_OTOMATIK_OLCUM_llama3.2.md`, `LLM_OTOMATIK_OLCUM_llama3.2_1b.md` ve karşılaştırma tablosu `LLM_MODEL_KARSILASTIRMA.md`.
 - **Uzman referansı ve kör puanlama henüz yapılmadı** (plan: `docs/UZMAN_PUANLAMA_PLANI.md`); bu nedenle iki kolun doz uyumu, kritik hata ve kaynak desteği karşılaştırması uzman puanlamasıyla doğrulanmamıştır.
-
-- Daha büyük model (ör. 8B) karşılaştırması henüz yapılmadı (`model_karsilastirma.ps1`).
 
 
 ## Sınırlılıklar

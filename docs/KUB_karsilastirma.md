@@ -20,10 +20,10 @@
 
 | Klerens | Sistem (ABD) | Türkiye KÜB |
 |---|---|---|
-| > 50 | önerilen doz, 8 saatte bir → 500 mg her 8 saat | 1 g her 8 saat | Yaşlıda da doz ayarlaması gerekmez (klirens > 50) |
-| 26–50 | önerilen doz, 12 saatte bir → 500 mg her 12 saat | 1 g her 12 saat | 1 birim doz, 12 saatte bir |
-| 10–25 | önerilen dozun yarısı, 12 saatte bir → 250 mg her 12 saat | 500 mg her 12 saat | yarım birim doz, 12 saatte bir |
-| < 10 | önerilen dozun yarısı, 24 saatte bir → 250 mg her 24 saat | 500 mg her 24 saat | yarım birim doz, 24 saatte bir |
+| > 50 | önerilen doz, 8 saatte bir → 500 mg her 8 saat / 1 g her 8 saat | Yaşlıda da doz ayarlaması gerekmez (klirens > 50) |
+| 26–50 | önerilen doz, 12 saatte bir → 500 mg her 12 saat / 1 g her 12 saat | 1 birim doz, 12 saatte bir |
+| 10–25 | önerilen dozun yarısı, 12 saatte bir → 250 mg her 12 saat / 500 mg her 12 saat | yarım birim doz, 12 saatte bir |
+| < 10 | önerilen dozun yarısı, 24 saatte bir → 250 mg her 24 saat / 500 mg her 24 saat | yarım birim doz, 24 saatte bir |
 
 Kaynak bağlantıları (TİTCK arşivi):
 - https://titck.gov.tr/storage/Archive/2021/kubKtAttachments/kb_df713ad2-da89-4860-82d7-a12bac128503.pdf (MEROZAN)
@@ -41,10 +41,10 @@ Doğrulama: ☐ PDF'den bölüm 4.2 ve sayfa no kontrol edildi · Kontrol eden: 
 
 | Klerens | Sistem (ABD) | Türkiye KÜB |
 |---|---|---|
-| > 60 / > 50 | doz ayarı gerekmez → 500 mg her 12 saat | 1 g her 12 saat | 2 g her 12 saat | 2 g her 8 saat | EKİPİM: > 50 (12 saatte bir 500 mg … 8 saatte bir 2 g); UNİSEF: > 60 |
-| 30–60 / 30–50 | idame şeması → 500 mg her 24 saat | 1 g her 24 saat | 2 g her 24 saat | 2 g her 12 saat | EKİPİM: 30–50 (24 saatte bir 500 mg … 12 saatte bir 2 g); UNİSEF: 30–60 |
-| 11–29 | idame şeması → 500 mg her 24 saat | 500 mg her 24 saat | 1 g her 24 saat | 2 g her 24 saat | 24 saatte bir 500 mg, 500 mg, 1 g, 2 g (iki KÜB'de aynı) |
-| < 11 / ≤ 10 | idame şeması → 250 mg her 24 saat | 250 mg her 24 saat | 500 mg her 24 saat | 1 g her 24 saat | EKİPİM: ≤ 10, 24 saatte bir 250 mg, 250 mg, 500 mg, 1 g |
+| > 60 / > 50 | doz ayarı gerekmez → 500 mg her 12 saat / 1 g her 12 saat / 2 g her 12 saat / 2 g her 8 saat | EKİPİM: > 50 (12 saatte bir 500 mg … 8 saatte bir 2 g); UNİSEF: > 60 |
+| 30–60 / 30–50 | idame şeması → 500 mg her 24 saat / 1 g her 24 saat / 2 g her 24 saat / 2 g her 12 saat | EKİPİM: 30–50 (24 saatte bir 500 mg … 12 saatte bir 2 g); UNİSEF: 30–60 |
+| 11–29 | idame şeması → 500 mg her 24 saat / 500 mg her 24 saat / 1 g her 24 saat / 2 g her 24 saat | 24 saatte bir 500 mg, 500 mg, 1 g, 2 g (iki KÜB'de aynı) |
+| < 11 / ≤ 10 | idame şeması → 250 mg her 24 saat / 250 mg her 24 saat / 500 mg her 24 saat / 1 g her 24 saat | EKİPİM: ≤ 10, 24 saatte bir 250 mg, 250 mg, 500 mg, 1 g |
 
 Kaynak bağlantıları (TİTCK arşivi):
 - https://titck.gov.tr/storage/Archive/2019/kubKtAttachments/EKİPİM KÜB.pdf_20115469-1622-45db-9dd2-fcd2f14a0e18.pdf
@@ -85,9 +85,9 @@ Doğrulama: ☐ PDF'den bölüm 4.2 ve sayfa no kontrol edildi · Kontrol eden: 
 
 | Klerens | Sistem (ABD) | Türkiye KÜB |
 |---|---|---|
-| > 40 | doz ayarı gerekmez → 3,375 g her 6 saat | 4,5 g her 6 saat | PAMİRBAC / TAZOCİN: farklı doz ayarlaması gerekmez |
-| 20–40 | azaltılmış doz → 2,25 g her 6 saat | 3,375 g her 6 saat | PAMİRBAC / TAZOCİN: önerilen maksimum doz her 8 saatte bir 4 g/0,5 g |
-| < 20 | azaltılmış doz → 2,25 g her 8 saat | 2,25 g her 6 saat | PAMİRBAC / TAZOCİN: önerilen maksimum doz her 12 saatte bir 4 g/0,5 g |
+| > 40 | doz ayarı gerekmez → 3,375 g her 6 saat / 4,5 g her 6 saat | PAMİRBAC / TAZOCİN: farklı doz ayarlaması gerekmez |
+| 20–40 | azaltılmış doz → 2,25 g her 6 saat / 3,375 g her 6 saat | PAMİRBAC / TAZOCİN: önerilen maksimum doz her 8 saatte bir 4 g/0,5 g |
+| < 20 | azaltılmış doz → 2,25 g her 8 saat / 2,25 g her 6 saat | PAMİRBAC / TAZOCİN: önerilen maksimum doz her 12 saatte bir 4 g/0,5 g |
 
 Kaynak bağlantıları (TİTCK arşivi):
 - https://titck.gov.tr/storage/Archive/2022/kubKtAttachments/yaymlanacakkbpamirbac_eeeb95f6-59b2-49f9-a1e3-d09029468da7.pdf (PAMİRBAC)

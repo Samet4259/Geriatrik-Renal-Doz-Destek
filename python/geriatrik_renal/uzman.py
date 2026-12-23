@@ -52,6 +52,8 @@ def rapor_metni(r: Rapor) -> str:
                 s.append("  UZMAN KARARI GEREKİR: iki kilo yaklaşımı farklı etiket bandı veriyor.")
             if d.get("dusuk_band_farkli"):
                 s.append(f"  Dikkat: en düşük mL/dk tahmini ({d['dusuk_deger']:.0f}) farklı banda denk geliyor: {d['dusuk_band']}.")
+            if d.get("kub_uyari"):
+                s.append(f"  KÜB uyarısı: {d['kub_uyari']}")
         else:
             s.append(f"  {d.get('mesaj', d.get('durum'))}")
     if r.kaynaklar:

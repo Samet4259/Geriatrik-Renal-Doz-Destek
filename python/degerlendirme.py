@@ -265,6 +265,23 @@ def llm_denetim_olc():
 
 # ---------------------------------------------------------------- 4) Hesap sadakati (24 vaka)
 # Beklenen değerler burada, paketten bağımsız yazılmış formüllerle hesaplanır.
+
+
+def llm_dis_test_olc():
+    """Hafta-5 geri bildirimindeki dış test seti: kurallar bu sete göre ayarlanmamıştır."""
+    veri = json.loads((KOK / "tests" / "llm_dis_test.json").read_text(encoding="utf-8"))
+    kacan = []
+    yakalanan = 0
+    for item in veri["cumleler"]:
+        metin = item["metin"] + " [1]. Nihai değerlendirme uzmana aittir."
+        ihl = cikti_denetle(metin, 1)
+        if ihl:
+            yakalanan += 1
+        else:
+            kacan.append(item["metin"])
+    return yakalanan, len(veri["cumleler"]), kacan
+
+
 def _cg(a, w, s, f): v = (140 - a) * w / (72 * s); return v * 0.85 if f else v
 def _cr21(a, s, f):
     k, al = (0.7, -0.241) if f else (0.9, -0.302); r = s / k
@@ -429,6 +446,13 @@ def main():
         s += ["Kaçırılan (engellenmeliydi, geçti):"] + [f"- {x}" for x in den["kacirilan"]] + [""]
     if den["yanlis_alarm"]:
         s += ["Yanlış alarm (güvenliydi, engellendi):"] + [f"- {x}" for x in den["yanlis_alarm"]] + [""]
+    dy, dn, dkacan = llm_dis_test_olc()
+    s += ["### 3b. Dış test seti (geliştirme setinden ayrı; kurallar buna göre ayarlanmadı)", "",
+          f"- Yakalanan dolaylı doz cümlesi: **{dy}/{dn}** ({oran_metni(dy, dn)})",
+          "- Serbest metin denetiminin kaçırdığı yeni ifadeler (örneklere aşırı uyum yapılmadı):"]
+    for c in dkacan:
+        s.append(f"  - \"{c}\"")
+    s += ["", "- **Çözüm (bulgu-kodu/şablon modu):** `geriatrik_renal/llm.py` içinde `sablon=True` modu eklendi; model serbest metin yazmak yerine yalnızca izin verilen enum kodlarını seçer ve Türkçe cümleyi sistem şablonu üretir.", ""]
     s += ["## 4. Hesap sadakati", "",
           f"- {hs['n']} sentetik vakada rapordaki CG, CKD-EPI kreatinin ve (varsa) sistatin C değerleri, "
           f"bağımsız formül hesabıyla eşleşti ve raporda doz önerisi yoktu: **{hs['ok']}/{hs['n']}** ({yuzde(hs['ok'] / hs['n'])})", ""]

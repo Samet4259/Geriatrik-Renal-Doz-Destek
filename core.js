@@ -357,6 +357,8 @@
         if (out.farkli) { out.dusukDeger = est.lowestBand; out.dusukBand = bandOzeti(bandDusuk); }
         out.kritik = est.critical || uzmanKarari;
         out.notlar = ref.notlar.slice();
+        out.kubDurum = ref.kub_durum || "bilinmiyor";
+        out.kubUyari = ref.kub_uyari || "";
         return out;
       }
 

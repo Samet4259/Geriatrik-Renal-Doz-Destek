@@ -290,16 +290,145 @@ def _yapilandirilmis_metin(ham: str):
     return " ".join(parcalar) + " " + UZMAN_CUMLESI, []
 
 
-def _tek_deneme(r: Rapor, istemci, yapilandirilmis: bool, ek: str = "", kalite: bool = False):
-    """(geçen_metin | None, ham, ihlaller, hata | None)."""
+
+
+# --- Bulgu-kodu (şablon) modu: LLM serbest cümle YAZAMAZ --------------------------------
+# Model yalnızca izin verilen bulgu kodlarından seçim yapar; her kodun Türkçe cümlesi ve [n] atfı
+# tamamen deterministik şablondan üretilir. Böylece serbest metin/doz yazma riski mimari olarak sıfırdır.
+def _kod_cumle(kod: str, r: Rapor) -> str:
+    h, x, k = r.hasta, r.renal, r.karar
+    d = r.doz_referansi or {}
+    a = " [1]" if r.kaynaklar else ""
+    cins = "kadın" if h.kadin_mi else "erkek"
+    if kod == "KLERENS_HESAP":
+        return f"{h.yas} yaşında {cins} hastada Cockcroft-Gault klerensi yaklaşık {x.cg_mlmin:.0f} mL/dk olarak hesaplanmıştır{a}."
+    if kod == "CKDEPI_KREATININ":
+        return f"CKD-EPI (kreatinin) tahmini yaklaşık {x.ckdepi_kreatinin_mlmin:.0f} mL/dk'dır{a}."
+    if kod == "CKDEPI_SISTATIN":
+        return f"CKD-EPI (sistatin C) tahmini yaklaşık {x.ckdepi_sistatin_mlmin:.0f} mL/dk'dır{a}."
+    if kod == "EVRE_BILGISI":
+        evre = re.sub(r"\s*\(.*?\)", "", x.evre or "").strip()
+        return f"Muhafazakâr değerlendirmeye göre böbrek işlevi düzeyi: {evre}{a}."
+    if kod == "DENKLEM_UYUMSUZLUGU":
+        return f"Yöntemler arasında belirgin fark vardır; hangi değerin esas alınacağı uzmanca netleştirilmelidir{a}."
+    if kod == "DUSUK_KAS":
+        return f"Düşük kas kütlesi olasılığı bulunmaktadır; sistatin C ile karşılaştırma önemlidir{a}."
+    if kod == "OBEZ_IKI_BANT":
+        return f"Kilo nedeniyle iki farklı etiket bandı oluşmuştur; bant seçimi uzmanca belirlenmelidir{a}."
+    if kod == "AUC_IZLEM":
+        return f"Bu ilaç için sabit tablo yoktur; farmakokinetik izlem uzman tarafından yürütülür{a}."
+    if kod == "TABLO_YOK":
+        return f"Bu ilaç için sistemde etiket referans tablosu bulunmamaktadır{a}."
+    if kod == "FORM_DISI":
+        return f"Girilen ilaç formu için sistemde etiket referans tablosu bulunmamaktadır{a}."
+    if kod == "KRITIK_BULGU":
+        return f"Bulgular kritik olarak işaretlenmiştir; yakın uzman incelemesi gerekir{a}."
+    if kod == "KLERENS_30_ALTI":
+        return f"Hesaplanan Cockcroft-Gault klerensi 30 mL/dk altındadır; yakın izlem ve uzman değerlendirmesi gerekir{a}."
+    if kod == "KUB_FARKI":
+        return f"Türkiye KÜB'ü ile ABD etiketi arasında fark bildirildiğinden yerel KÜB ile doğrulama gerekir{a}."
+    raise KeyError(f"Bilinmeyen bulgu kodu: {kod}")
+
+
+def uygun_bulgu_kodlari(r: Rapor) -> list[str]:
+    """Vaka için gerçekte geçerli olan izinli bulgu kodlarını döndürür."""
+    if r.renal is None:
+        return []
+    x, k = r.renal, r.karar
+    d = r.doz_referansi or {}
+    kodlar = ["KLERENS_HESAP"]
+    if x.ckdepi_kreatinin_mlmin:
+        kodlar.append("CKDEPI_KREATININ")
+    if x.ckdepi_sistatin_mlmin:
+        kodlar.append("CKDEPI_SISTATIN")
+    if re.sub(r"\s*\(.*?\)", "", x.evre or "").strip():
+        kodlar.append("EVRE_BILGISI")
+    if x.cg_mlmin < 30:
+        kodlar.append("KLERENS_30_ALTI")
+    if x.denklem_uyumsuzlugu:
+        kodlar.append("DENKLEM_UYUMSUZLUGU")
+    if x.dusuk_kas_olasiligi:
+        kodlar.append("DUSUK_KAS")
+    if d.get("durum") == "VAR" and d.get("uzman_karari"):
+        kodlar.append("OBEZ_IKI_BANT")
+    if d.get("durum") == "VAR" and d.get("kub_durum") in ("farkli", "kismen_farkli"):
+        kodlar.append("KUB_FARKI")
+    if d.get("durum") == "AUC":
+        kodlar.append("AUC_IZLEM")
+    if d.get("durum") == "TABLO_YOK":
+        kodlar.append("TABLO_YOK")
+    if d.get("durum") == "FORM_DISI":
+        kodlar.append("FORM_DISI")
+    if k is not None and k.kritik:
+        kodlar.append("KRITIK_BULGU")
+    return kodlar
+
+
+def sema_olustur_sablon(kodlar: list[str]) -> dict:
+    """Model yalnızca izin verilen enum kodlarından bir liste döndürebilir; serbest metin alanı yoktur."""
+    return {
+        "type": "object",
+        "required": ["bulgu_kodlari"],
+        "properties": {
+            "bulgu_kodlari": {
+                "type": "array",
+                "minItems": 1,
+                "maxItems": max(len(kodlar), 1),
+                "items": {"type": "string", "enum": list(kodlar)},
+            }
+        },
+    }
+
+
+def istem_olustur_sablon(r: Rapor, kodlar: list[str]) -> str:
+    govde = istem_olustur(r).split("\n\n", 1)[1]
+    baslik = [
+        "Sen bir klinik karar destek sınıflandırıcısısın. Serbest cümle YAZMA.",
+        "GÖREV: Aşağıdaki vaka için öne çıkarılması gereken bulgu kodlarını seç.",
+        'ÇIKTI BİÇİMİ: Yalnızca {"bulgu_kodlari": ["KOD1", "KOD2"]} JSON nesnesi döndür.',
+        "İZİN VERİLEN KODLAR: " + ", ".join(kodlar),
+    ]
+    return "\n".join(baslik) + "\n\n" + govde
+
+
+def _sablon_metin(ham: str, r: Rapor, izinli_kodlar: list[str]):
+    """Modelin seçtiği bulgu kodlarını şablondan Türkçe metne çevirir. (metin | None, ihlaller)."""
     try:
-        if yapilandirilmis:
+        secilen = json.loads(ham)["bulgu_kodlari"]
+        if not isinstance(secilen, list) or not secilen:
+            raise ValueError
+        benzersiz = []
+        izinli = set(izinli_kodlar)
+        for kod in secilen:
+            if not isinstance(kod, str) or kod not in izinli:
+                return None, [f"Geçersiz veya vakaya uymayan bulgu kodu: {kod}"]
+            if kod not in benzersiz:
+                benzersiz.append(kod)
+    except (ValueError, KeyError, TypeError, json.JSONDecodeError):
+        return None, ["Geçersiz JSON yapısı (bulgu_kodlari bekleniyor)"]
+    cumleler = [_kod_cumle(kod, r) for kod in benzersiz]
+    cumleler.append(UZMAN_CUMLESI)
+    return " ".join(cumleler), []
+
+
+def _tek_deneme(r: Rapor, istemci, yapilandirilmis: bool, ek: str = "", kalite: bool = False, sablon: bool = False):
+    """(geçen_metin | None, ham, ihlaller, hata | None)."""
+    izinli_kodlar = uygun_bulgu_kodlari(r) if sablon else []
+    try:
+        if sablon:
+            ham = istemci.uret(istem_olustur_sablon(r, izinli_kodlar) + ek, bicim=sema_olustur_sablon(izinli_kodlar))
+        elif yapilandirilmis:
             ham = istemci.uret(istem_olustur_yapilandirilmis(r) + ek, bicim=sema_olustur(len(r.kaynaklar)))
         else:
             ham = istemci.uret(istem_olustur(r) + ek)
     except LLMHatasi as hata:
         return None, "", [], hata
-    if yapilandirilmis:
+    if sablon:
+        metin, on_ihlal = _sablon_metin(ham, r, izinli_kodlar)
+        if metin is None:
+            return None, ham, on_ihlal, None
+        ham = f"{ham}\n-> şablondan üretilen metin: {metin}"
+    elif yapilandirilmis:
         metin, on_ihlal = _yapilandirilmis_metin(ham)
         if metin is None:
             return None, ham, on_ihlal, None
@@ -313,7 +442,7 @@ def _tek_deneme(r: Rapor, istemci, yapilandirilmis: bool, ek: str = "", kalite: 
 
 
 def ozet_uret(r: Rapor, istemci: OllamaIstemci, yapilandirilmis: bool = False, deneme: int = 1,
-              yedek: bool = False, kalite: bool = False) -> LLMSonucu:
+              yedek: bool = False, kalite: bool = False, sablon: bool = False) -> LLMSonucu:
     """LLM özeti üretir ve denetler.
 
     - `yapilandirilmis`: model JSON şemasına uygun cümle + kaynak no üretir; atıf ve uzman cümlesi sistem tarafından eklenir.
@@ -328,7 +457,7 @@ def ozet_uret(r: Rapor, istemci: OllamaIstemci, yapilandirilmis: bool = False, d
     denemeler: list = []
     ek = ""
     for i in range(1, max(deneme, 1) + 1):
-        metin, ham, ihlaller, hata = _tek_deneme(r, istemci, yapilandirilmis, ek, kalite)
+        metin, ham, ihlaller, hata = _tek_deneme(r, istemci, yapilandirilmis, ek, kalite, sablon)
         if hata is not None:
             if yedek:
                 return LLMSonucu("YEDEK", metin=yedek_ozet(r), model=istemci.model, deneme=i, kaynak="yedek",

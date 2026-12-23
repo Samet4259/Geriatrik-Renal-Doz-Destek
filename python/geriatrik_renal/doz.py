@@ -103,4 +103,6 @@ def doz_referansi(h: Hasta, r: renal.RenalSonuc, tablolar: dict, kritik: bool) -
         "dusuk_band_farkli": band_dusuk["etiket"] != birincil["etiket"],
         "kritik": bool(kritik or uzman_karari),
         "kaynak": ref["kaynak"],
+        "kub_durum": ref.get("kub_durum", "bilinmiyor"),
+        "kub_uyari": ref.get("kub_uyari", ""),
     }

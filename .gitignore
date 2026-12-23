@@ -3,6 +3,4 @@ __pycache__/
 python/logs/*.jsonl
 python/kor_puanlama.csv
 python/data/kor_anahtar.json
-python/data/llm_tek_kol_*.jsonl
-python/data/llm_ozet_*.jsonl
 puanlayici*.csv

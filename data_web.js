@@ -66,7 +66,9 @@
     "Yarım doz değerleri (250 mg ve 500 mg), etiketteki \"önerilen dozun yarısı\" ifadesinden hesaplanmıştır.",
     "Etiketteki aralıklar tam sayıdır; aralar arasındaki değerler (örn. 25,5) muhafazakâr olarak alt banda atanır.",
     "Hemodiyaliz ve periton diyalizi için etikette yeterli bilgi yoktur; bu tablo diyaliz hastalarına uygulanamaz."
-   ]
+   ],
+   "kub_durum": "uyumlu",
+   "kub_uyari": "Bu tablo ABD etiketinden alınmıştır; Türkiye KÜB'ü ile fark yoktur (docs/KUB_karsilastirma.md). PDF/sayfa no doğrulaması bekleniyor."
   },
   "sefepim": {
    "ad": "Sefepim (cefepime)",
@@ -143,7 +145,9 @@
     "Etiket, böbrek yetmezliğinde ayarlanmamış dozlarda yaşlı hastalarda ağır nörolojik olaylar (ensefalopati, miyoklonus, nöbet) bildirildiğini belirtir; uygun doz ayarında bile nörotoksisite görülebilir.",
     "Etiketteki aralıklar tam sayıdır; aralar arasındaki değerler (örn. 29,5) muhafazakâr olarak alt banda atanır.",
     "Hemodiyaliz ve periton diyalizi için etikette ayrı şemalar vardır; bu tablo diyaliz hastalarına uygulanamaz."
-   ]
+   ],
+   "kub_durum": "kismen_farkli",
+   "kub_uyari": "Bu tablo ABD etiketinden alınmıştır; Türkiye KÜB'ü ile kısmen fark vardır (51–60 mL/dk aralığında ürüne göre değişir; docs/KUB_karsilastirma.md)."
   },
   "siprofloksasin": {
    "ad": "Siprofloksasin (tablet)",
@@ -215,7 +219,9 @@
     "damar",
     "infuzyon"
    ],
-   "form_notu": "Bu tablo yalnızca tablet içindir; ilaç adında intravenöz form ifadesi varsa tablo gösterilmez."
+   "form_notu": "Bu tablo yalnızca tablet içindir; ilaç adında intravenöz form ifadesi varsa tablo gösterilmez.",
+   "kub_durum": "farkli",
+   "kub_uyari": "Bu tablo ABD etiketinden alınmıştır; Türkiye KÜB'ü ile fark vardır (KÜB <30 mL/dk için 24 saatte bir der; docs/KUB_karsilastirma.md)."
   },
   "piperasilin": {
    "ad": "Piperasilin-tazobaktam",
@@ -276,7 +282,9 @@
     "Etikete göre klerens ≤ 40 mL/dk ve diyaliz hastalarında doz azaltılır; hemodiyaliz ve CAPD için etikette ayrı şemalar vardır, bu tablo diyaliz hastalarına uygulanamaz.",
     "Etiket, vankomisinle birlikte kullanımda akut böbrek hasarı insidansının arttığını ve böbrek işlevinin izlenmesi gerektiğini belirtir (Bölüm 7.3).",
     "Etiket, kritik hasta grubunda piperasilin-tazobaktamın böbrek yetmezliği için bağımsız risk faktörü olduğunu bildirir (Bölüm 5.7) ve böbrek yetmezliğinde nöbet ve nöromüsküler uyarılabilirlik riskini vurgular (Bölüm 5.6)."
-   ]
+   ],
+   "kub_durum": "farkli",
+   "kub_uyari": "Bu tablo ABD etiketinden alınmıştır; Türkiye KÜB'ü ile fark vardır (KÜB 'maksimum doz' ifadesi kullanır; docs/KUB_karsilastirma.md)."
   }
  },
  "kaynaklar": [
